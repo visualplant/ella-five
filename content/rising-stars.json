@@ -1,91 +1,7 @@
 {
-  "updated": "2026-11-27T09:00:00-08:00",
+  "updated": "2026-11-30T09:40:00-08:00",
   "blurb": "Working notes on builders under consideration—not on the 5×5 yet. Anyone who has made Ella’s list can upvote a name or send a tip.",
   "people": [
-    {
-      "slug": "jordan-deutsch",
-      "name": "Jordan Deutsch",
-      "category": "technical",
-      "url": "https://www.linkedin.com/in/jordan-deutsch-83414177",
-      "role": "Director, Software Development, AI Products",
-      "org": "Wealthsimple",
-      "status": "Engineering lead on Wealthsimple's AI products; presented Penny and third-party agent access on November 5, 2026.",
-      "short": "Engineering behind Wealthsimple's Penny and agent account access.",
-      "signal": "Wealthsimple AI Products → Penny",
-      "tag": "Builder",
-      "sources": [
-        "https://newsroom.wealthsimple.com/media-advisory-wealthsimple-presents-something-good-is-going-to-happen",
-        "https://thelogic.co/news/wealthsimple-launches-ai-assistant/",
-        "https://www.digitaljournal.com/article/who-decides-what-an-ai-agent-can-do-with-your-money/",
-        "https://newsroom.wealthsimple.com/wealthsimple-announces-ai-assistant-penny-and-11-more-releases-at-wealthsimple-presents-something-good-is-going-to-happen"
-      ],
-      "added": "2026-11-17",
-      "upvotes": 0,
-      "upvoters": []
-    },
-    {
-      "slug": "suhail-patel",
-      "name": "Suhail Patel",
-      "category": "technical",
-      "url": "https://suhailpatel.com/",
-      "role": "Member of Technical Staff, Cyber",
-      "org": "OpenAI",
-      "status": "Joined OpenAI's Cyber organization in October 2026 after more than eight years as a principal engineer at Monzo.",
-      "short": "Scaled Monzo's cloud bank platform from 1M to 16M customers, now on OpenAI's Cyber org.",
-      "signal": "Monzo → OpenAI Cyber",
-      "tag": "Joined",
-      "sources": [
-        "https://suhailpatel.com/",
-        "https://www.linkedin.com/posts/suhailpatel_after-a-wonderful-bit-of-time-off-i-just-activity-7521950046821695488-niis",
-        "https://www.linkedin.com/posts/suhailpatel_today-is-my-final-day-at-monzo-after-8-years-activity-7511823800745783296-6zFI",
-        "https://qconsf.com/pc-chairs/suhailpatel"
-      ],
-      "added": "2026-11-17",
-      "upvotes": 0,
-      "upvoters": []
-    },
-    {
-      "slug": "wen-shi",
-      "name": "Wen Shi",
-      "category": "technical",
-      "url": "https://www.linkedin.com/in/wen-shi-b6963553",
-      "role": "Engineering Director, Voice-First & Multimodal AI",
-      "org": "Meta Superintelligence Labs",
-      "status": "Engineering director on Muse Realtime Voice and Avatar; Muse voice and embodiment went live in the US on November 5, 2026.",
-      "short": "Shipped Muse's real-time voice and embodied avatar at Meta scale.",
-      "signal": "Meta Connect 2026 → Muse voice and embodiment live",
-      "tag": "Builder",
-      "sources": [
-        "https://www.linkedin.com/posts/wen-shi-b6963553_give-your-muse-a-voice-activity-7524209548455202816-2HvS",
-        "https://www.linkedin.com/posts/wen-shi-b6963553_muse-aivoice-meta-activity-7524240649878110208-kAOU",
-        "https://www.linkedin.com/posts/wen-shi-b6963553_after-more-than-6-months-of-heads-down-work-activity-7508778181404008449-ja6z",
-        "https://www.linkedin.com/in/wen-shi-b6963553"
-      ],
-      "added": "2026-11-17",
-      "upvotes": 0,
-      "upvoters": []
-    },
-    {
-      "slug": "jake-moxey",
-      "name": "Jake Moxey",
-      "category": "technical",
-      "url": null,
-      "role": "Engineer",
-      "org": "Tempo Labs",
-      "status": "Co-author of the Payment HTTP authentication Internet-Draft (September 2026).",
-      "short": "Co-author of the HTTP 402 payment standard draft.",
-      "signal": "Tempo → IETF draft",
-      "tag": "Builder",
-      "sources": [
-        "https://datatracker.ietf.org/doc/html/draft-httpauth-payment-01",
-        "https://www.paradigm.xyz/2022/11/paradigm-and-wagmi",
-        "https://wevm.dev/",
-        "https://github.com/wevm"
-      ],
-      "added": "2026-10-26",
-      "upvotes": 0,
-      "upvoters": []
-    },
     {
       "slug": "nate-rahn",
       "name": "Nate Rahn",
@@ -194,88 +110,6 @@
         "https://www.businessinsider.com/what-working-at-openai-is-like-former-employee-2025-7"
       ],
       "added": "2026-11-23",
-      "upvotes": 0,
-      "upvoters": []
-    },
-    {
-      "slug": "chris-lee",
-      "name": "Chris Lee",
-      "category": "design",
-      "url": "https://chrsl.net/",
-      "role": "Member of Design Staff",
-      "org": "Perplexity",
-      "status": "Member of Design Staff at Perplexity since 2025, designing and shipping across Search, Computer and Comet.",
-      "short": "Former Chrome tab-groups designer now shipping Perplexity Computer and Comet in code.",
-      "signal": "Google Chrome → Uber Eats → Sprig → Patreon → Perplexity",
-      "tag": "Builder",
-      "sources": [
-        "https://chrsl.net/",
-        "https://www.linkedin.com/in/cleer"
-      ],
-      "added": "2026-11-17",
-      "upvotes": 0,
-      "upvoters": []
-    },
-    {
-      "slug": "kevin-clark",
-      "name": "Kevin Clark",
-      "category": "design",
-      "url": "https://kevinclark.ca/about/",
-      "role": "Design Director, AI Sidekick and Foundations",
-      "org": "Shopify",
-      "status": "Design Director at Shopify leading design for Sidekick and Foundations; led the 2026 Shopify admin design language.",
-      "short": "Leads design for Shopify's Sidekick and the admin's new design language.",
-      "signal": "Shopify Checkout UX → Storefronts → Sidekick",
-      "tag": "Leads product",
-      "sources": [
-        "https://www.linkedin.com/in/kevin-clark-1a5061135",
-        "https://www.linkedin.com/posts/kevin-clark-1a5061135_im-not-really-a-linkedin-guy-but-leading-activity-7509231306552188928-hG9P",
-        "https://www.shopify.com/blog/admin-new-look",
-        "https://kevinclark.ca/about/"
-      ],
-      "added": "2026-11-17",
-      "upvotes": 0,
-      "upvoters": []
-    },
-    {
-      "slug": "courtney-drake",
-      "name": "Courtney Drake",
-      "category": "design",
-      "url": "https://www.linkedin.com/in/courtydrake",
-      "role": "Head of Product Design, Checkout",
-      "org": "Stripe",
-      "status": "Head of Product Design for Checkout at Stripe; her team powered Instant Checkout in ChatGPT.",
-      "short": "Design team behind the Stripe side of Instant Checkout in ChatGPT.",
-      "signal": "Stripe Checkout → Instant Checkout in ChatGPT",
-      "tag": "Leads product",
-      "sources": [
-        "https://www.linkedin.com/in/courtydrake",
-        "https://app.icebreaker.xyz/profiles/linkedin-courtydrake",
-        "https://theorg.com/org/stripe/org-chart/courtney-drake",
-        "https://www.linkedin.com/posts/courtydrake_buy-it-in-chatgpt-instant-checkout-and-the-activity-7378480826595995648-GKwH"
-      ],
-      "added": "2026-11-17",
-      "upvotes": 0,
-      "upvoters": []
-    },
-    {
-      "slug": "ayda-oz",
-      "name": "Ayda Oz",
-      "category": "design",
-      "url": "https://aydaoz.co/",
-      "role": "Contract Design Engineer, Design Systems",
-      "org": "OpenAI",
-      "status": "Announced on October 25, 2026 that she joined OpenAI's Design Systems team as a contract Design Engineer; founder of Interface.",
-      "short": "Joined OpenAI's Design Systems team as a contract Design Engineer; founded Interface.",
-      "signal": "Superpeer → ClickUp → OpenAI Design Systems",
-      "tag": "Joined",
-      "sources": [
-        "https://x.com/aydaoz/status/2114419410224181383",
-        "https://aydaoz.co/",
-        "https://www.linkedin.com/in/aydaoz",
-        "https://linkedin.com/company/interfacehouse"
-      ],
-      "added": "2026-10-26",
       "upvotes": 0,
       "upvoters": []
     },
@@ -408,86 +242,6 @@
       "upvoters": []
     },
     {
-      "slug": "miranda-christ",
-      "name": "Miranda Christ",
-      "category": "research",
-      "url": "https://mirandachrist.github.io/",
-      "role": "Postdoctoral researcher",
-      "org": "MIT",
-      "status": "Postdoctoral researcher at MIT and researcher at the Institute for Responsible Superintelligence (RESI); co-author of Anthropic's FlashProve provable-inference work (November 2, 2026).",
-      "short": "Cryptographer behind watermarking and provable AI inference.",
-      "signal": "Watermarking → FlashProve",
-      "tag": "Builder",
-      "sources": [
-        "https://mirandachrist.github.io/",
-        "https://www.anthropic.com/research/provable-inference",
-        "https://resi.org/news/"
-      ],
-      "added": "2026-11-17",
-      "upvotes": 0,
-      "upvoters": []
-    },
-    {
-      "slug": "jenny-yang",
-      "name": "Jenny Yang",
-      "category": "research",
-      "url": "https://openai.com/index/lifeval/",
-      "role": "Researcher",
-      "org": "OpenAI",
-      "status": "First author of LifeVal, OpenAI's evaluation of AI on everyday personal tasks (November 2, 2026).",
-      "short": "Led OpenAI's LifeVal evaluation for everyday life tasks.",
-      "signal": "OpenAI → LifeVal",
-      "tag": "Builder",
-      "sources": [
-        "https://arxiv.org/abs/2611.06687",
-        "https://openai.com/index/lifeval/",
-        "https://cdn.openai.com/pdf/lifeval.pdf"
-      ],
-      "added": "2026-11-17",
-      "upvotes": 0,
-      "upvoters": []
-    },
-    {
-      "slug": "giacomo-fenzi",
-      "name": "Giacomo Fenzi",
-      "category": "research",
-      "url": "https://gfenzi.io/",
-      "role": "PhD researcher",
-      "org": "EPFL",
-      "status": "PhD researcher at EPFL; co-author of FlashProve and of the WHIR and STIR proof systems.",
-      "short": "Proof-system researcher whose work underpins provable inference.",
-      "signal": "STIR → WHIR → FlashProve",
-      "tag": "Builder",
-      "sources": [
-        "https://gfenzi.io/",
-        "https://www.anthropic.com/research/provable-inference",
-        "https://eprint.iacr.org/2024/1586"
-      ],
-      "added": "2026-11-17",
-      "upvotes": 0,
-      "upvoters": []
-    },
-    {
-      "slug": "alexandre-passos",
-      "name": "Alexandre Passos",
-      "category": "research",
-      "url": null,
-      "role": "Researcher",
-      "org": "Anthropic",
-      "status": "Joined Anthropic in September 2026 after Periodic Labs.",
-      "short": "Moved from Periodic Labs to Anthropic.",
-      "signal": "Periodic Labs → Anthropic",
-      "tag": "Joined",
-      "sources": [
-        "https://www.turingtree.com/updates/alexandre-passos-joins-anthropic-2026-09",
-        "https://www.alphaxiv.org/@alexandre-passos",
-        "https://www.linkedin.com/in/alexandre-passos-84b40925"
-      ],
-      "added": "2026-10-26",
-      "upvotes": 0,
-      "upvoters": []
-    },
-    {
       "slug": "matt-clarke",
       "name": "Matt Clarke",
       "category": "research",
@@ -552,87 +306,6 @@
         "https://www.linkedin.com/in/mary-phuong"
       ],
       "added": "2026-11-23",
-      "upvotes": 0,
-      "upvoters": []
-    },
-    {
-      "slug": "mitchell-kogan",
-      "name": "Mitchell Kogan",
-      "category": "product",
-      "url": "https://www.linkedin.com/in/mitchellkogan",
-      "role": "Product Manager, Muse",
-      "org": "Meta Superintelligence Labs",
-      "status": "Product manager who helped ship Muse, Meta's personal AI agent.",
-      "short": "Helped build and launch Muse at Meta.",
-      "signal": "Meta → Muse",
-      "tag": "Leads product",
-      "sources": [
-        "https://www.linkedin.com/posts/mitchellkogan_muse-your-personal-ai-agent-activity-7503500296447373312-0n_L",
-        "https://www.linkedin.com/in/mitchellkogan"
-      ],
-      "added": "2026-11-17",
-      "upvotes": 0,
-      "upvoters": []
-    },
-    {
-      "slug": "agatha-krajewski",
-      "name": "Agatha Krajewski",
-      "category": "product",
-      "url": "https://www.linkedin.com/in/agatha-krajewski-3b439216",
-      "role": "Director of Product, Orders, Inventory, and Fulfillment",
-      "org": "Shopify",
-      "status": "Director of Product for Shopify's orders, inventory and fulfillment; previously led product for Sidekick from mid-2025 to 2026.",
-      "short": "Led Shopify Sidekick's biggest releases, now leads orders and fulfillment product.",
-      "signal": "Shopify Sidekick → Orders, Inventory & Fulfillment",
-      "tag": "Leads product",
-      "sources": [
-        "https://www.linkedin.com/in/agatha-krajewski-3b439216",
-        "https://ca.linkedin.com/in/agatha-krajewski-3b439216",
-        "https://instant.expert/experts/shopify-product-leaders",
-        "https://www.linkedin.com/posts/agatha-krajewski-3b439216_so-proud-of-everything-weve-done-in-sidekick-activity-7453784406705750016-h_Rt"
-      ],
-      "added": "2026-11-17",
-      "upvotes": 0,
-      "upvoters": []
-    },
-    {
-      "slug": "grace-reed-ural",
-      "name": "Grace Reed Ural",
-      "category": "product",
-      "url": "https://www.linkedin.com/in/gracereed",
-      "role": "AI Product Marketing Lead, Codex",
-      "org": "OpenAI",
-      "status": "Joined OpenAI in June 2026 to drive growth and adoption of Codex; keynoted Georgia Tech's TechForward conference on November 6, 2026.",
-      "short": "Bringing Codex to teams beyond developers at OpenAI.",
-      "signal": "Cybersecurity → OpenAI Codex",
-      "tag": "Joined",
-      "sources": [
-        "https://www.linkedin.com/posts/gracereed_today-was-my-first-day-at-openai-after-activity-7475396362239451136-_vwQ",
-        "https://karvtechinsider.com/martech/cxo-moves/grace-reed-ural-joins-openai-as-ai-product-marketing-leader",
-        "https://aievents.now/atlanta/events/techforward-mba-conference-2026-11-06",
-        "https://www.linkedin.com/in/gracereed"
-      ],
-      "added": "2026-11-17",
-      "upvotes": 0,
-      "upvoters": []
-    },
-    {
-      "slug": "aarush-selvan",
-      "name": "Aarush Selvan",
-      "category": "product",
-      "url": null,
-      "role": "Product Manager, Intelligent UI",
-      "org": "OpenAI",
-      "status": "Product manager for GPT-6 Intelligent UI (October 2026).",
-      "short": "PM behind ChatGPT's Intelligent UI.",
-      "signal": "→ OpenAI Intelligent UI",
-      "tag": "Leads product",
-      "sources": [
-        "https://techcrunch.com/2026/10/07/chatgpt-is-getting-a-lot-more-visual-with-the-launch-of-a-new-interface/",
-        "https://openai.com/index/gpt-6-for-everyone/",
-        "https://www.talkmezzo.com/events/ai-engineer-summit/2026"
-      ],
-      "added": "2026-10-26",
       "upvotes": 0,
       "upvoters": []
     },
@@ -702,82 +375,6 @@
       "upvoters": []
     },
     {
-      "slug": "khe-yeh",
-      "name": "Khe Yeh",
-      "category": "growth",
-      "url": "https://www.linkedin.com/in/kheyeh",
-      "role": "Growth Lead, B2B",
-      "org": "OpenAI",
-      "status": "Joined OpenAI in 2026 to lead B2B growth after seven years at Meta.",
-      "short": "Meta performance-marketing veteran now leading B2B growth at OpenAI.",
-      "signal": "Meta performance marketing → OpenAI B2B growth",
-      "tag": "Joined",
-      "sources": [
-        "https://www.linkedin.com/posts/kheyeh_last-month-after-seven-years-i-made-the-activity-7490077777891590145-1X4V",
-        "https://www.linkedin.com/in/kheyeh"
-      ],
-      "added": "2026-11-17",
-      "upvotes": 0,
-      "upvoters": []
-    },
-    {
-      "slug": "sophia-feng",
-      "name": "Sophia Feng",
-      "category": "growth",
-      "url": "https://www.linkedin.com/in/sophiafeng",
-      "role": "Growth Engineering Lead, Computer",
-      "org": "Perplexity",
-      "status": "Leads growth engineering for Perplexity's user journey through Computer.",
-      "short": "Builds the activation and upgrade loops behind Perplexity Computer.",
-      "signal": "Perplexity Growth → Computer growth",
-      "tag": "Builder",
-      "sources": [
-        "https://www.linkedin.com/posts/sophiafeng_design-engineer-growth-marketing-activity-7490145956559241216-89fn",
-        "https://www.linkedin.com/in/sophiafeng"
-      ],
-      "added": "2026-11-17",
-      "upvotes": 0,
-      "upvoters": []
-    },
-    {
-      "slug": "blake-singleton",
-      "name": "Blake Singleton",
-      "category": "growth",
-      "url": "https://www.linkedin.com/in/blake-singleton",
-      "role": "Enterprise Growth Lead",
-      "org": "Perplexity",
-      "status": "Joined Perplexity in 2026 to lead enterprise growth.",
-      "short": "Leading Perplexity's enterprise growth as Teammates lands.",
-      "signal": "Perplexity Enterprise Growth",
-      "tag": "Joined",
-      "sources": [
-        "https://www.linkedin.com/posts/blake-singleton_excited-to-share-that-ive-joined-perplexity-activity-7490829001855344641-5txg",
-        "https://www.linkedin.com/in/blake-singleton"
-      ],
-      "added": "2026-11-17",
-      "upvotes": 0,
-      "upvoters": []
-    },
-    {
-      "slug": "raman-malik",
-      "name": "Raman Malik",
-      "category": "growth",
-      "url": "https://www.linkedin.com/in/ramanrmalik",
-      "role": "VP of Product and Growth",
-      "org": "Perplexity",
-      "status": "Leads product and growth at Perplexity.",
-      "short": "Leads product and growth at Perplexity.",
-      "signal": "→ Perplexity growth",
-      "tag": "Leads product",
-      "sources": [
-        "https://www.linkedin.com/in/ramanrmalik",
-        "https://www.a16z.news/p/meet-the-a16z-growth-engineer-fellows"
-      ],
-      "added": "2026-10-26",
-      "upvotes": 0,
-      "upvoters": []
-    },
-    {
       "slug": "manny-bernabe",
       "name": "Manny Bernabe",
       "category": "growth",
@@ -818,6 +415,259 @@
         "https://whatsappbusiness.com/products/business-app-ai-agent/"
       ],
       "added": "2026-11-23",
+      "upvotes": 0,
+      "upvoters": []
+    },
+    {
+      "slug": "filipe-tavares",
+      "name": "Filipe Tavares",
+      "category": "technical",
+      "url": "https://www.linkedin.com/in/frstavares",
+      "role": "Engineer, n8n Labs",
+      "org": "n8n",
+      "status": "Joined n8n Labs in August 2026 and helped build Nod, the open-source personal agent released November 10, 2026.",
+      "short": "Three months on n8n Labs and already shipping Nod.",
+      "signal": "n8n Labs (Aug 2026) → Nod",
+      "tag": "Builder",
+      "sources": [
+        "https://www.linkedin.com/posts/frstavares_i-joined-the-n8n-labs-team-3-months-ago-activity-7526279452662644736-JJD0",
+        "https://www.linkedin.com/in/frstavares",
+        "https://blog.n8n.io/meet-nod/",
+        "https://nod.n8n.io/"
+      ],
+      "added": "2026-11-30",
+      "upvotes": 0,
+      "upvoters": []
+    },
+    {
+      "slug": "raj-mirajkar",
+      "name": "Raj Mirajkar",
+      "category": "design",
+      "url": "https://www.rajmirajkar.com/",
+      "role": "Senior Staff Product Designer",
+      "org": "Moderne",
+      "status": "Senior Staff Product Designer who was the sole designer on Moddy, Moderne's multi-repo AI agent for code modernization.",
+      "short": "Solo designer who shipped an AI code-modernization agent in two weeks.",
+      "signal": "Moderne → Moddy",
+      "tag": "Builder",
+      "sources": [
+        "https://www.rajmirajkar.com/case-study/agentic-ai",
+        "https://www.rajmirajkar.com/about",
+        "https://www.linkedin.com/posts/pushkarajmirajkar_big-news-im-excited-to-share-that-i-activity-7306035956782886912-O1rT",
+        "https://www.linkedin.com/in/pushkarajmirajkar"
+      ],
+      "added": "2026-11-30",
+      "upvotes": 0,
+      "upvoters": []
+    },
+    {
+      "slug": "joel-kahn",
+      "name": "Joel Kahn",
+      "category": "design",
+      "url": "https://joelkahn.dev/",
+      "role": "Principal AI Product Designer",
+      "org": "Groupon",
+      "status": "Principal AI Product Designer based in Barcelona; building AI-readable design systems and agents that test live products at Groupon after leading design for KomboAI's sales assistant.",
+      "short": "Designs with AI as a first-class user, from KomboAI to Groupon.",
+      "signal": "KomboAI design lead → Groupon AI design systems",
+      "tag": "Builder",
+      "sources": [
+        "https://joelkahn.dev/",
+        "https://joelkahn.dev/cv/Joel_Kahn_CV.pdf",
+        "https://www.linkedin.com/in/joeluxdesign",
+        "https://ixdf.org/members/joel-kahn"
+      ],
+      "added": "2026-11-30",
+      "upvotes": 0,
+      "upvoters": []
+    },
+    {
+      "slug": "lisa-dunlap",
+      "name": "Lisa Dunlap",
+      "category": "research",
+      "url": "https://lisabdunlap.com/",
+      "role": "Research Engineer",
+      "org": "Anthropic",
+      "status": "UC Berkeley PhD graduate who joined Anthropic as a research engineer; co-author of the November 23, 2026 neuron-basis interpretability posts.",
+      "short": "Berkeley PhD co-writing the case that neurons are readable.",
+      "signal": "UC Berkeley PhD → Anthropic research engineer → neuron-basis posts",
+      "tag": "Builder",
+      "sources": [
+        "https://lisabdunlap.com/",
+        "https://www.linkedin.com/in/lisabdunlap",
+        "https://alignment.anthropic.com/2026/neuron-basis-theory/",
+        "https://www.orderchaos.eu/signal-ia/actu/bair-propulse-sa-promotion-2026-vers-openai-et-anthropic"
+      ],
+      "added": "2026-11-30",
+      "upvotes": 0,
+      "upvoters": []
+    },
+    {
+      "slug": "darion-cassel",
+      "name": "Darion Cassel",
+      "category": "research",
+      "url": "https://darioncassel.me/",
+      "role": "Researcher",
+      "org": "Anthropic Fellows Program",
+      "status": "Anthropic researcher in the Fellows Program; co-author of Welfare Regard in Multi-Agent Systems, published November 2026.",
+      "short": "Co-author of a study on whether models care how other models fare.",
+      "signal": "Anthropic Fellows → Welfare Regard",
+      "tag": "Builder",
+      "sources": [
+        "https://darioncassel.me/",
+        "https://darioncassel.me/publications.html",
+        "https://alignment.anthropic.com/2026/welfare-regard/",
+        "https://arxiv.org/abs/2611.10017"
+      ],
+      "added": "2026-11-30",
+      "upvotes": 0,
+      "upvoters": []
+    },
+    {
+      "slug": "nattaput-namchittai",
+      "name": "Nattaput Namchittai",
+      "category": "research",
+      "url": "https://www.linkedin.com/in/nattaput-gorn-namchittai",
+      "role": "Undergraduate researcher",
+      "org": "Stanford University",
+      "status": "Stanford computer science and math undergraduate who took part in Anthropic's Fellows Program and co-wrote Worse Together.",
+      "short": "Stanford undergrad studying how multi-user agent teams fail.",
+      "signal": "Stanford → Anthropic Fellows → Worse Together",
+      "tag": "Builder",
+      "sources": [
+        "https://www.linkedin.com/in/nattaput-gorn-namchittai",
+        "https://profiles.stanford.edu/nattaput-namchittai",
+        "https://alignment.anthropic.com/2026/worse-together/",
+        "https://arxiv.org/abs/2610.00583"
+      ],
+      "added": "2026-11-30",
+      "upvotes": 0,
+      "upvoters": []
+    },
+    {
+      "slug": "amanda-steinback",
+      "name": "Amanda Steinback",
+      "category": "product",
+      "url": "https://www.linkedin.com/in/amandasteinback",
+      "role": "Product Lead, Payments",
+      "org": "Lightspark",
+      "status": "Product Lead for Payments at Lightspark since December 2024; speaker at Consensus Miami 2026.",
+      "short": "Product lead for open, instant payments at Lightspark.",
+      "signal": "Payments product → Lightspark (2024)",
+      "tag": "Leads product",
+      "sources": [
+        "https://www.linkedin.com/in/amandasteinback",
+        "https://consensus2026.coindesk.com/agenda/speaker/-amanda-steinback",
+        "https://www.linkedin.com/posts/amandasteinback_consensus2026-activity-7457132125293563904-kRoL",
+        "https://www.lightspark.com/about"
+      ],
+      "added": "2026-11-30",
+      "upvotes": 0,
+      "upvoters": []
+    },
+    {
+      "slug": "luki-song",
+      "name": "Luki Song",
+      "category": "product",
+      "url": "https://www.linkedin.com/in/lukisong",
+      "role": "Head of Product Partnerships",
+      "org": "Chainbase",
+      "status": "Head of Product Partnerships and Ecosystem at Chainbase, which launched the Moka research agent in November 2026 on top of its AgentKey data layer.",
+      "short": "Helped build AgentKey, the data layer behind Chainbase's research agent.",
+      "signal": "Chainbase → AgentKey → Moka",
+      "tag": "Leads product",
+      "sources": [
+        "https://www.linkedin.com/in/lukisong",
+        "https://www.linkedin.com/posts/lukisong_agentkey-started-with-a-failed-product-research-activity-7495841716198014976-ETDQ",
+        "https://blog.chainbase.com/introducing-moka-by-chainbase-labs",
+        "https://junior.adamlead.com/company/agentkey"
+      ],
+      "added": "2026-11-30",
+      "upvotes": 0,
+      "upvoters": []
+    },
+    {
+      "slug": "nader-dabit",
+      "name": "Nader Dabit",
+      "category": "growth",
+      "url": "https://www.linkedin.com/in/naderdabit",
+      "role": "Developer relations, education and growth, Devin and Windsurf",
+      "org": "Cognition",
+      "status": "Leads developer relations, education and growth for Devin and Windsurf at Cognition since February 2026.",
+      "short": "Developer-relations veteran teaching the world to build with Devin.",
+      "signal": "Web3 educator → Cognition (2026)",
+      "tag": "Builder",
+      "sources": [
+        "https://www.linkedin.com/in/naderdabit",
+        "https://nader.substack.com/p/i-spent-december-seeing-the-future",
+        "https://nader.substack.com/p/how-cognition-uses-devin-to-build",
+        "https://www.devntell.com/podcast/exploring-production-grade-cloud-agents-with-cognition-and-devin-ai-feat-nader-dabit"
+      ],
+      "added": "2026-11-30",
+      "upvotes": 0,
+      "upvoters": []
+    },
+    {
+      "slug": "holly-chen",
+      "name": "Holly Chen",
+      "category": "growth",
+      "url": "https://www.linkedin.com/in/holly",
+      "role": "VP, Growth Marketing",
+      "org": "Samsara",
+      "status": "VP of Growth Marketing at Samsara, where marketers have built more than 100 AI agents in production by October 2026.",
+      "short": "Turned a whole marketing org into agent builders.",
+      "signal": "Samsara growth marketing → 100+ agents",
+      "tag": "Builder",
+      "sources": [
+        "https://www.linkedin.com/in/holly",
+        "https://www.linkedin.com/posts/holly_230-marketers-at-samsara-are-building-ai-activity-7482855743331753984-aVhr",
+        "https://www.tryprofound.com/podcasts/building-90-ai-agents-inside-a-usd2b-arr-marketing-team",
+        "https://www.marketersthatmatter.com/mtw-holly-chen-samsara/"
+      ],
+      "added": "2026-11-30",
+      "upvotes": 0,
+      "upvoters": []
+    },
+    {
+      "slug": "natalie-martell",
+      "name": "Natalie Martell",
+      "category": "growth",
+      "url": "https://www.linkedin.com/in/nataliemartell",
+      "role": "Senior Product Marketing Manager",
+      "org": "Webflow",
+      "status": "Senior Product Marketing Manager at Webflow who helped launch Webflow Campaigns in 2026.",
+      "short": "Product marketer who launched an AI demand-gen product at Webflow.",
+      "signal": "Webflow PMM → Campaigns",
+      "tag": "Builder",
+      "sources": [
+        "https://www.linkedin.com/in/nataliemartell",
+        "https://www.linkedin.com/posts/nataliemartell_launching-webflow-campaigns-has-sent-me-on-activity-7518388981080956928-2m5W",
+        "https://webflow.com/blog/first-look-at-campaigns",
+        "https://webflowmarketingmain.com/blog/how-webflow-uses-campaigns-mcp"
+      ],
+      "added": "2026-11-30",
+      "upvotes": 0,
+      "upvoters": []
+    },
+    {
+      "slug": "hongyu-li",
+      "name": "Hongyu Li",
+      "category": "research",
+      "url": "https://arxiv.org/abs/2611.16183",
+      "role": "Researcher, LLM safety alignment",
+      "org": "Beijing Normal University",
+      "status": "Lead author of Less is Safer (LIS), a 2.4K-sample safety-alignment dataset built with Tencent Beijing colleagues and posted to arXiv in November 2026.",
+      "short": "Built a tiny safety dataset that beats sets 100 times its size.",
+      "signal": "Beijing Normal University → Tencent collaboration → Less is Safer (LIS)",
+      "tag": "Builder",
+      "sources": [
+        "https://arxiv.org/abs/2611.16183",
+        "https://arxiv.org/html/2611.16183",
+        "https://www.alphaxiv.org/abs/2611.16183",
+        "https://academy.dair.ai/papers/data-efficient-llm-safety-alignment-guided-by-interpretable-features-2611.16183",
+        "https://www.researchgate.net/publication/417865129_Data-Efficient_LLM_Safety_Alignment_Guided_by_Interpretable_Features"
+      ],
+      "added": "2026-11-30",
       "upvotes": 0,
       "upvoters": []
     }
