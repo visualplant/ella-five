@@ -7135,6 +7135,1085 @@
         },
         "provisional": true
       }
+    ],
+    "albert-alises-sorribas": [
+      {
+        "date": "2026-11-30",
+        "signals": {
+          "role": 1,
+          "press": 0,
+          "stage": 0,
+          "following": 0,
+          "peers": 0
+        },
+        "followingCounts": {
+          "x": 13,
+          "linkedin": null,
+          "github": 144,
+          "substack": null,
+          "observedAt": "2026-11-30"
+        },
+        "total": 1,
+        "level": 1,
+        "note": "Senior AI Engineer and founding member of n8n Labs; he is the top code contributor to Nod, the open-source personal agent released November 10, 2026.",
+        "sources": [
+          {
+            "url": "https://github.com/aalises",
+            "signal": "following"
+          },
+          {
+            "url": "https://x.com/aalises",
+            "signal": "following"
+          },
+          {
+            "url": "https://github.com/n8n-io/nod",
+            "signal": "role"
+          },
+          {
+            "url": "https://blog.n8n.io/meet-nod/",
+            "signal": "role"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "maosheng-guo": [
+      {
+        "date": "2026-11-30",
+        "signals": {
+          "role": 0,
+          "press": 0,
+          "stage": 0,
+          "following": 0,
+          "peers": 0
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": 5,
+          "substack": null,
+          "observedAt": "2026-11-30"
+        },
+        "total": 0,
+        "level": 1,
+        "note": "Machine Learning Engineer at Diffbot since 2020; authored the November 9, 2026 Diffbot Search Agent announcement.",
+        "sources": [
+          {
+            "url": "https://www.diffbot.com/blog/introducing-diffbot-search-agent",
+            "signal": "role"
+          },
+          {
+            "url": "https://blog.diffbot.com/welcome-maosheng-machine-learning-engineer/",
+            "signal": "role"
+          },
+          {
+            "url": "https://github.com/gmsh",
+            "signal": "following"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "shailesh-vasandani": [
+      {
+        "date": "2026-11-30",
+        "signals": {
+          "role": 2,
+          "press": 0,
+          "stage": 0,
+          "following": 0,
+          "peers": 0
+        },
+        "followingCounts": {
+          "x": 24,
+          "linkedin": null,
+          "github": 17,
+          "substack": null,
+          "observedAt": "2026-11-30"
+        },
+        "total": 2,
+        "level": 1,
+        "note": "Founding software engineer at Rain and interim VP of Engineering since October 2026; Rain launched Agent Vaults in November 2026.",
+        "sources": [
+          {
+            "url": "https://shaile.sh/",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.rain.xyz/resources/introducing-rain-agent-vaults-embedded-payments-for-ai-agents",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/shaileshcodes",
+            "signal": "following"
+          },
+          {
+            "url": "https://github.com/svasandani",
+            "signal": "following"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "miguel-rios-berrios": [
+      {
+        "date": "2026-11-30",
+        "signals": {
+          "role": 2,
+          "press": 3,
+          "stage": 0,
+          "following": 2,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": 10326,
+          "linkedin": null,
+          "github": 64,
+          "substack": null,
+          "observedAt": "2026-11-30"
+        },
+        "total": 8,
+        "level": 2,
+        "note": "Co-founder and CTO of Parcha Labs (GREP and AgentRun); interviewed on Telemundo's RayosX in September 2026, and released AgentRun's open-source alpha on November 10, 2026.",
+        "sources": [
+          {
+            "url": "https://grep.ai/about",
+            "signal": "role"
+          },
+          {
+            "url": "https://agentrun.ai/blog/introducing-agentrun-run-smarter-agents-use-fewer-tokens",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/miguelriosberrios_mi-entrevista-en-rayosx-en-telemundo-esta-activity-7506461585666912256-j5Yq",
+            "signal": "press"
+          },
+          {
+            "url": "https://x.com/MiguelriosEN",
+            "signal": "following"
+          },
+          {
+            "url": "https://github.com/miguelrios",
+            "signal": "following"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "alex-patrascu": [
+      {
+        "date": "2026-11-30",
+        "signals": {
+          "role": 2,
+          "press": 1,
+          "stage": 0,
+          "following": null,
+          "peers": 0
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-11-30"
+        },
+        "total": 4,
+        "level": 1,
+        "note": "Automation Engineering Manager at Carta; named among the people who build Evergreen, Carta's multiplayer coding platform released November 5, 2026.",
+        "sources": [
+          {
+            "url": "https://evergreen.carta.com/blog/introducing-evergreen",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.linkedin.com/in/alexpatrascu",
+            "signal": "role"
+          }
+        ],
+        "spotted": true,
+        "nullReasons": {
+          "following": "No reliable public follower counts found."
+        },
+        "provisional": true
+      }
+    ],
+    "pat-capulong": [
+      {
+        "date": "2026-11-30",
+        "signals": {
+          "role": 1,
+          "press": 0,
+          "stage": 0,
+          "following": 0,
+          "peers": 0
+        },
+        "followingCounts": {
+          "x": 275,
+          "linkedin": null,
+          "github": 4,
+          "substack": null,
+          "observedAt": "2026-11-30"
+        },
+        "total": 1,
+        "level": 1,
+        "note": "Designer at Lightspark since 2023; designed the Agent Accounts launch pages for the November 17, 2026 release.",
+        "sources": [
+          {
+            "url": "https://patcapulong.com/",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.lightspark.com/news/lightspark/introducing-lightspark-agent-accounts",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/patcapulong",
+            "signal": "following"
+          },
+          {
+            "url": "https://github.com/patcapulong",
+            "signal": "following"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "sandeep-baskaran": [
+      {
+        "date": "2026-11-30",
+        "signals": {
+          "role": 1,
+          "press": 0,
+          "stage": 0,
+          "following": 0,
+          "peers": 0
+        },
+        "followingCounts": {
+          "x": 402,
+          "linkedin": null,
+          "github": 13,
+          "substack": null,
+          "observedAt": "2026-11-30"
+        },
+        "total": 1,
+        "level": 1,
+        "note": "Senior UX Designer at IBM; built BABU, a Figma-canvas plugin so IBM Bob can work in design files.",
+        "sources": [
+          {
+            "url": "https://sandeepbaskaran.com/projects/babu",
+            "signal": "role"
+          },
+          {
+            "url": "https://sandeepbaskaran.com/",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/SandeepBaskaran",
+            "signal": "following"
+          },
+          {
+            "url": "https://github.com/SandeepBaskaran",
+            "signal": "following"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "roman-kovalenko": [
+      {
+        "date": "2026-11-30",
+        "signals": {
+          "role": 2,
+          "press": 0,
+          "stage": 0,
+          "following": null,
+          "peers": 0
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-11-30"
+        },
+        "total": 3,
+        "level": 1,
+        "note": "Head of Design at Wirex; the company launched Navoka, an AI agent with its own bank account, in 2026.",
+        "sources": [
+          {
+            "url": "https://theorg.com/org/wirex/org-chart/roman-kovalenko",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.linkedin.com/in/roman-kovalenko-des",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.prnewswire.com/news-releases/wirex-launches-navoka-an-ai-agent-that-pays-from-its-own-bank-account-and-card-302938065.html",
+            "signal": "press"
+          }
+        ],
+        "spotted": true,
+        "nullReasons": {
+          "following": "No reliable public follower counts found."
+        },
+        "provisional": true
+      }
+    ],
+    "geoff-teehan": [
+      {
+        "date": "2026-11-30",
+        "signals": {
+          "role": 3,
+          "press": 1,
+          "stage": 0,
+          "following": 2,
+          "peers": 2
+        },
+        "followingCounts": {
+          "x": 23788,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-11-30"
+        },
+        "total": 8,
+        "level": 3,
+        "note": "Chief Design Officer at Lightspark since 2022; appeared on Dive Club on September 23, 2026, and his team shipped Agent Accounts on November 17, 2026.",
+        "sources": [
+          {
+            "url": "https://www.lightspark.com/about",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/gt",
+            "signal": "following"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=Lmr2Ud2A0ew",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.lightspark.com/news/lightspark/introducing-lightspark-agent-accounts",
+            "signal": "role"
+          }
+        ],
+        "spotted": true,
+        "nudge": 1,
+        "nudgeReason": "Co-founded Teehan+Lax and later led design at Facebook; the current 12-month press cycle is light relative to how widely he is already known in the field."
+      }
+    ],
+    "zach-leach": [
+      {
+        "date": "2026-11-30",
+        "signals": {
+          "role": 3,
+          "press": 0,
+          "stage": 1,
+          "following": 0,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": 411,
+          "linkedin": null,
+          "github": 11,
+          "substack": null,
+          "observedAt": "2026-11-30"
+        },
+        "total": 5,
+        "level": 2,
+        "note": "Head of Design and founding designer at Gamma; spoke at San Francisco Design Week on June 10, 2026, about how Gamma's design team prototypes in Claude Code.",
+        "sources": [
+          {
+            "url": "https://design.gamma.site/",
+            "signal": "role"
+          },
+          {
+            "url": "https://sfdesignweek.org/event/a-week-inside-an-ai-native-design-team/",
+            "signal": "stage"
+          },
+          {
+            "url": "https://x.com/thisiszach",
+            "signal": "following"
+          },
+          {
+            "url": "https://github.com/zleach",
+            "signal": "following"
+          },
+          {
+            "url": "https://www.linkedin.com/in/zleach",
+            "signal": "role"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "nate-soares": [
+      {
+        "date": "2026-11-30",
+        "signals": {
+          "role": 3,
+          "press": 4,
+          "stage": 3,
+          "following": 2,
+          "peers": 3
+        },
+        "followingCounts": {
+          "x": 25221,
+          "linkedin": null,
+          "github": 209,
+          "substack": 323,
+          "observedAt": "2026-11-30"
+        },
+        "total": 15,
+        "level": 4,
+        "note": "President of MIRI and co-author of the 2025 book If Anyone Builds It, Everyone Dies; interviewed by CNBC, Fortune and Newsweek in 2026, and spoke at the Munich Security Conference in February 2026.",
+        "sources": [
+          {
+            "url": "https://intelligence.org/team/nate-soares/",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.cnbc.com/video/2026/10/08/china-wouldnt-want-to-build-ai-that-could-kill-everyone-ai-expert-nate-soares.html",
+            "signal": "press"
+          },
+          {
+            "url": "https://fortune.com/2026/10/27/ai-humanity-nate-soares-401k-retirement/",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/machine-intelligence-research-institute_at-this-years-munich-security-conference-activity-7430395478388768768-MaPJ",
+            "signal": "stage"
+          },
+          {
+            "url": "https://x.com/So8res",
+            "signal": "following"
+          },
+          {
+            "url": "https://so8res.substack.com/",
+            "signal": "following"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "jasmine-shone": [
+      {
+        "date": "2026-11-30",
+        "signals": {
+          "role": 0,
+          "press": 0,
+          "stage": 0,
+          "following": 0,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": 1,
+          "substack": null,
+          "observedAt": "2026-11-30"
+        },
+        "total": 1,
+        "level": 1,
+        "note": "MIT undergraduate and Anthropic Research Fellow since August 2026; co-author of Anthropic's November 23, 2026 neuron-basis interpretability posts.",
+        "sources": [
+          {
+            "url": "https://jasshone.github.io/",
+            "signal": "role"
+          },
+          {
+            "url": "https://alignment.anthropic.com/2026/neuron-basis-applications/",
+            "signal": "peers"
+          },
+          {
+            "url": "https://alignment.anthropic.com/2026/neuron-basis-theory/",
+            "signal": "role"
+          },
+          {
+            "url": "https://github.com/jasshone",
+            "signal": "following"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "marcus-armstrong": [
+      {
+        "date": "2026-11-30",
+        "signals": {
+          "role": 0,
+          "press": 0,
+          "stage": 0,
+          "following": null,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-11-30"
+        },
+        "total": 1,
+        "level": 1,
+        "note": "Researcher at the University of Houston; first author of the November 2026 paper Interpretability Is Not Model-Specific.",
+        "sources": [
+          {
+            "url": "https://arxiv.org/abs/2611.12675",
+            "signal": "peers"
+          },
+          {
+            "url": "https://arxiv.org/abs/2610.04512",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.linkedin.com/in/marcus-armstrong-477878163",
+            "signal": "role"
+          }
+        ],
+        "spotted": true,
+        "nullReasons": {
+          "following": "No reliable public follower counts found."
+        },
+        "provisional": true
+      }
+    ],
+    "ariana-azarbal": [
+      {
+        "date": "2026-11-30",
+        "signals": {
+          "role": 2,
+          "press": 0,
+          "stage": 0,
+          "following": 0,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": 92,
+          "linkedin": null,
+          "github": 1,
+          "substack": null,
+          "observedAt": "2026-11-30"
+        },
+        "total": 3,
+        "level": 1,
+        "note": "Alignment researcher at Anthropic; co-author of Welfare Regard in Multi-Agent Systems, published November 2026.",
+        "sources": [
+          {
+            "url": "https://arianaazarbal.github.io/",
+            "signal": "role"
+          },
+          {
+            "url": "https://alignment.anthropic.com/2026/welfare-regard/",
+            "signal": "peers"
+          },
+          {
+            "url": "https://arxiv.org/abs/2611.10017",
+            "signal": "peers"
+          },
+          {
+            "url": "https://x.com/arianaazarbal",
+            "signal": "following"
+          },
+          {
+            "url": "https://github.com/arianaazarbal",
+            "signal": "following"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "sahan-paliskara": [
+      {
+        "date": "2026-11-30",
+        "signals": {
+          "role": 0,
+          "press": 0,
+          "stage": 0,
+          "following": 0,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": 0,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-11-30"
+        },
+        "total": 1,
+        "level": 1,
+        "note": "Completed Anthropic's AI Safety Fellows program in September 2026; co-author of Worse Together, on multi-user multi-agent teams.",
+        "sources": [
+          {
+            "url": "https://alignment.anthropic.com/2026/worse-together/",
+            "signal": "peers"
+          },
+          {
+            "url": "https://arxiv.org/abs/2610.00583",
+            "signal": "peers"
+          },
+          {
+            "url": "https://www.linkedin.com/in/sahan-paliskara",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/SahanPaliskara",
+            "signal": "following"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "chethan-shriyan": [
+      {
+        "date": "2026-11-30",
+        "signals": {
+          "role": 2,
+          "press": 1,
+          "stage": 2,
+          "following": null,
+          "peers": 0
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-11-30"
+        },
+        "total": 6,
+        "level": 2,
+        "note": "Principal Product Manager at AWS for Amazon Bedrock AgentCore payments, generally available in November 2026; he presented the work at the Stripe Developer Conference and in an AgentGlass talk.",
+        "sources": [
+          {
+            "url": "https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-agentcore-payments-is-now-generally-available-enabling-agents-to-transact-safely-and-autonomously-at-scale/",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=gz8Vii5RUGM",
+            "signal": "stage"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=usUS646kG8I",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.linkedin.com/in/chethanshriyan",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/chethanshriyan_had-a-great-time-at-the-stripe-developer-conference-activity-7509734122659934208-yNnv",
+            "signal": "stage"
+          }
+        ],
+        "spotted": true,
+        "nullReasons": {
+          "following": "No reliable public follower counts found."
+        },
+        "provisional": true
+      }
+    ],
+    "pooja-shah": [
+      {
+        "date": "2026-11-30",
+        "signals": {
+          "role": 2,
+          "press": 2,
+          "stage": 0,
+          "following": null,
+          "peers": 0
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-11-30"
+        },
+        "total": 5,
+        "level": 2,
+        "note": "Head of Product at Rain since December 2025, after Rain acquired Fern, the company she founded; appeared on The Payments Shed at Money20/20 USA 2026 and in a November 16, 2026 Paypers interview.",
+        "sources": [
+          {
+            "url": "https://www.rain.xyz/resources/behind-the-buy-strengthening-rains-core-infrastructure-with-fern",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.rain.xyz/resources/introducing-rain-agent-vaults-embedded-payments-for-ai-agents",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=Gbe4F66acZE",
+            "signal": "press"
+          },
+          {
+            "url": "https://thepaypers.com/crypto-web3-and-cbdc/interviews/from-wallet-to-checkout-how-a-stablecoin-card-actually-works",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.linkedin.com/in/pooja01",
+            "signal": "role"
+          }
+        ],
+        "spotted": true,
+        "nullReasons": {
+          "following": "No reliable public follower counts found."
+        },
+        "provisional": true
+      }
+    ],
+    "johan-cutych": [
+      {
+        "date": "2026-11-30",
+        "signals": {
+          "role": 1,
+          "press": 0,
+          "stage": 0,
+          "following": 0,
+          "peers": 0
+        },
+        "followingCounts": {
+          "x": 590,
+          "linkedin": null,
+          "github": 16,
+          "substack": null,
+          "observedAt": "2026-11-30"
+        },
+        "total": 1,
+        "level": 1,
+        "note": "On the n8n product team and part of n8n Labs; introduced Nod, the open-source personal agent, to the n8n community on November 11, 2026.",
+        "sources": [
+          {
+            "url": "https://community.n8n.io/t/nod-an-open-source-personal-agent-with-its-own-computer-research-preview-from-n8n-labs/328026",
+            "signal": "role"
+          },
+          {
+            "url": "https://blog.n8n.io/meet-nod/",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/johancutych",
+            "signal": "following"
+          },
+          {
+            "url": "https://github.com/johancutych",
+            "signal": "following"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "noah-zweben": [
+      {
+        "date": "2026-11-30",
+        "signals": {
+          "role": 2,
+          "press": 0,
+          "stage": 2,
+          "following": 2,
+          "peers": 0
+        },
+        "followingCounts": {
+          "x": 36784,
+          "linkedin": null,
+          "github": 116,
+          "substack": null,
+          "observedAt": "2026-11-30"
+        },
+        "total": 6,
+        "level": 2,
+        "note": "Product Manager on Anthropic's Claude Code team and the Agent SDK; gave a workshop at Code w/ Claude in San Francisco on May 6, 2026.",
+        "sources": [
+          {
+            "url": "https://www.linkedin.com/in/noahzweben",
+            "signal": "role"
+          },
+          {
+            "url": "https://claude.com/code-with-claude/session/sf-build-a-proactive-agent-workflow-with-claude-code",
+            "signal": "stage"
+          },
+          {
+            "url": "https://www.eventbrite.com/e/ai-through-a-jewish-lens-tickets-2003994030090",
+            "signal": "stage"
+          },
+          {
+            "url": "https://x.com/noahzweben",
+            "signal": "following"
+          },
+          {
+            "url": "https://github.com/noahzweben",
+            "signal": "following"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "armond-zamanyan": [
+      {
+        "date": "2026-11-30",
+        "signals": {
+          "role": 3,
+          "press": 0,
+          "stage": 0,
+          "following": null,
+          "peers": 0
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-11-30"
+        },
+        "total": 4,
+        "level": 1,
+        "note": "Senior Director of Product at Lightspark, which launched Agent Accounts on November 17, 2026; previously spent more than 12 years on payments at Google.",
+        "sources": [
+          {
+            "url": "https://www.lightspark.com/about",
+            "signal": "role"
+          },
+          {
+            "url": "https://people.equilar.com/bio/person/armond-zamanyan-lightspark/85043552",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.lightspark.com/news/lightspark/introducing-lightspark-agent-accounts",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.linkedin.com/in/armondzamanyan",
+            "signal": "role"
+          }
+        ],
+        "spotted": true,
+        "nullReasons": {
+          "following": "No reliable public follower counts found."
+        },
+        "provisional": true
+      }
+    ],
+    "kristin-fracchia": [
+      {
+        "date": "2026-11-30",
+        "signals": {
+          "role": 3,
+          "press": 2,
+          "stage": 1,
+          "following": 0,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": 99,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-11-30"
+        },
+        "total": 7,
+        "level": 2,
+        "note": "Leads growth and marketing at Gamma; spoke at HumanX Amsterdam on September 24, 2026, and appeared on the TNW Podcast on November 11, 2026.",
+        "sources": [
+          {
+            "url": "https://thenextweb.com/news/kristin-fracchia-gamma-ai-second-buyer-marketing-tnw-podcast",
+            "signal": "press"
+          },
+          {
+            "url": "https://podcast.thenextweb.com/episodes/from-worst-idea-ever-to-100m-users-kristin-fracchia-gamma",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.humanx.co/europe/2026/agenda/hiring-or-automating-how-the-best-companies-scale",
+            "signal": "stage"
+          },
+          {
+            "url": "https://x.com/KristinFracchia",
+            "signal": "following"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/kristinfracchia_i-lead-growth-gamma-creator-marketing-is-activity-7526666271791140878-wBsq",
+            "signal": "role"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "achkan-chavoushi": [
+      {
+        "date": "2026-11-30",
+        "signals": {
+          "role": 2,
+          "press": 1,
+          "stage": 0,
+          "following": 0,
+          "peers": 0
+        },
+        "followingCounts": {
+          "x": 229,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-11-30"
+        },
+        "total": 3,
+        "level": 1,
+        "note": "Joined Nuvo in May 2026 as Head of Growth and GTM; appeared on the Conquête podcast on November 11, 2026, to discuss his first 90 days.",
+        "sources": [
+          {
+            "url": "https://www.linkedin.com/in/achkan",
+            "signal": "role"
+          },
+          {
+            "url": "https://podcast.ausha.co/conquete-jordan-chenevier/les-90-premiers-jours-d-un-head-of-growth-ai-native-achkan-chavoushi-growth-gtm-nuvo",
+            "signal": "press"
+          },
+          {
+            "url": "https://x.com/Achkan",
+            "signal": "following"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/achkan_after-two-years-at-rippling-im-joining-activity-7457323529739382784-0IJE",
+            "signal": "role"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "ophir-prusak": [
+      {
+        "date": "2026-11-30",
+        "signals": {
+          "role": 2,
+          "press": 0,
+          "stage": 2,
+          "following": 0,
+          "peers": 0
+        },
+        "followingCounts": {
+          "x": 161,
+          "linkedin": null,
+          "github": 3,
+          "substack": null,
+          "observedAt": "2026-11-30"
+        },
+        "total": 4,
+        "level": 1,
+        "note": "Staff Product Marketing Manager at n8n; wrote the November 10, 2026 launch posts for n8n 3.0 and Nod, and spoke at n8n's In the Loop conference in Berlin in October 2026.",
+        "sources": [
+          {
+            "url": "https://blog.n8n.io/author/ophir/",
+            "signal": "role"
+          },
+          {
+            "url": "https://blog.n8n.io/meet-nod/",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/ophirprusak_ill-be-giving-a-talk-at-in-the-loop-activity-7508260783290736640-8uDB",
+            "signal": "stage"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/ophirprusak_building-n8n-workflows-with-ai-luma-activity-7487558952466137090-q7qk",
+            "signal": "stage"
+          },
+          {
+            "url": "https://x.com/prutwo",
+            "signal": "following"
+          },
+          {
+            "url": "https://github.com/prutwo",
+            "signal": "following"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "alex-gillette": [
+      {
+        "date": "2026-11-30",
+        "signals": {
+          "role": 3,
+          "press": 1,
+          "stage": 0,
+          "following": null,
+          "peers": 0
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-11-30"
+        },
+        "total": 5,
+        "level": 2,
+        "note": "VP, Fintech at Lightspark since June 2026, after commercial leadership at Ripple; discussed the Agent Accounts launch on The Financial News Network on November 21, 2026.",
+        "sources": [
+          {
+            "url": "https://www.lightspark.com/news/lightspark/expand-go-to-market-team",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=pw_DkWxzpQI",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/alexandergillette_what-anthropics-81b-ipo-means-for-the-future-activity-7529939803786817537-FIMp",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.linkedin.com/in/alexandergillette",
+            "signal": "role"
+          }
+        ],
+        "spotted": true,
+        "nullReasons": {
+          "following": "No reliable public follower counts found."
+        },
+        "provisional": true
+      }
+    ],
+    "eoin-mcguinness": [
+      {
+        "date": "2026-11-30",
+        "signals": {
+          "role": 2,
+          "press": 1,
+          "stage": 1,
+          "following": 0,
+          "peers": 0
+        },
+        "followingCounts": {
+          "x": 3,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-11-30"
+        },
+        "total": 4,
+        "level": 1,
+        "note": "Head of GTM at Instantly; spoke on Demand House in October 2026 and appeared on The GTM Game podcast on November 2, 2026.",
+        "sources": [
+          {
+            "url": "https://www.linkedin.com/in/eoinmcguinnessgtm",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=JbXQ4V9oCkY",
+            "signal": "stage"
+          },
+          {
+            "url": "https://www.listennotes.com/podcasts/the-gtm-game/how-to-fix-cold-email-with-HC_amzZt82j/",
+            "signal": "press"
+          },
+          {
+            "url": "https://x.com/eoinmcguinness",
+            "signal": "following"
+          }
+        ],
+        "spotted": true
+      }
     ]
   }
 }
