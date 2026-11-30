@@ -47,9 +47,9 @@ export function verify(token: string, action: Payload["a"]): Payload | null {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /** Raw Resend call; retries 429s (honouring retry-after) up to 3 times. */
-export async function resendFetch(path: string, method = "GET", body?: unknown) {
+export async function resendFetch(path: string, method = "GET", body?: unknown, extraHeaders?: Record<string, string>) {
   for (let attempt = 0; ; attempt++) {
-    const r = await fetch(`https://api.resend.com${path}`, { method, headers: { authorization: `Bearer ${KEY()}`, "content-type": "application/json", "user-agent": "ella-site/1.0" }, body: body ? JSON.stringify(body) : undefined });
+    const r = await fetch(`https://api.resend.com${path}`, { method, headers: { authorization: `Bearer ${KEY()}`, "content-type": "application/json", "user-agent": "ella-site/1.0", ...extraHeaders }, body: body ? JSON.stringify(body) : undefined });
     if (r.status !== 429 || attempt >= 3) return r;
     const wait = Number(r.headers.get("retry-after")) || 1;
     await sleep(Math.min(wait, 10) * 1000 + 100);
@@ -86,17 +86,21 @@ export async function sendListUpdateEmail(opts: {
   subject: string;
   textBody: string;
   htmlBody: string;
-}) {
+  idempotencyKey?: string;
+}): Promise<{ ok: boolean; id?: string; error?: string }> {
   const unsub = unsubscribeUrl(opts.email, opts.cats);
   const unsubPage = unsubscribePageUrl(opts.email, opts.cats);
-  return api("/emails", "POST", {
+  const r = await resendFetch("/emails", "POST", {
     from: process.env.EMAIL_FROM,
     to: opts.email,
     subject: opts.subject,
     headers: { "List-Unsubscribe": `<${unsub}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
     text: `${opts.textBody.trim()}\n\n—\nYou are subscribed as ${opts.email} to ${opts.names}.\nUnsubscribe or manage your subscription: ${unsubPage}`,
     html: `${opts.htmlBody}<hr style="border:0;border-top:1px solid #e4ddd2;margin:28px 0 14px"/><p style="font-size:12px;color:#9a8f82;line-height:1.5">You are subscribed as ${opts.email} to ${opts.names}. <a href="${unsubPage}" style="color:#6b6258">Unsubscribe?</a></p>`,
-  });
+  }, opts.idempotencyKey ? { "Idempotency-Key": opts.idempotencyKey } : undefined);
+  const j = (await r.json().catch(() => null)) as { id?: string; message?: string; error?: { message?: string } } | null;
+  if (!r.ok) return { ok: false, error: j?.error?.message || j?.message || `Resend rejected the send (${r.status})` };
+  return { ok: true, id: typeof j?.id === "string" ? j.id : undefined };
 }
 
 export async function sendRisingVerify(opts: {
