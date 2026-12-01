@@ -20,6 +20,8 @@ draft: false
 Body in Markdown.
 ```
 
+Walkthrough posts for a weekly list use slug `a-walk-through-the-<list>-list-YYYY-MM-DD` and title `A walk through the <List> list, <Month D>`, where the date is the list update date (not the posting day). Example: `a-walk-through-the-design-list-2026-11-30`, "A walk through the Design list, November 30".
+
 Required: `title`, `date` (YYYY-MM-DD), `excerpt`. Optional: `slug` (defaults to the filename), `category` (defaults to Notes), `related` (category slugs, plus `5x5`, `archive`, `rising-stars`; comma-separated is also fine), `draft` (`true` shows “Draft: not yet published” on the preview). `example: true` is still recognized for placeholder posts.
 
 Optional `metaTitle` is used verbatim as the browser and social title (no “ – Ella – AI Talent Tracker” suffix). Optional `updated` (YYYY-MM-DD) sets the post’s last-modified date; it defaults to `date`.

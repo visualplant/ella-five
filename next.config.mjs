@@ -16,6 +16,8 @@ export default {
       { source: "/ai/:category", destination: "/:category", permanent: true },
       { source: "/rising", destination: "/rising-stars", permanent: false },
       { source: "/archive/2026-10-20", destination: "/archive/2026-10-19", permanent: false },
+      { source: "/blog/a-walk-through-the-design-list", destination: "/blog/a-walk-through-the-design-list-2026-11-30", statusCode: 301 },
+      { source: "/blog/a-walk-through-the-technical-list", destination: "/blog/a-walk-through-the-technical-list-2026-11-30", statusCode: 301 },
     ];
   },
 };

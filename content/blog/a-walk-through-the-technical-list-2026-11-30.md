@@ -1,9 +1,9 @@
 ---
-title: "A walk through the Technical list"
+title: "A walk through the Technical list, November 30"
 date: 2026-11-30
 category: Lists
 excerpt: "Five new names on the Technical list, updated November 30: agents that can browse, search, pay, remember a job, or open a pull request — with a person still setting the limits."
-slug: a-walk-through-the-technical-list
+slug: a-walk-through-the-technical-list-2026-11-30
 related:
   - technical
   - 5x5
