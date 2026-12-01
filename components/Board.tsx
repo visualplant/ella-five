@@ -31,14 +31,14 @@ export default function Board({ v, week }: { v: Vertical; week?: string }) {
         </Link>
         <div className="b-meta">
           <HeaderSearch variant="board" />
-          {week ? <p className="b-upd"><Link href="/archive">Archive</Link> · Lists from <time dateTime={week}>{weekLabel(week)}</time></p> : <p className="b-upd">Updated <time dateTime={data.updated}>{formatUpdated(v.updated)}</time></p>}
+          {!week && <p className="b-upd">Updated <time dateTime={data.updated}>{formatUpdated(v.updated)}</time></p>}
         </div>
         <HeaderSubscribe variant="board" />
       </header>
       {week && (() => { const { prev, next } = archiveNeighbors(week); return (
         <div className="ar-banner">
           <h1 className="pv-kick">
-            <span className="pv-cat">Published</span>
+            <Link href="/archive">Archive</Link>
             <time className="pv-mute pv-no" dateTime={week}>{weekLabel(week)}</time>
             <PersonNav prev={prev} next={next} />
           </h1>
