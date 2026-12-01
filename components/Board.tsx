@@ -7,9 +7,10 @@ import GitHubMark from "@/components/GitHubMark";
 import CatIcon from "@/components/CatIcon";
 import HeaderSubscribe from "@/components/HeaderSubscribe";
 import HeaderSearch from "@/components/HeaderSearch";
-import { weeks, weekLabel } from "@/lib/weekly";
+import { weeks, weekLabel, archiveNeighbors } from "@/lib/weekly";
 import { profilePath } from "@/lib/people";
-import { archiveWeekChanges, archiveWeekTitle, breadcrumbLd } from "@/lib/seo";
+import { breadcrumbLd } from "@/lib/seo";
+import PersonNav from "@/components/PersonNav";
 
 export default function Board({ v, week }: { v: Vertical; week?: string }) {
   const hasArchive = weeks().length > 0;
@@ -34,10 +35,13 @@ export default function Board({ v, week }: { v: Vertical; week?: string }) {
         </div>
         <HeaderSubscribe variant="board" />
       </header>
-      {week && (() => { const changes = archiveWeekChanges(week, v); return (
+      {week && (() => { const { prev, next } = archiveNeighbors(week); return (
         <div className="ar-banner">
-          <h1 className="ar-h1">{archiveWeekTitle(week)}</h1>
-          {changes && <p className="ar-diff">{changes}</p>}
+          <h1 className="pv-kick">
+            <span className="pv-cat">Published</span>
+            <time className="pv-mute pv-no" dateTime={week}>{weekLabel(week)}</time>
+            <PersonNav prev={prev} next={next} />
+          </h1>
         </div>
       ); })()}
       <Tabs items={categories.map(({ slug, name }) => ({ slug, name }))} />

@@ -255,3 +255,12 @@ export function loadPosts(): BlogPost[] {
 export function getPost(slug: string): BlogPost | undefined {
   return loadPosts().find((p) => p.slug === slug);
 }
+
+/** Path of a published walkthrough for a dated list, or null when none exists. */
+export function walkthroughPath(listSlug: string, date: string): string | null {
+  if (!listSlug || !DATE_RE.test(date)) return null;
+  const slug = `a-walk-through-the-${listSlug}-list-${date}`;
+  const post = getPost(slug);
+  if (!post || post.draft || post.example) return null;
+  return `/blog/${post.slug}`;
+}

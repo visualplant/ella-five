@@ -10,7 +10,7 @@ import ShareButton from "@/components/ShareButton";
 import BadgeEmbed from "@/components/BadgeEmbed";
 import { appearancesFor } from "@/lib/badge-data";
 import { profilePath } from "@/lib/people";
-import { weekLabel } from "@/lib/weekly";
+import { listAppearancesFor } from "@/lib/appearances";
 import { pslug } from "@/lib/verticals";
 import { publicVisibility } from "@/lib/visibility";
 import "@/lib/public";
@@ -82,7 +82,8 @@ export default function PersonView({ v, c, p, appeared = [] }: { v: Vertical; c:
       ))}
     </ol>
   );
-  const appearedValue = appeared.length ? <span className="pv-list" key="ap">{appeared.map((w) => <Link key={w} href={`/archive/${w}`}>Lists from {weekLabel(w)}</Link>)}</span> : null;
+  const listAppearances = listAppearancesFor(pslug(p.name));
+  const appearedValue = listAppearances.length ? <span className="pv-list" key="ap">{listAppearances.map((a) => <Link key={`${a.listSlug}-${a.date}`} href={a.href}><time dateTime={a.date}>{a.label}</time></Link>)}</span> : null;
   const checked = p.updated || v.updated;
 
   const frozenRows: [string, React.ReactNode][] = [["Known for", p.short]];
@@ -95,7 +96,6 @@ export default function PersonView({ v, c, p, appeared = [] }: { v: Vertical; c:
   if (p.products?.length) frozenRows.push(["Products", <span className="pv-list" key="pr">{p.products.map((x) => <Ext key={x.url} href={x.url}>{x.name}</Ext>)}</span>]);
   if (p.notable?.length) frozenRows.push(["Notable work", <span className="pv-list" key="n">{p.notable.map((x) => x.url ? <Ext key={x.title} href={x.url}>{x.title}</Ext> : <span key={x.title}>{x.title}</span>)}</span>]);
   if (p.profiles?.length) frozenRows.push(["Public profiles", <span className="pv-list" key="pf">{p.profiles.map((x) => <Ext key={x.url} href={x.url}>{x.label}</Ext>)}</span>]);
-  if (p.added) frozenRows.push(["On the list since", <time key="a" dateTime={p.added}>{new Date(p.added + "T12:00:00Z").toLocaleDateString("en-US", { timeZone: "UTC", month: "long", day: "numeric", year: "numeric" })}</time>]);
   if (appearedValue) frozenRows.push(["Appeared in", appearedValue]);
   frozenRows.push(["Sources", sourcesValue], ["Last checked", <time key="t" dateTime={checked}>{formatUpdated(checked)}</time>]);
 
@@ -109,7 +109,6 @@ export default function PersonView({ v, c, p, appeared = [] }: { v: Vertical; c:
   if (p.products?.length) rows.push({ label: "Products", value: <span className="pv-list" key="pr">{p.products.map((x) => <Ext key={x.url} href={x.url}>{x.name}</Ext>)}</span> });
   if (p.notable?.length) rows.push({ label: "Notable work", value: <span className="pv-list" key="n">{p.notable.map((x) => x.url ? <Ext key={x.title} href={x.url}>{x.title}</Ext> : <span key={x.title}>{x.title}</span>)}</span> });
   if (p.profiles?.length) rows.push({ label: "Public profiles", value: <span className="pv-list" key="pf">{p.profiles.map((x) => <Ext key={x.url} href={x.url}>{x.label}</Ext>)}</span> });
-  if (p.added) rows.push({ label: "On the list since", value: <time key="a" dateTime={p.added}>{new Date(p.added + "T12:00:00Z").toLocaleDateString("en-US", { timeZone: "UTC", month: "long", day: "numeric", year: "numeric" })}</time> });
   if (appearedValue) rows.push({ label: "Appeared in", value: appearedValue, heading: true });
   rows.push({ label: "Sources", value: sourcesValue, heading: true }, { label: "Last checked", value: <time key="t" dateTime={checked}>{formatUpdated(checked)}</time> });
 
