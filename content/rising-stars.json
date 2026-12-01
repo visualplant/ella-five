@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T09:40:00-08:00",
+  "updated": "2026-11-30T23:29:44-08:00",
   "blurb": "Working notes on builders under consideration—not on the 5×5 yet. Anyone who has made Ella’s list can upvote a name or send a tip.",
   "people": [
     {
@@ -666,6 +666,31 @@
         "https://www.alphaxiv.org/abs/2611.16183",
         "https://academy.dair.ai/papers/data-efficient-llm-safety-alignment-guided-by-interpretable-features-2611.16183",
         "https://www.researchgate.net/publication/417865129_Data-Efficient_LLM_Safety_Alignment_Guided_by_Interpretable_Features"
+      ],
+      "added": "2026-11-30",
+      "upvotes": 0,
+      "upvoters": []
+    },
+    {
+      "slug": "alex-burdin",
+      "name": "Alex Burdin",
+      "category": "design",
+      "url": "https://burd.in/",
+      "role": "Designer",
+      "org": "Wabi",
+      "status": "Status unconfirmed. LinkedIn (checked 2026-11-30) lists Designer at Wabi since September 2025; his X profile the same day says previously at Wabi, Highlight, Pinterest, and Universe. His site says he led design at Pinterest's R&D team on AR experiences, including Try On, and later worked on generative-AI tools at Universe and Wabi.",
+      "short": "Designed Pinterest R&D's AR Try On experiences, then generative tools at Universe and Wabi.",
+      "signal": "red_mad_robot → Gero → Pinterest R&D → Universe → Highlight → Wabi",
+      "tag": "Builder",
+      "sources": [
+        "https://burd.in/",
+        "https://www.linkedin.com/in/buburdin",
+        "https://x.com/buburdin",
+        "https://techcrunch.com/2020/01/28/pinterest-launches-virtual-makeup-try-on-feature-starting-with-lipstick/",
+        "https://patents.google.com/patent/US20220122354A1/en",
+        "https://www.linkedin.com/posts/buburdin_pinterest-launches-virtual-makeup-try-on-activity-6628437267105091584-E24R",
+        "https://www.behance.net/burdin",
+        "https://github.com/buburdin"
       ],
       "added": "2026-11-30",
       "upvotes": 0,
