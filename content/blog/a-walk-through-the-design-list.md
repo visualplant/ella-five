@@ -1,30 +1,85 @@
 ---
-title: A walk through the Design list
-date: 2026-11-23
+title: "A walk through the Design list"
+date: 2026-11-30
 category: Lists
-excerpt: Five designers on this week’s board, in the order you will meet them, and a mid-November stretch when a lot of their work landed at once.
+excerpt: "Five new names on the Design list, updated November 30: agents that can hold money, edit a canvas, or fill a blank page — with a person still setting the limits."
 slug: a-walk-through-the-design-list
 related:
   - design
   - 5x5
-  - product
-  - research
+  - technical
 ---
 
-The current [[list:design]] list is for people who define how the rest of us experience AI products. I compiled it on November 23. This is a walk down that column, in the same order you will meet them on the [5×5](list:5x5). It is not a new set of picks, and it does not change anyone’s place.
+The [Design list](https://ellafive.com/design) was updated on November 30, 2026 at 10:00 AM PT, a complete rotation: five new people, in the order below. The previous edition, from [November 23](https://ellafive.com/archive/2026-11-23), was [Katarina Batina](https://ellafive.com/design/katarina-batina), [Geoff Barnes](https://ellafive.com/design/geoff-barnes), [Carmah Hawwari](https://ellafive.com/design/carmah-hawwari), [Annie Zhou](https://ellafive.com/design/annie-zhou) and [David Pasztor](https://ellafive.com/design/david-pasztor).
 
-What caught my eye, first, was the calendar. In the space of a few days in mid-November, four of these five people had a public launch or a public move. That is a lot of design work landing at once, which is exactly when a short list is useful.
+## no. 1 Pat Capulong, Lightspark
 
-[[Katarina Batina]] sits at the top. She joined Block in November to lead product design at Square, and she announced the move on November 18. Before that she was VP of Design at Shopify, after design roles at Meta, Artsy and ClassPass. In May she talked through Shopify’s bets on the shopping experience on Dive Club. I think of her as someone who has already led commerce design at Shopify and is now doing it from behind the counter at Square.
+On November 17, 2026, Lightspark launched Agent Accounts: money accounts an AI agent can hold, spend, receive and withdraw from, within limits the account holder sets. [Pat Capulong](https://ellafive.com/design/pat-capulong), no. 1 on Design, is a product designer at Lightspark, a role he dates to 2023. His own site describes a small design team led by Geoff Teehan. That same day he posted that they had shipped Agent Accounts, along with a new hero and product page. Lightspark's launch materials do not credit him – a typical pattern I notice.
 
-[[Geoff Barnes]] is Head of Design at Tavus, a role he has held since July 2025. That would be a clean headline on its own. The path to it is stranger, and better. He earned an MFA in painting at the University of Oregon, then spent eleven years at Google, from Assistant to Bard to Gemini, finishing as UX Lead for Gemini at Google DeepMind. Along the way he led the team that designed Deep Research. At Tavus he led the team that launched PAL Maker, a way to build your own conversational video companion. A painter’s eye, applied to talking software.
+Before Lightspark, he joined Honey in 2019 to lead its fintech vertical, and stayed through PayPal's acquisition of Honey in 2020.
 
-[[Carmah Hawwari]] designs and builds at Replit as a Member of Technical Staff, and she designed the experience for Replit Missions, which launched on November 17. You set a goal and a budget, and a swarm of agents does the work. She earned a B.S. in Design Engineering at Stanford in 2025, the same year she led the Apple Maps web redesign as a product design intern, then did AI design work at Vectara before joining Replit. If you want the product-side view of Missions, [[Samuel Spitz]] is on the [[list:product]] list this week, on the team behind the same launch.
+## no. 2 Sandeep Baskaran, IBM
 
-[[Annie Zhou]] is a Staff UX Designer at Google and the design lead for Project Genie, Google DeepMind’s world-model experience. On November 18, Project Genie added Genie 4, with real-time editing in natural language, native audio, a Project Genie agent, and a community gallery. She got there after designing for Assistant, Google Pay, Google Go, and Fitbit and Pixel Watch. The research and product chairs for the same launch are on this board too: [[Hang Qi]] on [[list:research]], and [[Diego Rivas]] on Product.
+[Sandeep Baskaran](https://ellafive.com/design/sandeep-baskaran), no. 2, is a Senior UX Designer at IBM. In 2026 he designed, built and shipped BABU, the Bob Automation Bridge Utility, an internal Figma plugin that lets IBM Bob work on the open canvas: create frames, insert real Carbon components, apply variables and save named checkpoints. His case study says he built it solo, after watching agents act on the canvas at Config 2026. Earlier that year, IBM Design's Medium publication carried his write-up of a Figma plugin that fixed the Carbon data-table workflow.
 
-[[David Pasztor]] founded UX studio in Budapest in 2013 and grew it into a design partner with more than 300 finished projects, in a dozen countries. On November 17 his team launched Arca, a coding agent built by designers for designers. It works with a product’s real components and turns approved ideas into code. A decade of agency craft, pointed at the last mile between a mock and something that ships.
+## no. 3 Roman Kovalenko, Wirex
 
-One more thing, because it is on the cards and it is easy to misread. Four of these five people have a Visibility of Under the radar. Katarina is Recognized. Visibility is how widely someone is already known. It is not a score for talent, and it does not change this order. I put them on the list because of the work.
+[Roman Kovalenko](https://ellafive.com/design/roman-kovalenko), no. 3, has been Head of Design at Wirex since December 2022, a role also listed on The Org and Village, and he leads design at COCA Wallet. In April 2026, a Wirex post about a refreshed identity credited him, with two colleagues, for that work.
 
-If you want sources, they are on the profiles. If you want the rest of the week, the full grid is on the 5×5.
+On November 12, 2026, Wirex launched Navoka, an agent with its own IBAN, debit card and wallets for USDC and EURC, which stays inside limits the user sets. PR Newswire carried the announcement the same day. No public source credits him on the product itself.
+
+## no. 4 Geoff Teehan, Lightspark
+
+[Geoff Teehan](https://ellafive.com/design/geoff-teehan), no. 4, is Chief Design Officer at Lightspark, a title the company's About page lists, and a role he has held since 2022. He co-founded Teehan+Lax in 2002, and in 2015 joined Facebook as a design director. On November 17, 2026 he posted that Lightspark had launched Agent Accounts, and that a very small team had built both the product and the launch film on a short timeline. In September 2026 [he spoke with Dive Club](https://www.youtube.com/watch?v=Lmr2Ud2A0ew) about how designers navigate change.
+
+## no. 5 Zach Leach, Gamma
+
+[Zach Leach](https://ellafive.com/design/zach-leach), no. 5, is Head of Design and founding designer at Gamma, as he has written on Gamma's own site, and the company's Design at Gamma page lists him as Head of Design. Gamma builds AI tools for creating and sharing ideas, including presentations and documents. In 2025 he walked through that work on Dive Club and on How I AI. In a November 11, 2026 interview on The Next Web's podcast, Gamma said the product had well over 100 million users, 80 percent of them outside the United States.
+
+## The pattern
+
+These five arrivals sit next to a tight run of public work, and one longer arc. Wirex launched Navoka on November 12. Lightspark launched Agent Accounts on November 17, the launch both Pat Capulong and Geoff Teehan posted about. Sandeep Baskaran shipped BABU in 2026, so an agent can act on a Figma canvas under Carbon's rules. Zach Leach's work is not a November launch; it is the design of a product Gamma says now has well over 100 million users.
+
+The products are different, but they rhyme. An agent gets an account with limits, a payments agent with its own IBAN, hands on a design canvas, or help with a blank page. In each case, a person is still in the loop — setting a spending limit, governing which components can land, or deciding what the product should feel like, and a company is often taking the credit. 
+
+## Sources
+
+- https://ellafive.com/design (checked 2026-12-01)
+- https://ellafive.com/design/pat-capulong (checked 2026-12-01)
+- https://ellafive.com/design/sandeep-baskaran (checked 2026-12-01)
+- https://ellafive.com/design/roman-kovalenko (checked 2026-12-01)
+- https://ellafive.com/design/geoff-teehan (checked 2026-12-01)
+- https://ellafive.com/design/zach-leach (checked 2026-12-01)
+- https://ellafive.com/archive/2026-11-23 (checked 2026-12-01)
+- https://ellafive.com/design/katarina-batina (checked 2026-12-01)
+- https://ellafive.com/design/geoff-barnes (checked 2026-12-01)
+- https://ellafive.com/design/carmah-hawwari (checked 2026-12-01)
+- https://ellafive.com/design/annie-zhou (checked 2026-12-01)
+- https://ellafive.com/design/david-pasztor (checked 2026-12-01)
+- https://patcapulong.com/ (checked 2026-12-01)
+- https://x.com/patcapulong/status/2122741883025903826 (checked 2026-12-01)
+- https://www.lightspark.com/news/lightspark/introducing-lightspark-agent-accounts (checked 2026-12-01)
+- https://www.lightspark.com/agent-accounts (checked 2026-12-01)
+- https://www.linkedin.com/in/patcapulong (checked 2026-12-01)
+- https://sandeepbaskaran.com/ (checked 2026-12-01)
+- https://sandeepbaskaran.com/projects/babu (checked 2026-12-01)
+- https://sandeepbaskaran.com/projects/carbon-data-table (checked 2026-12-01)
+- https://medium.com/design-ibm/i-built-a-figma-plugin-because-the-carbon-data-table-workflow-was-broken-6f9c16fb7c11 (checked 2026-12-01)
+- https://www.linkedin.com/in/sandeepbaskaran (checked 2026-12-01)
+- https://www.linkedin.com/in/roman-kovalenko-des (checked 2026-12-01)
+- https://theorg.com/org/wirex/org-chart/roman-kovalenko (checked 2026-12-01)
+- https://village.ai/person/roman-kovalenko-MjEyMjk0MzQ3 (checked 2026-12-01)
+- https://www.linkedin.com/posts/wirex-limited_wirexs-rebrand-journey-activity-7447267014697652224-q68E (checked 2026-12-01)
+- https://www.prnewswire.com/news-releases/wirex-launches-navoka-an-ai-agent-that-pays-from-its-own-bank-account-and-card-302938065.html (checked 2026-12-01)
+- https://www.linkedin.com/in/geoffteehan (checked 2026-12-01)
+- https://www.lightspark.com/about (checked 2026-12-01)
+- https://www.linkedin.com/posts/geoffteehan_we-gave-ai-agents-their-own-money-accounts-activity-7528624911783903232-CT1j (checked 2026-12-01)
+- https://teehanlax.com/story/our-next-act (checked 2026-12-01)
+- https://www.dandad.org/creative-community/directory/geoff-teehan (checked 2026-12-01)
+- https://www.youtube.com/watch?v=Lmr2Ud2A0ew (checked 2026-12-01)
+- https://www.linkedin.com/in/zleach (checked 2026-12-01)
+- https://design.gamma.site/ (checked 2026-12-01)
+- https://gamma.app/insights/beyond-just-be-creative-how-a-design-leader-tackles-the-dreaded-blank-canvas (checked 2026-12-01)
+- https://www.dive.club/deep-dives/zach-leach (checked 2026-12-01)
+- https://www.youtube.com/watch?v=hzPKb8bDvdY (checked 2026-12-01)
+- https://podcast.thenextweb.com/episodes/from-worst-idea-ever-to-100m-users-kristin-fracchia-gamma (checked 2026-12-01)
