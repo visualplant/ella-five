@@ -46,13 +46,15 @@ export const badgeSubtitle = (a: Pick<BadgeAppearance, "name" | "rank" | "week">
 /** Downloaded PNG file name (2x). */
 export const badgePngName = (a: Pick<BadgeAppearance, "week" | "category" | "rank">, theme: BadgeTheme) => `ella-5x5-${a.week}-${a.category}-${pad2(a.rank)}-${theme}@2x.png`;
 export const badgePath = (a: Pick<BadgeAppearance, "week" | "category" | "rank">, theme: BadgeTheme) => `/badge/${a.week}/${a.category}/${pad2(a.rank)}-${theme}.svg`;
-export const badgeTarget = (a: Pick<BadgeAppearance, "week" | "category" | "rank">) => `/archive/${a.week}#col-${a.category}-${a.rank}`;
+/** Archive landing tagged for Vercel Web Analytics. The page canonical stays /archive/{week}. */
+export const badgeTarget = (a: Pick<BadgeAppearance, "week" | "category" | "rank">) =>
+  `/archive/${a.week}?utm_source=ella-badge&utm_medium=badge&utm_campaign=${a.week}#col-${a.category}-${a.rank}`;
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 /** Default HTML: follows the visitor's color scheme. `force` swaps in a single-theme image. */
 export function badgeHtml(a: BadgeAppearance, force?: BadgeTheme) {
-  const t = esc(badgeTitle(a)), href = SITE + badgeTarget(a);
+  const t = esc(badgeTitle(a)), href = esc(SITE + badgeTarget(a));
   const img = (theme: BadgeTheme) => `<img src="${SITE + badgePath(a, theme)}" alt="${t}" width="${BADGE_WIDTHS[a.category]}" height="${BADGE_HEIGHT}">`;
   if (force) return `<a href="${href}" title="${t}">\n  ${img(force)}\n</a>`;
   return [

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { track } from "@vercel/analytics";
 import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@ui-sdk/react/dialog";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from "@ui-sdk/react/segmented-control";
@@ -95,6 +96,9 @@ function Badge({ input }: { input: BadgeAppearance[] }) {
     setCopied(true);
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => setCopied(false), 1600);
+    // Event name carries the format so we stay within Pro's 2 custom-data properties.
+    const format = tab === "md" ? "markdown" : tab;
+    track(`badge_copy_${format}`, { category: a.category, week: a.week });
   };
   const desc = badgeSubtitle(a);
   const file = badgePngName(a, shown);
@@ -154,7 +158,7 @@ function Badge({ input }: { input: BadgeAppearance[] }) {
             </div>
           </Tabs>
           <div className="bdg-row">
-            {png ? <a className="bdg-png" href={png} download={file}>{T.download}</a> : <span className="bdg-png" aria-hidden="true">{T.download}</span>}
+            {png ? <a className="bdg-png" href={png} download={file} onClick={() => track("badge_download", { category: a.category, week: a.week })}>{T.download}</a> : <span className="bdg-png" aria-hidden="true">{T.download}</span>}
             <button type="button" className="bdg-copy" onClick={copy}><span aria-live="polite">{copied ? T.copied : T.copy}</span></button>
           </div>
           <DialogClose className="bdg-x" aria-label={T.close}>
