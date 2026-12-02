@@ -8,6 +8,7 @@ import {
   signSubCookie,
   SUB_COOKIE,
   verifyClaimToken,
+  SESSION_COOKIE,
 } from "@/lib/rising";
 
 const valid = new Set(categories.map((c) => c.slug));
@@ -25,12 +26,7 @@ export async function GET(req: Request) {
     res.cookies.set(
       SUB_COOKIE,
       signSubCookie(subscriber?.email || "", true, claimMember.slug, subscriber?.categories),
-      {
-        httpOnly: true,
-        sameSite: "lax",
-        path: "/",
-        maxAge: 365 * 86400,
-      },
+      SESSION_COOKIE,
     );
     return res;
   }
@@ -64,12 +60,7 @@ export async function POST(req: Request) {
     res.cookies.set(
       SUB_COOKIE,
       signSubCookie(email, verifiedFlag, claimedSlug || (verifiedFlag ? subscriber?.memberSlug : null), subscriber?.categories),
-      {
-        httpOnly: true,
-        sameSite: "lax",
-        path: "/",
-        maxAge: 365 * 86400,
-      },
+      SESSION_COOKIE,
     );
     return res;
   };

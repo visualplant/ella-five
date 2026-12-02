@@ -8,6 +8,7 @@ import {
   readSubCookie,
   signSubCookie,
   SUB_COOKIE,
+  SESSION_COOKIE,
 } from "@/lib/rising";
 
 const valid = new Set(ALL_CAT_SLUGS);
@@ -31,12 +32,7 @@ export async function GET(req: Request) {
       );
       const res = NextResponse.json({ subscriber: sub, fromToken: true });
       if (sub) {
-        res.cookies.set(SUB_COOKIE, signSubCookie(sub.email, true, sub.memberSlug, sub.categories), {
-          httpOnly: true,
-          sameSite: "lax",
-          path: "/",
-          maxAge: 365 * 86400,
-        });
+        res.cookies.set(SUB_COOKIE, signSubCookie(sub.email, true, sub.memberSlug, sub.categories), SESSION_COOKIE);
       }
       return res;
     }
@@ -102,12 +98,7 @@ export async function POST(req: Request) {
   res.cookies.set(
     SUB_COOKIE,
     signSubCookie(email, verifiedFlag, claimedSlug || (verifiedFlag ? updated?.memberSlug : null), desiredCats),
-    {
-      httpOnly: true,
-      sameSite: "lax",
-      path: "/",
-      maxAge: 365 * 86400,
-    },
+    SESSION_COOKIE,
   );
   return res;
 }

@@ -15,6 +15,7 @@ import {
   toggleRisingVote,
   verifyClaimToken,
   VOTES_COOKIE,
+  SESSION_COOKIE,
 } from "@/lib/rising";
 
 export async function POST(req: Request) {
@@ -23,7 +24,7 @@ export async function POST(req: Request) {
 
   if (b?.action === "clear") {
     const res = NextResponse.json({ ok: true, subscriber: null });
-    res.cookies.delete(SUB_COOKIE);
+    res.cookies.set(SUB_COOKIE, "", { ...SESSION_COOKIE, maxAge: 0 });
     return res;
   }
 
@@ -59,12 +60,7 @@ export async function POST(req: Request) {
       res.cookies.set(
         SUB_COOKIE,
         signSubCookie(subscriber.email, subscriber.verified, claimedSlug || (subscriber.verified ? subscriber.memberSlug : null), subscriber.categories),
-        {
-          httpOnly: true,
-          sameSite: "lax",
-          path: "/",
-          maxAge: 365 * 86400,
-        },
+        SESSION_COOKIE,
       );
     }
     return res;
@@ -153,11 +149,6 @@ export async function POST(req: Request) {
       subscriber,
     }),
   );
-  res.cookies.set(VOTES_COOKIE, signVotesCookie(subscriber.memberSlug, toggled.memberUpvotedSlugs), {
-    httpOnly: true,
-    sameSite: "lax",
-    path: "/",
-    maxAge: 365 * 86400,
-  });
+  res.cookies.set(VOTES_COOKIE, signVotesCookie(subscriber.memberSlug, toggled.memberUpvotedSlugs), SESSION_COOKIE);
   return res;
 }

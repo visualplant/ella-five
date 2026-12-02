@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ;
   out.push({ url: abs("/subscribe"), lastModified: new Date(verticals[0].updated), changeFrequency: "monthly", priority: 0.3 });
   out.push({ url: abs("/about"), lastModified: new Date(verticals[0].updated), changeFrequency: "monthly", priority: 0.4 });
+  out.push({ url: abs("/privacy"), lastModified: new Date(verticals[0].updated), changeFrequency: "yearly", priority: 0.3 });
   out.push({ url: abs("/rising-stars"), lastModified: new Date(verticals[0].updated), changeFrequency: "weekly", priority: 0.5 });
   out.push({ url: abs("/developers"), lastModified: new Date(verticals[0].updated), changeFrequency: "monthly", priority: 0.3 });
   const w = weeks(); if (w.length) { out.push({ url: abs("/archive"), lastModified: new Date(w[0] + "T12:00:00Z"), changeFrequency: "weekly", priority: 0.3 }); for (const d of w) out.push({ url: abs(`/archive/${d}`), lastModified: new Date(d + "T12:00:00Z"), changeFrequency: "yearly", priority: 0.2 }); }

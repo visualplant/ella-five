@@ -12,6 +12,7 @@ import {
   SUB_COOKIE,
   toggleRisingVote,
   VOTES_COOKIE,
+  SESSION_COOKIE,
 } from "@/lib/rising";
 
 export async function GET(req: Request) {
@@ -87,19 +88,9 @@ async function handle(req: Request) {
   }
 
   const res = NextResponse.redirect(destUrl, 303);
-  res.cookies.set(SUB_COOKIE, signSubCookie(p.e, true, memberSlug, cats), {
-    httpOnly: true,
-    sameSite: "lax",
-    path: "/",
-    maxAge: 365 * 86400,
-  });
+  res.cookies.set(SUB_COOKIE, signSubCookie(p.e, true, memberSlug, cats), SESSION_COOKIE);
   if (updatedVotesCookie) {
-    res.cookies.set(VOTES_COOKIE, updatedVotesCookie, {
-      httpOnly: true,
-      sameSite: "lax",
-      path: "/",
-      maxAge: 365 * 86400,
-    });
+    res.cookies.set(VOTES_COOKIE, updatedVotesCookie, SESSION_COOKIE);
   }
   return res;
 }

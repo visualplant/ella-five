@@ -1,0 +1,124 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import NotFoundTip from "@/components/NotFoundTip";
+import { directoryLookup, type DirectoryLookup, type VettedHit } from "@/lib/dir/lookup";
+import { cleanText, hostOf } from "@/lib/dir/text";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "People",
+  description: "Look up someone on Ella's lists.",
+  robots: { index: false, follow: true },
+  alternates: { canonical: "/people" },
+};
+
+const fmtDate = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/Los_Angeles" });
+
+function Hits({ hits }: { hits: VettedHit[] }) {
+  return (
+    <ul className="dir-hits">
+      {hits.map((h) => (
+        <li key={h.id}>
+          <Link href={h.href}>{h.name}</Link>
+          <span>{h.secondary}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Main({ r }: { r: DirectoryLookup }) {
+  const m = r.main;
+  const claimLink = `/claim?name=${encodeURIComponent(r.query)}`;
+  if (m.kind === "vetted") {
+    return (
+      <>
+        <h2 className="dir-h2">On Ella's lists</h2>
+        <Hits hits={r.exact} />
+      </>
+    );
+  }
+  if (m.kind === "claim") {
+    const c = m.claim;
+    const via = c.auth_provider === "github" ? `GitHub${c.auth_login ? ` as @${c.auth_login}` : ""}` : "LinkedIn";
+    return (
+      <article className="dir-card">
+        <p className="dir-tier">Directory</p>
+        <h2>{c.full_name}</h2>
+        {(c.role || c.org) && <p className="dir-role">{[c.role, c.org].filter(Boolean).join(" · ")}</p>}
+        {c.bio && <p className="dir-quote">{c.bio}</p>}
+        {c.links.length > 0 && (
+          <ul className="dir-links">{c.links.map((l) => <li key={l}><a href={l} rel="nofollow noopener" target="_blank">{hostOf(l)}</a></li>)}</ul>
+        )}
+        <p className="dir-fine">In their own words. Signed in with {via}{c.site_verified_url ? `, and linked from ${hostOf(c.site_verified_url)}` : ""}. Not on Ella's lists.</p>
+      </article>
+    );
+  }
+  if (m.kind === "structured") {
+    const c = m.card;
+    return (
+      <article className="dir-card">
+        <h2>{c.name}</h2>
+        {c.description && <p className="dir-role">{c.description}</p>}
+        {c.roles.length > 0 ? (
+          <ul className="dir-facts">
+            {c.roles.map((x) => (
+              <li key={x.org + x.since}>
+                {[x.title, x.org].filter(Boolean).join(", ")}
+                {x.since ? <span> · since {x.since}</span> : null}
+              </li>
+            ))}
+          </ul>
+        ) : c.lastRole ? (
+          <ul className="dir-facts">
+            <li>
+              Earlier: {[c.lastRole.title, c.lastRole.org].filter(Boolean).join(", ")}
+              {c.lastRole.from || c.lastRole.to ? <span> · {[c.lastRole.from, c.lastRole.to].filter(Boolean).join(" to ")}</span> : null}
+            </li>
+          </ul>
+        ) : null}
+        {c.summary && (
+          <blockquote className="dir-quote">
+            {c.summary}
+            <cite>Wikipedia</cite>
+          </blockquote>
+        )}
+        {c.links.length > 0 && (
+          <ul className="dir-links">{c.links.map((l) => <li key={l.url}><a href={l.url} rel="nofollow noopener" target="_blank">{l.label}</a></li>)}</ul>
+        )}
+        <p className="dir-fine">
+          Not on Ella's lists. Facts come only from {c.sources.map((s, i) => (
+            <span key={s.url}>{i > 0 ? (i === c.sources.length - 1 ? " and " : ", ") : ""}<a href={s.url} rel="nofollow noopener" target="_blank">{s.label}</a></span>
+          ))}, checked {fmtDate(c.checked)}.
+        </p>
+        <p className="dir-fine"><Link href={claimLink}>Is this you? Add yourself to the Directory.</Link></p>
+      </article>
+    );
+  }
+  return <NotFoundTip query={r.query} />;
+}
+
+export default async function Page({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+  const q = cleanText((await searchParams).q, 100);
+  const r = q.length >= 3 ? await directoryLookup(q) : null;
+  return (
+    <section className="hero wrap compact dir">
+      <p className="eyebrow">People</p>
+      <h1>{r ? r.query : "Find someone"}</h1>
+      <form action="/people" className="sub-row dir-search" role="search">
+        <input type="search" name="q" defaultValue={q} placeholder="Search people…" aria-label="Search people" minLength={3} maxLength={100} />
+        <button type="submit">Search</button>
+      </form>
+      {!r && <p className="lede small">Everyone Ella has put on a list, this week or before, and her Rising Stars.</p>}
+      {r && <Main r={r} />}
+      {r && r.related.length > 0 && (
+        <>
+          <h2 className="dir-h2">Mentioned on Ella's lists</h2>
+          <Hits hits={r.related} />
+        </>
+      )}
+    </section>
+  );
+}

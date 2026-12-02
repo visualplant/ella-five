@@ -157,6 +157,57 @@ export async function sendRisingVerify(opts: {
   return { sent: ok, confirmUrl: confirm };
 }
 
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/** Notify ella@ellafive.com of a profile-removal request. Does not delete anything. */
+export async function sendRemovalRequest(opts: {
+  email: string;
+  name: string;
+  url: string;
+  kind: "featured" | "directory";
+  profileName: string;
+  profilePath?: string;
+  claimId?: string;
+  claimStatus?: string;
+  claimProvider?: string | null;
+  claimLogin?: string | null;
+}): Promise<{ ok: boolean; id?: string }> {
+  const from = process.env.EMAIL_FROM;
+  if (!KEY() || !from) return { ok: false };
+  const kindLabel = opts.kind === "directory" ? "Directory listing" : "Featured profile";
+  const matched = opts.kind === "directory"
+    ? `Matched listing: ${opts.profileName} (claim ${opts.claimId}, status ${opts.claimStatus}, signed in with ${opts.claimProvider || "unknown"}${opts.claimLogin ? " as @" + opts.claimLogin : ""}). Please review this on the directory queue.`
+    : `Matched profile: ${opts.profileName} (${SITE}${opts.profilePath})`;
+  const text = `A removal request arrived from the form at ${SITE}/privacy/remove.
+
+Kind: ${kindLabel}
+Requester email: ${opts.email}
+Name (as entered): ${opts.name}
+Reference: ${opts.url}
+${matched}
+
+This is a request for review. Nothing has been deleted automatically.
+
+Ella`;
+  const html = `<p>A removal request arrived from the form at <a href="${SITE}/privacy/remove">${SITE}/privacy/remove</a>.</p><p>Kind: ${esc(kindLabel)}<br/>Requester email: ${esc(opts.email)}<br/>Name (as entered): ${esc(opts.name)}<br/>Reference: ${esc(opts.url)}<br/>${esc(matched)}</p><p>This is a request for review. Nothing has been deleted automatically.</p><p>Ella</p>`;
+  const r = await resendFetch("/emails", "POST", {
+    from,
+    to: "ella@ellafive.com",
+    reply_to: opts.email,
+    subject: `Removal request: ${opts.profileName}`,
+    text,
+    html,
+  });
+  if (!r.ok) return { ok: false };
+  try {
+    const j = (await r.json()) as { id?: string };
+    return { ok: true, id: typeof j.id === "string" ? j.id : undefined };
+  } catch {
+    return { ok: true };
+  }
+}
+
+
 const setTopics = (email: string, cats: string[], sub: "opt_in" | "opt_out") =>
   api(`/contacts/${encodeURIComponent(email)}/topics`, "PATCH", cats.filter((c) => TOPICS[c]).map((c) => ({ id: TOPICS[c], subscription: sub })));
 

@@ -73,6 +73,13 @@ const TMP_CLAIMED_EMAILS_FILE = "/tmp/ella-claimed-emails.json";
 
 export const SUB_COOKIE = "ella_sub";
 export const VOTES_COOKIE = "ella_votes";
+export const SESSION_COOKIE = {
+  httpOnly: true,
+  sameSite: "lax" as const,
+  path: "/",
+  maxAge: 365 * 86400,
+  secure: true,
+};
 export const ALL_CAT_SLUGS = categories.map((c) => c.slug);
 
 const SHARED_HOSTS = new Set([

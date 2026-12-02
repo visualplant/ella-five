@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Autocomplete,
   AutocompleteContent,
@@ -25,6 +26,8 @@ export default function HeaderSearch({ variant = "nav" }: { variant?: "nav" | "b
   const [loading, setLoading] = useState(false);
   const cache = useRef(new Map<string, Hit[]>());
   const suggestOpen = shouldOpenSuggestions(expanded, query);
+  const router = useRouter();
+  const moreHref = `/people?q=${encodeURIComponent(query.trim())}`;
 
   useEffect(() => {
     const q = query.trim().toLowerCase();
@@ -135,9 +138,16 @@ export default function HeaderSearch({ variant = "nav" }: { variant?: "nav" | "b
             spellCheck={false}
             aria-label="Search"
             placeholder="Search people…"
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !loading && hits.length === 0 && isSearchReady(query.trim())) {
+                e.preventDefault();
+                router.push(moreHref);
+                collapse();
+              }
+            }}
           />
           <AutocompleteContent side="bottom" align="end" sideOffset={6}>
-            <AutocompleteEmpty>{loading ? <span className="hs-loading" role="status"><span className="hs-spinner" aria-hidden="true" />Searching…</span> : "No one found"}</AutocompleteEmpty>
+            <AutocompleteEmpty>{loading ? <span className="hs-loading" role="status"><span className="hs-spinner" aria-hidden="true" />Searching…</span> : <span>Not on Ella's lists.<Link className="hs-more" href={moreHref} onClick={collapse}>Look up “{query.trim()}”</Link></span>}</AutocompleteEmpty>
             <AutocompleteList>
               {hits.map((hit) => (
                 <AutocompleteItem

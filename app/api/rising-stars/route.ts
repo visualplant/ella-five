@@ -9,6 +9,7 @@ import {
   SUB_COOKIE,
   verifyClaimToken,
   VOTES_COOKIE,
+  SESSION_COOKIE,
 } from "@/lib/rising";
 
 export const dynamic = "force-dynamic";
@@ -48,12 +49,7 @@ export async function GET(req: Request) {
     res.cookies.set(
       SUB_COOKIE,
       signSubCookie(subscriber?.email || "", true, claimMember.slug, subscriber?.categories),
-      {
-        httpOnly: true,
-        sameSite: "lax",
-        path: "/",
-        maxAge: 365 * 86400,
-      },
+      SESSION_COOKIE,
     );
   }
 
