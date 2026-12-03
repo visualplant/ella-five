@@ -46,15 +46,19 @@ export const badgeSubtitle = (a: Pick<BadgeAppearance, "name" | "rank" | "week">
 /** Downloaded PNG file name (2x). */
 export const badgePngName = (a: Pick<BadgeAppearance, "week" | "category" | "rank">, theme: BadgeTheme) => `ella-5x5-${a.week}-${a.category}-${pad2(a.rank)}-${theme}@2x.png`;
 export const badgePath = (a: Pick<BadgeAppearance, "week" | "category" | "rank">, theme: BadgeTheme) => `/badge/${a.week}/${a.category}/${pad2(a.rank)}-${theme}.svg`;
-/** Archive landing tagged for Vercel Web Analytics. The page canonical stays /archive/{week}. */
+/** Where a badge click lands: the archive landing tagged for Vercel Web Analytics. The page canonical stays /archive/{week}.
+ *  Embeds link to badgeClickPath (below), which 302s here, so every click is a request path in Web Analytics and Observability. */
 export const badgeTarget = (a: Pick<BadgeAppearance, "week" | "category" | "rank">) =>
   `/archive/${a.week}?utm_source=ella-badge&utm_medium=badge&utm_campaign=${a.week}#col-${a.category}-${a.rank}`;
+
+/** The official embed link: /b/{week}/{category}/{rank:02}. app/b/... redirects it (302, never cached) to badgeTarget. */
+export const badgeClickPath = (a: Pick<BadgeAppearance, "week" | "category" | "rank">) => `/b/${a.week}/${a.category}/${pad2(a.rank)}`;
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 /** Default HTML: follows the visitor's color scheme. `force` swaps in a single-theme image. */
 export function badgeHtml(a: BadgeAppearance, force?: BadgeTheme) {
-  const t = esc(badgeTitle(a)), href = esc(SITE + badgeTarget(a));
+  const t = esc(badgeTitle(a)), href = esc(SITE + badgeClickPath(a));
   const img = (theme: BadgeTheme) => `<img src="${SITE + badgePath(a, theme)}" alt="${t}" width="${BADGE_WIDTHS[a.category]}" height="${BADGE_HEIGHT}">`;
   if (force) return `<a href="${href}" title="${t}">\n  ${img(force)}\n</a>`;
   return [
@@ -71,7 +75,7 @@ export function badgeHtml(a: BadgeAppearance, force?: BadgeTheme) {
  *  a forced theme uses plain Markdown image syntax. */
 export function badgeMarkdown(a: BadgeAppearance, force?: BadgeTheme) {
   if (!force) return badgeHtml(a);
-  return `[![${badgeTitle(a)}](${SITE + badgePath(a, force)})](${SITE + badgeTarget(a)})`;
+  return `[![${badgeTitle(a)}](${SITE + badgePath(a, force)})](${SITE + badgeClickPath(a)})`;
 }
 
-export const badgeLink = (a: BadgeAppearance) => SITE + badgeTarget(a);
+export const badgeLink = (a: BadgeAppearance) => SITE + badgeClickPath(a);
