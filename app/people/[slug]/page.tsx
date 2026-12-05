@@ -1,0 +1,74 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound, permanentRedirect } from "next/navigation";
+import ShareButton from "@/components/ShareButton";
+import { abs } from "@/lib/data";
+import { people } from "@/lib/people";
+import { publishedDirectoryPerson } from "@/lib/dir/people-db";
+
+export const dynamic = "force-dynamic";
+
+type P = { params: Promise<{ slug: string }> };
+
+// Preview-only until approved: never indexed, never in the sitemap.
+const NOINDEX = { index: false, follow: false } as const;
+
+export async function generateMetadata({ params }: P): Promise<Metadata> {
+  const { slug } = await params;
+  const person = await publishedDirectoryPerson(slug);
+  if (!person) return { title: { absolute: "Ella" }, robots: NOINDEX };
+  return { title: { absolute: `${person.name} – Ella` }, robots: NOINDEX, alternates: { canonical: `/people/${person.slug}` } };
+}
+
+function Arr() {
+  return (
+    <svg className="pv-arr" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke">
+      <path d="M1.5 22.5 22 2M10 1.5h12.5V14" vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
+}
+
+export default async function Page({ params }: P) {
+  const { slug } = await params;
+  // Someone on Ella's lists has their list profile, not this template.
+  const listed = people().get(slug);
+  if (listed) permanentRedirect(`/${listed.home}/${listed.slug}`);
+  const person = await publishedDirectoryPerson(slug);
+  if (!person) notFound();
+  const role = [person.roleLine, person.org].filter(Boolean).join(" · ");
+  return (
+    <div className="pv-wrap wrap">
+      <article className="pv pv-dir pv-dir-lite">
+        <div className="pv-share-top">
+          <ShareButton url={abs(`/people/${person.slug}`)} title={`${person.name} – Ella`} />
+        </div>
+        <div className="pv-dir-main">
+          <h1 className="pv-name">{person.name}</h1>
+          {role ? <p className="pv-role">{role}</p> : null}
+          {person.overview ? <p className="pv-overview">{person.overview}</p> : null}
+          {person.sections.length ? (
+            <div className="pv-dir-ella">
+              <div className="pv-sources">
+                {person.sections.map((s) => (
+                  <section key={s.key} className="pv-sec">
+                    <h2>{s.label}</h2>
+                    <ul className="pv-links">
+                      {s.links.map((l) => (
+                        <li key={l.url}>
+                          <a href={l.url} target="_blank" rel="noopener nofollow">{l.label}<Arr /></a>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+              </div>
+            </div>
+          ) : null}
+        </div>
+      </article>
+      <nav className="pv-back">
+        <Link href="/">← Home</Link>
+      </nav>
+    </div>
+  );
+}

@@ -1123,3 +1123,15 @@ h1.ar-week { margin: 0 0 14px; }
 .dir-signin-compact .dir-btn{flex:0 0 auto;white-space:nowrap;padding:13px 22px}
 .dir-empty-confirmed .dir-opts{grid-template-columns:1fr}
 @media (max-width:420px){.dir-signin-compact{flex-wrap:wrap}}
+
+/* ---------- Directory person (database-only): /people/<slug> ---------- */
+.pv-dir-lite { display: block; position: relative; max-width: 40em; }
+.pv-dir-lite .pv-name { margin-bottom: 8px; max-width: none; }
+.pv-dir-lite .pv-role { margin: 0; font-size: 16px; line-height: 1.35; color: var(--soft); }
+.pv-dir-lite .pv-overview { margin: 18px 0 0; max-width: 38em; font-size: 16px; line-height: 1.55; }
+.pv-dir-lite .pv-dir-ella { margin-top: 28px; }
+.pv-dir-lite .pv-sec { padding: 11px 0; border-bottom: 1px dashed var(--line); }
+.pv-dir-lite .pv-sec h2 { color: var(--mute); font-size: 13px; font-weight: 400; margin: 0 0 4px; font-family: inherit; letter-spacing: 0; text-transform: none; }
+.pv-dir-lite .pv-links { font-size: 15px; }
+.pv-dir-lite .pv-links a { overflow-wrap: anywhere; }
+@media (max-width: 700px) { .pv-dir-lite .pv-name { padding-right: 70px; } }

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import PeopleNotFound from "@/components/PeopleNotFound";
 import { categories } from "@/lib/data";
-import { directoryLookup, type DirectoryLookup, type VettedHit } from "@/lib/dir/lookup";
-import { cleanText, hostOf } from "@/lib/dir/text";
+import { directoryLookup, vettedHits, type DirectoryLookup, type VettedHit } from "@/lib/dir/lookup";
+import { publishedDirectorySlugByName } from "@/lib/dir/people-db";
+import { cleanText, foldName, hostOf } from "@/lib/dir/text";
 
 export const dynamic = "force-dynamic";
 
@@ -105,6 +107,15 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
   const sp = await searchParams;
   const q = cleanText(sp.q, 100);
   const tipped = cleanText(sp.tipped, 80);
+  // An exact list match goes to its list profile, and a published directory-only person goes to the
+  // database-only template. Anything else falls through to the not-found page (tip and add-yourself).
+  if (!tipped && q.length >= 3) {
+    const folded = foldName(q);
+    const listed = vettedHits(q).find((h) => foldName(h.name) === folded);
+    if (listed) redirect(listed.href);
+    const slug = await publishedDirectorySlugByName(q);
+    if (slug) redirect(`/people/${slug}`);
+  }
   // After email confirmation the H1 is the confirmed tip's name, not the original search.
   // Skip lookup so a vetted or structured hit cannot replace the thank-you.
   const r: DirectoryLookup | null = tipped
