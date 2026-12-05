@@ -25,13 +25,18 @@ export function vettedHits(q: string): VettedHit[] {
   return "error" in r ? [] : r.results;
 }
 
-export async function directoryLookup(q: string): Promise<DirectoryLookup> {
+/**
+ * `suggest` forces the not-found view (tip and add-yourself) for a name, skipping the approved-claim
+ * and Wikipedia/Wikidata lookups. List matches are still found first, so they are never hidden.
+ */
+export async function directoryLookup(q: string, opts: { suggest?: boolean } = {}): Promise<DirectoryLookup> {
   const query = q.trim().slice(0, 100);
   const hits = vettedHits(query);
   const folded = foldName(query);
   const exact = hits.filter((h) => foldName(h.name) === folded);
   if (exact.length) return { query, exact, related: [], main: { kind: "vetted" } };
   const related = hits.slice(0, 6);
+  if (opts.suggest) return { query, exact, related, main: { kind: "none", reason: "suggest" } };
 
   const claims = await approvedClaimsFor(query);
   if (claims.length === 1) return { query, exact, related, main: { kind: "claim", claim: claims[0] } };

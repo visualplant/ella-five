@@ -1135,3 +1135,7 @@ h1.ar-week { margin: 0 0 14px; }
 .pv-dir-lite .pv-links { font-size: 15px; }
 .pv-dir-lite .pv-links a { overflow-wrap: anywhere; }
 @media (max-width: 700px) { .pv-dir-lite .pv-name { padding-right: 70px; } }
+
+/* Wikipedia card: title sits right under the single name heading, no divider. */
+.dir-card-wiki{border-top:0;padding-top:0;margin-top:0}
+.dir-card-wiki .dir-role{margin:0 0 20px;font-size:17px}

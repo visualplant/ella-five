@@ -61,10 +61,17 @@ function Main({ r, tipped }: { r: DirectoryLookup; tipped: string }) {
   }
   if (m.kind === "structured") {
     const c = m.card;
+    // The heading above is the Wikidata label; the title sits right under it, then the credited summary.
+    const suggestLink = `/people?${new URLSearchParams({ q: c.name, suggest: "1" }).toString()}`;
     return (
-      <article className="dir-card">
-        <h2>{c.name}</h2>
+      <article className="dir-card dir-card-wiki">
         {c.description && <p className="dir-role">{c.description}</p>}
+        {c.summary && (
+          <blockquote className="dir-quote">
+            {c.summary}
+            <cite>Wikipedia</cite>
+          </blockquote>
+        )}
         {c.roles.length > 0 ? (
           <ul className="dir-facts">
             {c.roles.map((x) => (
@@ -82,20 +89,10 @@ function Main({ r, tipped }: { r: DirectoryLookup; tipped: string }) {
             </li>
           </ul>
         ) : null}
-        {c.summary && (
-          <blockquote className="dir-quote">
-            {c.summary}
-            <cite>Wikipedia</cite>
-          </blockquote>
-        )}
         {c.links.length > 0 && (
           <ul className="dir-links">{c.links.map((l) => <li key={l.url}><a href={l.url} rel="nofollow noopener" target="_blank">{l.label}</a></li>)}</ul>
         )}
-        <p className="dir-fine">
-          Not on Ella's lists. Facts come only from {c.sources.map((s, i) => (
-            <span key={s.url}>{i > 0 ? (i === c.sources.length - 1 ? " and " : ", ") : ""}<a href={s.url} rel="nofollow noopener" target="_blank">{s.label}</a></span>
-          ))}, checked {fmtDate(c.checked)}.
-        </p>
+        <p className="dir-fine"><Link href={suggestLink}>Suggest this person to Ella</Link></p>
         <p className="dir-fine"><Link href={claimLink}>Is this you? Add yourself to the Directory.</Link></p>
       </article>
     );
@@ -103,7 +100,7 @@ function Main({ r, tipped }: { r: DirectoryLookup; tipped: string }) {
   return <PeopleNotFound query={r.query} tipped={tipped} categories={categories.map((c) => ({ slug: c.slug, name: c.name }))} />;
 }
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ q?: string; tipped?: string }> }) {
+export default async function Page({ searchParams }: { searchParams: Promise<{ q?: string; tipped?: string; suggest?: string }> }) {
   const sp = await searchParams;
   const q = cleanText(sp.q, 100);
   const tipped = cleanText(sp.tipped, 80);
@@ -120,12 +117,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
   // Skip lookup so a vetted or structured hit cannot replace the thank-you.
   const r: DirectoryLookup | null = tipped
     ? { query: tipped, exact: [], related: [], main: { kind: "none", reason: "tipped" } }
-    : q.length >= 3 ? await directoryLookup(q) : null;
+    : q.length >= 3 ? await directoryLookup(q, { suggest: sp.suggest === "1" }) : null;
   return (
     <section className="hero wrap compact dir">
       <p className="eyebrow">People</p>
-      <h1>{r ? r.query : "Find someone"}</h1>
-      {r?.main.kind !== "none" && (
+      <h1>{r ? (r.main.kind === "structured" ? r.main.card.name : r.query) : "Find someone"}</h1>
+      {r?.main.kind !== "none" && r?.main.kind !== "structured" && (
         <form action="/people" className="sub-row dir-search" role="search">
           <input type="search" name="q" defaultValue={q} placeholder="Search people…" aria-label="Search people" minLength={3} maxLength={100} />
           <button type="submit">Search</button>
