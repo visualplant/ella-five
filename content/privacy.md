@@ -1,6 +1,7 @@
 ---
 title: Privacy
 description: What Ella collects on ellafive.com, why, and how to ask her to change or delete it.
+updated: 2026-12-05
 ---
 
 # Privacy Policy
@@ -65,4 +66,3 @@ This site is not directed at children under 16, and I do not knowingly collect t
 
 If I change this policy in a meaningful way, I will update this page and the date below. The current version will always live at [ellafive.com/privacy](https://ellafive.com/privacy).
 
-Effective date: December 5, 2026

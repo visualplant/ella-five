@@ -17,6 +17,16 @@ export function generateMetadata(): Metadata {
   };
 }
 
+function formatPrivacyUpdated(iso: string) {
+  const date = iso.length === 10 ? `${iso}T12:00:00-08:00` : iso;
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Los_Angeles",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  }).format(new Date(date));
+}
+
 export default function Page() {
   const p = loadPrivacy();
   const url = SITE + "/privacy";
@@ -40,6 +50,11 @@ export default function Page() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <p className="eyebrow">Privacy</p>
       <h1>{p.heading}</h1>
+      {p.updated && (
+        <p className="updated">
+          Last updated: <time dateTime={p.updated}>{formatPrivacyUpdated(p.updated)}</time>
+        </p>
+      )}
       <div className="about-body" dangerouslySetInnerHTML={{ __html: p.html }} />
     </section>
   );

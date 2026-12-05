@@ -1102,6 +1102,8 @@ h1.ar-week { margin: 0 0 14px; }
 .dir-demo span[aria-current="page"]{color:var(--ink);border-bottom:1px solid var(--ink)}
 
 /* Privacy policy and removal form */
+.privacy > h1 { margin-bottom: 8px; }
+.privacy > .updated { font: 400 13px/1.4 var(--sans-f); color: var(--mute); margin: 0 0 32px; max-width: none; }
 .privacy-placeholder { background: color-mix(in srgb, var(--accent) 24%, var(--paper)); color: var(--ink); padding: 0 .2em; border-radius: 2px; }
 .privacy-form { max-width: 620px; margin-top: 28px; display: grid; gap: 16px; }
 .privacy-err { margin: 0; font: 400 14px/1.45 var(--sans-f); color: var(--ink); }

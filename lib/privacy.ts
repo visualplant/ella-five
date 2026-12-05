@@ -15,6 +15,7 @@ export type PrivacyPage = {
   description: string;
   heading: string;
   html: string;
+  updated?: string;
 };
 
 export type EllaProfileRef = {
@@ -51,6 +52,7 @@ export function loadPrivacy(): PrivacyPage {
     description: meta.description || "",
     heading,
     html,
+    updated: meta.updated || undefined,
   };
 }
 
