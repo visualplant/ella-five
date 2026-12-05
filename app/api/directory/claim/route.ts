@@ -6,6 +6,7 @@ import { claimView, getClaim, ipHash, randomToken, sha256 } from "@/lib/dir/clai
 import { authorizedClaim } from "@/lib/dir/claim-auth";
 import { enabledProviders, PROVIDER_LABEL, readIdentity } from "@/lib/dir/oauth";
 import { cleanText, isPlausibleName, normalizeUrl } from "@/lib/dir/text";
+import { queueNotice } from "@/lib/dir/notify";
 
 export const dynamic = "force-dynamic";
 
@@ -44,7 +45,7 @@ export async function POST(req: Request) {
   if (!dbConfigured()) return Response.json({ ok: false, error: "unavailable" }, { status: 503 });
   const key = randomToken(18);
   try {
-    const r = await rpc<{ ok: boolean; id?: string; error?: string }>("ella_upsert_auth_claim", {
+    const r = await rpc<{ ok: boolean; id?: string; error?: string; updated?: boolean }>("ella_upsert_auth_claim", {
       p_key_hash: sha256(key),
       p_verify_token: `ella-verify-${randomToken(15)}`,
       p_provider: id.provider,
@@ -60,6 +61,22 @@ export async function POST(req: Request) {
     });
     if (!r.ok || !r.id) return Response.json({ ok: false, error: r.error || "failed" }, { status: r.error === "rate_limited" ? 429 : 400 });
     const c = await getClaim(r.id);
+    // A brand-new listing (not an edit of an existing one) gets one notice to ella@.
+    if (!r.updated) {
+      const role = [cleanText(b.role, 80), cleanText(b.org, 80)].filter(Boolean).join(" · ");
+      const via = id.provider === "github" ? `GitHub${id.login ? ` (@${id.login})` : ""}` : "LinkedIn";
+      queueNotice({
+        kind: "directory-entry",
+        subject: `New directory entry: ${name}`,
+        lines: [
+          ["Name", name],
+          ["Link", uniq.join(", ") || "None"],
+          ["Role", role || "Not given"],
+          ["Source", `Add yourself, signed in with ${via}`],
+          ["Status", "Verified sign-in, awaiting your review (not public until approved)"],
+        ],
+      });
+    }
     return Response.json({ ok: true, id: r.id, key, claim: c ? claimView(c) : null });
   } catch (e) {
     console.error("claim save failed", (e as Error).message);

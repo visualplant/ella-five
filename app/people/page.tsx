@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import NotFoundTip from "@/components/NotFoundTip";
+import PeopleNotFound from "@/components/PeopleNotFound";
+import { categories } from "@/lib/data";
 import { directoryLookup, type DirectoryLookup, type VettedHit } from "@/lib/dir/lookup";
 import { cleanText, hostOf } from "@/lib/dir/text";
 
@@ -29,7 +30,7 @@ function Hits({ hits }: { hits: VettedHit[] }) {
   );
 }
 
-function Main({ r }: { r: DirectoryLookup }) {
+function Main({ r, tipped }: { r: DirectoryLookup; tipped: string }) {
   const m = r.main;
   const claimLink = `/claim?name=${encodeURIComponent(r.query)}`;
   if (m.kind === "vetted") {
@@ -97,22 +98,30 @@ function Main({ r }: { r: DirectoryLookup }) {
       </article>
     );
   }
-  return <NotFoundTip query={r.query} />;
+  return <PeopleNotFound query={r.query} tipped={tipped} categories={categories.map((c) => ({ slug: c.slug, name: c.name }))} />;
 }
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
-  const q = cleanText((await searchParams).q, 100);
-  const r = q.length >= 3 ? await directoryLookup(q) : null;
+export default async function Page({ searchParams }: { searchParams: Promise<{ q?: string; tipped?: string }> }) {
+  const sp = await searchParams;
+  const q = cleanText(sp.q, 100);
+  const tipped = cleanText(sp.tipped, 80);
+  // After email confirmation the H1 is the confirmed tip's name, not the original search.
+  // Skip lookup so a vetted or structured hit cannot replace the thank-you.
+  const r: DirectoryLookup | null = tipped
+    ? { query: tipped, exact: [], related: [], main: { kind: "none", reason: "tipped" } }
+    : q.length >= 3 ? await directoryLookup(q) : null;
   return (
     <section className="hero wrap compact dir">
       <p className="eyebrow">People</p>
       <h1>{r ? r.query : "Find someone"}</h1>
-      <form action="/people" className="sub-row dir-search" role="search">
-        <input type="search" name="q" defaultValue={q} placeholder="Search people…" aria-label="Search people" minLength={3} maxLength={100} />
-        <button type="submit">Search</button>
-      </form>
+      {r?.main.kind !== "none" && (
+        <form action="/people" className="sub-row dir-search" role="search">
+          <input type="search" name="q" defaultValue={q} placeholder="Search people…" aria-label="Search people" minLength={3} maxLength={100} />
+          <button type="submit">Search</button>
+        </form>
+      )}
       {!r && <p className="lede small">Everyone Ella has put on a list, this week or before, and her Rising Stars.</p>}
-      {r && <Main r={r} />}
+      {r && <Main r={r} tipped={tipped} />}
       {r && r.related.length > 0 && (
         <>
           <h2 className="dir-h2">Mentioned on Ella's lists</h2>

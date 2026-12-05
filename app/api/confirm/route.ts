@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import { enabled, verify, addContacts } from "@/lib/resend";
+import { recordTip } from "@/lib/dir/tips";
 import {
   ALL_CAT_SLUGS,
   buildSubscriberSession,
   parseCookieHeader,
   readSubCookie,
   readVotesCookie,
-  saveTip,
   signSubCookie,
   signVotesCookie,
   SUB_COOKIE,
@@ -48,7 +48,30 @@ async function handle(req: Request) {
   let destUrl = new URL("/confirm?s=ok", u);
   let updatedVotesCookie: string | null = null;
 
-  if (p.next === "/rising-stars" || p.vote || p.tip) {
+  const peopleTip = Boolean(p.tip && (p.tip.source === "people" || p.next === "/people"));
+
+  if (peopleTip && p.tip) {
+    // Not-found tips: anyone, after email confirmation. Stored in private.person_tip;
+    // the person joins the directory as a pending entry if not already there.
+    const stored = await recordTip(req, {
+      source: "people",
+      name: p.tip.name,
+      url: p.tip.url,
+      category: p.tip.category,
+      note: p.tip.note,
+      query: p.tip.query || p.tip.name,
+      submittedBy: subscriber?.isListMember && subscriber.memberSlug && subscriber.memberName
+        ? { slug: subscriber.memberSlug, name: subscriber.memberName }
+        : null,
+    });
+    if (!stored.ok && stored.error !== "rate_limited") {
+      // Duplicate suggestions already count as ok. A hard failure goes to the generic confirm page.
+      destUrl = new URL("/confirm?s=error", u);
+    } else {
+      const q = new URLSearchParams({ q: p.tip.name, tipped: p.tip.name });
+      destUrl = new URL(`/people?${q.toString()}`, u);
+    }
+  } else if (p.next === "/rising-stars" || p.vote || p.tip) {
     const params = new URLSearchParams({ verified: "1" });
     let hash = "";
 
@@ -70,16 +93,15 @@ async function handle(req: Request) {
     }
 
     if (p.tip && memberSlug && subscriber?.memberName) {
-      saveTip({
+      const stored = await recordTip(req, {
+        source: "rising",
         name: p.tip.name,
         url: p.tip.url,
         category: p.tip.category,
         note: p.tip.note,
-        submittedBy: {
-          slug: memberSlug,
-          name: subscriber.memberName,
-        },
+        submittedBy: { slug: memberSlug, name: subscriber.memberName },
       });
+      if (!stored.ok) console.error("confirm: rising tip not saved", stored.error);
       params.set("tipped", p.tip.name);
       hash = "#send-tip";
     }

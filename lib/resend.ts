@@ -18,6 +18,10 @@ export type PendingTip = {
   url: string | null;
   category: string | null;
   note: string | null;
+  /** Lookup query from the People not-found page, when present. */
+  query?: string | null;
+  /** Where the tip was submitted. Rising Stars tips omit this (treated as "rising"). */
+  source?: "rising" | "people";
 };
 
 export type Payload = {
@@ -153,6 +157,40 @@ export async function sendRisingVerify(opts: {
     headers: { "List-Unsubscribe": `<${unsub}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
     text: `Hi ${opts.memberName},\n\nClick the link below to ${actionLine}:\n\n${confirm}\n\nOnce confirmed, future upvotes and tips from this browser happen in one click. This link expires in 48 hours. If this wasn't you, ignore this email.\n\nElla\n\n---\nUnsubscribe: ${unsubPage}`,
     html: `<p>Hi ${opts.memberName},</p><p>Click the link below to ${actionLine}:</p><p><a href="${confirm}">${ctaLabel}</a></p><p style="color:#888">Once confirmed, future upvotes and tips from this browser happen in one click. This link expires in 48 hours. If this wasn't you, ignore this email.</p><p>Ella</p><hr style="border:0;border-top:1px solid #e4ddd2;margin:24px 0 12px"/><p style="font-size:12px;color:#9a8f82"><a href="${unsubPage}" style="color:#6b6258">Unsubscribe or manage lists</a></p>`,
+  });
+  return { sent: ok, confirmUrl: confirm };
+}
+
+/** Email confirmation for a tip from the People not-found page. Anyone can send; no list-member greeting. */
+export async function sendPeopleTipVerify(opts: {
+  email: string;
+  tip: PendingTip;
+  origin?: string;
+}) {
+  const base = (opts.origin || SITE).replace(/\/$/, "");
+  const token = sign(
+    {
+      e: opts.email,
+      c: [],
+      a: "confirm",
+      tip: { ...opts.tip, source: "people" },
+      next: "/people",
+    },
+    2,
+  );
+  const confirm = `${base}/api/confirm?token=${token}`;
+  const subject = `Confirm your tip for Ella (${opts.tip.name})`;
+  const actionLine = `confirm your tip (${opts.tip.name}) for Ella`;
+  const ctaLabel = `Confirm tip for ${opts.tip.name}`;
+
+  if (!enabled()) return { sent: false, confirmUrl: confirm };
+
+  const ok = await api("/emails", "POST", {
+    from: process.env.EMAIL_FROM,
+    to: opts.email,
+    subject,
+    text: `Hi,\n\nClick the link below to ${actionLine}:\n\n${confirm}\n\nThis link expires in 48 hours. If this wasn't you, ignore this email.\n\nElla`,
+    html: `<p>Hi,</p><p>Click the link below to ${actionLine}:</p><p><a href="${confirm}">${ctaLabel}</a></p><p style="color:#888">This link expires in 48 hours. If this wasn't you, ignore this email.</p><p>Ella</p>`,
   });
   return { sent: ok, confirmUrl: confirm };
 }

@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import CatIcon from "@/components/CatIcon";
+import TipForm from "@/components/TipForm";
 import { dedupeSourcesByHost } from "@/lib/sources";
 import type { Endorser, RisingPerson, SubscriberSession } from "@/lib/rising";
 
@@ -39,15 +40,9 @@ export default function RisingStarsView({
   const [busySlug, setBusySlug] = useState<string | null>(null);
   const [notice, setNotice] = useState<{ slug: string; text: string } | null>(null);
 
-  // Tip form state
-  const [tipName, setTipName] = useState("");
-  const [tipUrl, setTipUrl] = useState("");
-  const [tipCat, setTipCat] = useState<string>("");
-  const [tipNote, setTipNote] = useState("");
-  const [tipEmail, setTipEmail] = useState("");
-  const [tipUseCustomEmail, setTipUseCustomEmail] = useState(false);
-  const [tipState, setTipState] = useState<"idle" | "sending" | "ok" | "pending" | "denied" | "err">("idle");
-  const [tipMsg, setTipMsg] = useState("");
+  // The tip form owns its own fields; these only reset it or show the confirmed-email notice.
+  const [tipReset, setTipReset] = useState(0);
+  const [tippedMsg, setTippedMsg] = useState<string | null>(null);
 
   const syncSubscriber = (s: SubscriberSession | null) => {
     setSubscriber(s);
@@ -82,8 +77,7 @@ export default function RisingStarsView({
       }
       const tippedParam = sp.get("tipped");
       if (tippedParam) {
-        setTipState("ok");
-        setTipMsg(`Email confirmed — thank you. Ella will look into ${tippedParam === "1" ? "them" : tippedParam}.`);
+        setTippedMsg(`Email confirmed — thank you. Ella will look into ${tippedParam === "1" ? "them" : tippedParam}.`);
       }
     } catch {
       // ignore
@@ -118,7 +112,8 @@ export default function RisingStarsView({
         setSubscriber(detail);
         setPromptSlug(null);
         setNotice(null);
-        setTipState("idle");
+        setTipReset((n) => n + 1);
+        setTippedMsg(null);
       }
     };
     window.addEventListener("ella:subscriber", onSubEvent);
@@ -231,54 +226,9 @@ export default function RisingStarsView({
       setSwitchingEmail(false);
       setSwitchInput("");
       setNotice(null);
-      setTipState("idle");
-      setTipMsg("");
+      setTipReset((n) => n + 1);
+      setTippedMsg(null);
     }
-  }
-
-  async function handleTipSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setTipState("sending");
-    setTipMsg("");
-    const emailToSend = tipUseCustomEmail || !subscriber ? tipEmail.trim() : subscriber.email;
-    const r = await fetch("/api/rising-stars/tip", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        name: tipName,
-        url: tipUrl,
-        category: tipCat || undefined,
-        note: tipNote,
-        ...(emailToSend ? { email: emailToSend } : {}),
-        ...(claimToken && !tipUseCustomEmail ? { claim: claimToken } : {}),
-      }),
-    });
-    const j = await r.json().catch(() => ({}));
-    if (j?.subscriber) syncSubscriber(j.subscriber);
-    if (r.status === 202 || j?.code === "NEEDS_VERIFICATION") {
-      setTipState("pending");
-      setTipMsg(
-        j?.message || "Check your inbox for a one-click link to confirm your email and send your tip to Ella.",
-      );
-      return;
-    }
-    if (r.status === 403 || j?.code === "NOT_ON_LIST") {
-      setTipState("denied");
-      setTipMsg(j?.message || "Only those who made the list can send a person tip to Ella.");
-      return;
-    }
-    if (!r.ok) {
-      setTipState("err");
-      setTipMsg(j?.message || "Please enter a name and a valid email address.");
-      return;
-    }
-    setTipState("ok");
-    setTipMsg(j?.message || "Thank you. Ella will look into them.");
-    setTipName("");
-    setTipUrl("");
-    setTipCat("");
-    setTipNote("");
-    setTipUseCustomEmail(false);
   }
 
   return (
@@ -532,143 +482,14 @@ export default function RisingStarsView({
           </p>
         </div>
 
-        {tipState === "ok" ? (
-          <div className="rs-tip-done" role="status">
-            <p className="sub-done">{tipMsg}</p>
-            <p>
-              <button
-                type="button"
-                className="rs-link-btn"
-                onClick={() => {
-                  setTipState("idle");
-                  setTipMsg("");
-                }}
-              >
-                Send another tip
-              </button>
-            </p>
-          </div>
-        ) : (
-          <form className="rs-tip-form" onSubmit={handleTipSubmit}>
-            <div className="rs-tip-grid">
-              <div className="rs-field">
-                <label htmlFor="tip-name">Person’s name</label>
-                <input
-                  id="tip-name"
-                  name="name"
-                  type="text"
-                  required
-                  placeholder="e.g. Jane Doe"
-                  value={tipName}
-                  onChange={(e) => setTipName(e.target.value)}
-                />
-              </div>
-              <div className="rs-field">
-                <label htmlFor="tip-url">Public link (portfolio, launch post, GitHub, X, LinkedIn)</label>
-                <input
-                  id="tip-url"
-                  name="url"
-                  type="text"
-                  placeholder="https://…"
-                  value={tipUrl}
-                  onChange={(e) => setTipUrl(e.target.value)}
-                />
-              </div>
-            </div>
-
-            <fieldset className="rs-tip-cats">
-              <legend>Discipline (optional)</legend>
-              <div className="chips">
-                {categories.map((c) => (
-                  <label key={c.slug} className="chip">
-                    <input
-                      type="radio"
-                      name="category"
-                      checked={tipCat === c.slug}
-                      onClick={() => setTipCat((cur) => (cur === c.slug ? "" : c.slug))}
-                      onChange={() => {}}
-                    />
-                    <span>{c.name}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-
-            <div className="rs-field">
-              <label htmlFor="tip-note">Why do you love them? What did they build or shape?</label>
-              <textarea
-                id="tip-note"
-                name="note"
-                rows={3}
-                placeholder="Shipped product, research paper, open-source project, or launch receipt…"
-                value={tipNote}
-                onChange={(e) => setTipNote(e.target.value)}
-              />
-            </div>
-
-            {(!subscriber || tipUseCustomEmail) ? (
-              <div className="rs-tip-submit-row">
-                <div className="rs-field rs-email-field">
-                  <label htmlFor="tip-email">Your email address</label>
-                  <input
-                    id="tip-email"
-                    name="email"
-                    type="email"
-                    required
-                    autoComplete="email"
-                    placeholder="you@example.com"
-                    value={tipEmail}
-                    onChange={(e) => setTipEmail(e.target.value)}
-                  />
-                </div>
-                <button type="submit" disabled={tipState === "sending"}>
-                  {tipState === "sending" ? "Sending…" : "Send tip to Ella"}
-                </button>
-              </div>
-            ) : (
-              <div className="rs-tip-submit-bar">
-                <button type="submit" disabled={tipState === "sending"}>
-                  {tipState === "sending" ? "Sending…" : "Send tip to Ella"}
-                </button>
-                <span className="rs-tip-who">
-                  {subscriber.isListMember && subscriber.memberName
-                    ? `Sending as ${subscriber.memberName}${subscriber.verified ? "" : " (will confirm by email)"}`
-                    : `Using ${subscriber.email}`}{" "}
-                  ·{" "}
-                  <button
-                    type="button"
-                    className="rs-link-btn"
-                    onClick={() => {
-                      setTipEmail(subscriber.email);
-                      setTipUseCustomEmail(true);
-                    }}
-                  >
-                    Use a different email
-                  </button>
-                </span>
-              </div>
-            )}
-
-            {(tipState === "pending" || tipState === "denied" || tipState === "err") && (
-              <p className="rs-notice" role="status" aria-live="polite">
-                <span>{tipMsg}</span>{" "}
-                {!tipUseCustomEmail && subscriber && (
-                  <button
-                    type="button"
-                    className="rs-link-btn"
-                    onClick={() => {
-                      setTipEmail(subscriber.email);
-                      setTipUseCustomEmail(true);
-                      setTipState("idle");
-                    }}
-                  >
-                    Use a different email
-                  </button>
-                )}
-              </p>
-            )}
-          </form>
-        )}
+        <TipForm
+          categories={categories}
+          subscriber={subscriber}
+          claimToken={claimToken}
+          onSubscriber={syncSubscriber}
+          resetKey={tipReset}
+          initialDone={tippedMsg}
+        />
       </section>
     </>
   );

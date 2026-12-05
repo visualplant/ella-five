@@ -1106,3 +1106,20 @@ h1.ar-week { margin: 0 0 14px; }
 .privacy-form { max-width: 620px; margin-top: 28px; display: grid; gap: 16px; }
 .privacy-err { margin: 0; font: 400 14px/1.45 var(--sans-f); color: var(--ink); }
 .privacy-done { font: 400 clamp(20px, 2.2vw, 24px)/1.45 var(--serif-f); color: var(--soft); max-width: 36em; margin-top: 8px; }
+
+/* People not-found: two options side by side on desktop, stacked on small screens. */
+.dir-empty{max-width:none}
+.dir-empty>.lede{margin-bottom:8px}
+.dir-opts{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 64px;margin-top:8px}
+.dir-opt{border-top:1px solid var(--line);padding-top:28px;padding-bottom:16px;min-width:0}
+.dir-opt .eyebrow{margin-bottom:12px}
+.dir-opt-h{font:300 clamp(24px,3vw,30px)/1.15 var(--serif-f);letter-spacing:-.02em;margin:0 0 10px}
+.dir-opt .dir-p{max-width:34em;margin-bottom:6px}
+.dir-opt .rs-tip-form{max-width:none}
+.dir-opt .dir-claim{max-width:none}
+@media (max-width:900px){.dir-opts{grid-template-columns:1fr}.dir-opt{margin-top:12px}}
+.dir-signin-label{margin:16px 0 10px}
+.dir-signin-compact{display:flex;flex-wrap:nowrap;gap:10px;margin:0 0 6px}
+.dir-signin-compact .dir-btn{flex:0 0 auto;white-space:nowrap;padding:13px 22px}
+.dir-empty-confirmed .dir-opts{grid-template-columns:1fr}
+@media (max-width:420px){.dir-signin-compact{flex-wrap:wrap}}

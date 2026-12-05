@@ -52,23 +52,9 @@ export type Endorser = {
   profilePath: string;
 };
 
-export type PersonTip = {
-  id: string;
-  createdAt: string;
-  name: string;
-  url: string | null;
-  category: string | null;
-  note: string | null;
-  submittedBy: {
-    slug: string;
-    name: string;
-  };
-};
-
 // SERVER-ONLY paths — never imported by client bundles or rendered on person pages.
 const RISING_FILE = path.join(process.cwd(), "content", "rising-stars.json");
 const TMP_VOTES_FILE = "/tmp/ella-rising-votes.json";
-const TMP_TIPS_FILE = "/tmp/ella-rising-tips.json";
 const TMP_CLAIMED_EMAILS_FILE = "/tmp/ella-claimed-emails.json";
 
 export const SUB_COOKIE = "ella_sub";
@@ -540,31 +526,7 @@ export function toggleRisingVote(
   };
 }
 
-// Tips store (never includes raw email in public response)
-export function readTips(): PersonTip[] {
-  try {
-    if (!fs.existsSync(TMP_TIPS_FILE)) return [];
-    return JSON.parse(fs.readFileSync(TMP_TIPS_FILE, "utf8")) as PersonTip[];
-  } catch {
-    return [];
-  }
-}
-
-export function saveTip(tip: Omit<PersonTip, "id" | "createdAt">): PersonTip {
-  const full: PersonTip = {
-    id: `${Date.now()}-${pslug(tip.name).slice(0, 24)}`,
-    createdAt: new Date().toISOString(),
-    ...tip,
-  };
-  const existing = readTips();
-  existing.unshift(full);
-  try {
-    fs.writeFileSync(TMP_TIPS_FILE, JSON.stringify(existing, null, 2));
-  } catch {
-    // ignore
-  }
-  return full;
-}
+// Tips are stored in Supabase (private.person_tip) via lib/dir/tips.ts.
 
 export function categoryName(slug: string): string {
   return categories.find((c) => c.slug === slug)?.name || slug;
