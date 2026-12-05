@@ -10,7 +10,12 @@ export type SearchHit = {
   name: string;
   href: string;
   secondary: string;
+  /** Role, org and category names: matched together with the name. */
   keywords: string[];
+  /** Role and org only (no category names), for the strict /people lookup. */
+  core: string[];
+  /** Profile prose (why, short, status, products, notable...). Matches here are "mentions", never name matches. */
+  mentions: string[];
 };
 
 function line(role: string, org: string, place: string) {
@@ -18,8 +23,8 @@ function line(role: string, org: string, place: string) {
   return who ? `${who} · ${place}` : place;
 }
 
-// Every public text field on the profile page, so a search for anything written there
-// (e.g. a full name mentioned in "Why chosen") finds the person.
+// Every public text field on the profile page. These are "mentions": a search for anything written
+// there (e.g. a name in "Why chosen") finds the person only in the header's "Mentioned in" group.
 function profileText(p: Person): string[] {
   return [
     p.orgShort, p.tag, p.location, p.status, p.short, p.signal, p.why,
@@ -40,7 +45,9 @@ export function searchPeople(): SearchHit[] {
       name: e.p.name,
       href: `/${e.home}/${e.slug}`,
       secondary: line(e.p.role, e.p.org, homeName),
-      keywords: [e.p.role, e.p.org, ...catNames, ...profileText(e.p)].filter(Boolean),
+      keywords: [e.p.role, e.p.org, ...catNames].filter(Boolean),
+      core: [e.p.role, e.p.org].filter(Boolean),
+      mentions: profileText(e.p),
     });
     seen.add(e.slug);
   }
@@ -54,6 +61,8 @@ export function searchPeople(): SearchHit[] {
       href: `/rising-stars#${p.slug}`,
       secondary: line(p.role, p.org, "Rising Stars"),
       keywords: [p.role, p.org, cat, "Rising Stars"].filter(Boolean),
+      core: [p.role, p.org].filter(Boolean),
+      mentions: [],
     });
     seen.add(p.slug);
   }

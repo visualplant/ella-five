@@ -1,6 +1,6 @@
 // One lookup for the directory page: Ella's own lists first, then approved
 // self-claimed profiles, then the structured-sources card. Nothing else.
-import { publicSearch } from "@/lib/public";
+import { listLookup } from "@/lib/public";
 import { approvedClaimsFor, type ApprovedClaim } from "./claims";
 import { structuredLookup, type StructuredCard } from "./structured";
 import { foldName } from "./text";
@@ -21,8 +21,8 @@ export type DirectoryLookup = {
 };
 
 export function vettedHits(q: string): VettedHit[] {
-  const r = publicSearch(q);
-  return "error" in r ? [] : r.results;
+  // Name, role or org only: profile prose never finds a person here.
+  return listLookup(q);
 }
 
 /**

@@ -7,7 +7,7 @@ import { SITE } from "@/lib/data";
 import { defaultVertical, pslug as pslugOf, type Person } from "@/lib/verticals";
 import { loadRising } from "@/lib/rising";
 import { searchPeople, type SearchHit } from "@/lib/search";
-import { isSearchReady, searchFilter } from "@/lib/search-query";
+import { isSearchReady, mentionFilter, nameRoleOrgFilter, searchFilter } from "@/lib/search-query";
 import { initVisibility, publicVisibility, VISIBILITY_LABELS, UNCONFIRMED_LABEL } from "@/lib/visibility";
 
 initVisibility(() => new Set(people().keys()));
@@ -112,15 +112,41 @@ export function publicRisingStars() {
   };
 }
 
+/** Keyed developer API search (/api/v1/search). Unchanged contract: full-text over name, role, org, categories and profile text. */
 export function publicSearch(query: string): { error: string } | { query: string; results: { id: string; name: string; href: string; secondary: string }[] } {
   if (!isSearchReady(query)) return { error: "Query must be at least 3 characters" };
   const results = searchPeople()
-    .filter((h: SearchHit) => searchFilter({ value: h.id, label: h.name, keywords: h.keywords }, query))
+    .filter((h: SearchHit) => searchFilter({ value: h.id, label: h.name, keywords: [...h.keywords, ...h.mentions] }, query))
     .map((h) => ({ id: h.id, name: h.name, href: h.href, secondary: h.secondary }));
   return { query: query.trim(), results };
 }
 
 
+
+type Hit = { id: string; name: string; href: string; secondary: string };
+const toHit = (h: SearchHit): Hit => ({ id: h.id, name: h.name, href: h.href, secondary: h.secondary });
+
+/**
+ * The /people lookup: name, role or org only. Profile prose never matches, so a name that is merely
+ * mentioned in someone's "Why chosen" does not find that person.
+ */
+export function listLookup(query: string): Hit[] {
+  if (!isSearchReady(query)) return [];
+  return searchPeople().filter((h) => nameRoleOrgFilter(h, query)).map(toHit);
+}
+
+/**
+ * Header autocomplete (site only, no API key). `results` match by name, role, org or category;
+ * `mentioned` holds people found only through profile prose. Nobody appears in both.
+ */
+export function siteSearch(query: string): { error: string } | { query: string; results: Hit[]; mentioned: Hit[] } {
+  if (!isSearchReady(query)) return { error: "Query must be at least 3 characters" };
+  const all = searchPeople();
+  const results = all.filter((h) => searchFilter({ value: h.id, label: h.name, keywords: h.keywords }, query));
+  const seen = new Set(results.map((h) => h.id));
+  const mentioned = all.filter((h) => !seen.has(h.id) && mentionFilter(h, query));
+  return { query: query.trim(), results: results.map(toHit), mentioned: mentioned.map(toHit) };
+}
 
 /** Every person on every 5x5 (current + all weekly archives), full public profile plus where they placed. */
 export function publicAllPeople() {

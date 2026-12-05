@@ -1139,3 +1139,18 @@ h1.ar-week { margin: 0 0 14px; }
 /* Wikipedia card: title sits right under the single name heading, no divider. */
 .dir-card-wiki{border-top:0;padding-top:0;margin-top:0}
 .dir-card-wiki .dir-role{margin:0 0 20px;font-size:17px}
+
+/* Header search: people found only through profile text, after the name, role and org matches. */
+.header-search .hs-group { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 1px; }
+.header-search .hs-group:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.header-search .hs-group-label { padding: 4px 10px 2px; font: 400 12px/1.4 var(--sans-f); color: var(--mute); }
+/* The empty block stays in the DOM (empty) while results show; it must not reserve space. */
+.header-search [data-slot="autocomplete-empty"]:empty { display: none; }
+/* No-name-match lookup row: reads like the empty block, and is the default option for Enter. */
+.header-search [data-slot="autocomplete-item"].hs-lookup { padding: 12px 10px; gap: 0; color: var(--mute); font: 400 13px/1.45 var(--sans-f); }
+.header-search [data-slot="autocomplete-item"].hs-lookup:hover,
+.header-search [data-slot="autocomplete-content"][data-modality="keyboard"] [data-slot="autocomplete-item"].hs-lookup[data-highlighted],
+.header-search [data-slot="autocomplete-item"].hs-lookup[data-highlighted] { background: transparent; color: var(--mute); }
+.header-search .hs-lookup .hs-more { text-decoration: none; }
+.header-search .hs-lookup:hover .hs-more,
+.header-search .hs-lookup[data-highlighted] .hs-more { text-decoration: underline; text-underline-offset: 2px; }

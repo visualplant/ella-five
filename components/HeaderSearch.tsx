@@ -7,6 +7,8 @@ import {
   Autocomplete,
   AutocompleteContent,
   AutocompleteEmpty,
+  AutocompleteGroup,
+  AutocompleteGroupLabel,
   AutocompleteInput,
   AutocompleteItem,
   AutocompleteList,
@@ -14,6 +16,8 @@ import {
 import { isSearchReady, shouldOpenSuggestions } from "@/lib/search-query";
 
 type Hit = { id: string; name: string; href: string; secondary: string };
+type Found = { results: Hit[]; mentioned: Hit[] };
+const NONE: Found = { results: [], mentioned: [] };
 
 // Results come from the server once 3 characters are typed, so pages don't carry the index.
 const serverFilter = (_item: unknown, query: string) => isSearchReady(query);
@@ -22,25 +26,29 @@ export default function HeaderSearch({ variant = "nav" }: { variant?: "nav" | "b
   const [expanded, setExpanded] = useState(false);
   const [query, setQuery] = useState("");
   const wrapRef = useRef<HTMLDivElement>(null);
-  const [hits, setHits] = useState<Hit[]>([]);
+  const [res, setRes] = useState<Found>({ results: [], mentioned: [] });
   const [loading, setLoading] = useState(false);
-  const cache = useRef(new Map<string, Hit[]>());
+  const cache = useRef(new Map<string, Found>());
+  const hits = res.results;
+  const mentioned = res.mentioned;
+  // Prose-only matches: the lookup block comes first and is the default option, so Enter goes to /people.
+  const lookupFirst = !loading && hits.length === 0 && mentioned.length > 0;
   const suggestOpen = shouldOpenSuggestions(expanded, query);
   const router = useRouter();
   const moreHref = `/people?q=${encodeURIComponent(query.trim())}`;
 
   useEffect(() => {
     const q = query.trim().toLowerCase();
-    if (!isSearchReady(q)) { setHits([]); setLoading(false); return; }
+    if (!isSearchReady(q)) { setRes(NONE); setLoading(false); return; }
     const cached = cache.current.get(q);
-    if (cached) { setHits(cached); setLoading(false); return; }
-    setHits([]);
+    if (cached) { setRes(cached); setLoading(false); return; }
+    setRes(NONE);
     setLoading(true);
     const ctrl = new AbortController();
     const t = window.setTimeout(() => {
       fetch(`/api/search?q=${encodeURIComponent(q)}`, { signal: ctrl.signal })
-        .then((r) => (r.ok ? r.json() : { results: [] }))
-        .then((d: { results?: Hit[] }) => { const res = d.results ?? []; cache.current.set(q, res); setHits(res); setLoading(false); })
+        .then((r) => (r.ok ? r.json() : NONE))
+        .then((d: Partial<Found>) => { const f: Found = { results: d.results ?? [], mentioned: d.mentioned ?? [] }; cache.current.set(q, f); setRes(f); setLoading(false); })
         .catch(() => {});
     }, 150);
     return () => { window.clearTimeout(t); ctrl.abort(); };
@@ -139,7 +147,7 @@ export default function HeaderSearch({ variant = "nav" }: { variant?: "nav" | "b
             aria-label="Search"
             placeholder="Search people…"
             onKeyDown={(e) => {
-              if (e.key === "Enter" && !loading && hits.length === 0 && isSearchReady(query.trim())) {
+              if (e.key === "Enter" && !loading && hits.length === 0 && mentioned.length === 0 && isSearchReady(query.trim())) {
                 e.preventDefault();
                 router.push(moreHref);
                 collapse();
@@ -149,6 +157,18 @@ export default function HeaderSearch({ variant = "nav" }: { variant?: "nav" | "b
           <AutocompleteContent side="bottom" align="end" sideOffset={6}>
             <AutocompleteEmpty>{loading ? <span className="hs-loading" role="status"><span className="hs-spinner" aria-hidden="true" />Searching…</span> : <span>Not on Ella's lists.<Link className="hs-more" href={moreHref} onClick={collapse}>Look up “{query.trim()}”</Link></span>}</AutocompleteEmpty>
             <AutocompleteList>
+              {lookupFirst && (
+                <AutocompleteItem
+                  key="lookup"
+                  value="lookup"
+                  label={query.trim()}
+                  className="hs-lookup"
+                  render={<Link href={moreHref} onClick={collapse} />}
+                >
+                  <span>Not on Ella's lists.</span>
+                  <span className="hs-more">Look up “{query.trim()}”</span>
+                </AutocompleteItem>
+              )}
               {hits.map((hit) => (
                 <AutocompleteItem
                   key={hit.id}
@@ -160,6 +180,22 @@ export default function HeaderSearch({ variant = "nav" }: { variant?: "nav" | "b
                   <span className="hs-secondary">{hit.secondary}</span>
                 </AutocompleteItem>
               ))}
+              {mentioned.length > 0 && (
+                <AutocompleteGroup className="hs-group">
+                  <AutocompleteGroupLabel className="hs-group-label">Mentioned in</AutocompleteGroupLabel>
+                  {mentioned.map((hit) => (
+                    <AutocompleteItem
+                      key={hit.id}
+                      value={hit.id}
+                      label={hit.name}
+                      render={<Link href={hit.href} onClick={collapse} />}
+                    >
+                      <span className="hs-name">{hit.name}</span>
+                      <span className="hs-secondary">{hit.secondary}</span>
+                    </AutocompleteItem>
+                  ))}
+                </AutocompleteGroup>
+              )}
             </AutocompleteList>
           </AutocompleteContent>
         </Autocomplete>

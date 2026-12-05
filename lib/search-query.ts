@@ -17,3 +17,19 @@ export function searchFilter(
   const hay = [item.label, item.value, ...(item.keywords ?? [])].join(" ").toLowerCase();
   return hay.includes(q);
 }
+
+const norm = (v: string) => v.trim().toLowerCase();
+
+/** Strict match for the /people lookup: the name, the role, or the org on its own. Never prose. */
+export function nameRoleOrgFilter(item: { name: string; core?: string[] }, query: string): boolean {
+  if (!isSearchReady(query)) return false;
+  const q = norm(query);
+  return [item.name, ...(item.core ?? [])].some((f) => norm(f).includes(q));
+}
+
+/** Prose match for the header's "Mentioned in" group. */
+export function mentionFilter(item: { mentions?: string[] }, query: string): boolean {
+  if (!isSearchReady(query)) return false;
+  const q = norm(query);
+  return (item.mentions ?? []).some((f) => norm(f).includes(q));
+}
