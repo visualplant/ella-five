@@ -22,7 +22,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ n
     <section className="hero wrap compact dir">
       <p className="eyebrow">Claim your profile</p>
       <h1>Add yourself to the Directory</h1>
-      <p className="lede small">Sign in with GitHub or LinkedIn to show it's you, then describe your work in your own words. Ella reviews every listing before it appears. A listing is not a place on her lists.</p>
+      <p className="lede small">Sign in with GitHub or LinkedIn to show it's you, then describe your work in your own words. Ella reviews every submission. A spot in the directory is not a place on the 5x5.</p>
       {demoKey && (
         <nav className="dir-demo" aria-label="Preview walkthrough">
           <p>Preview walkthrough. Nothing is saved.</p>
