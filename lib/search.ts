@@ -4,6 +4,8 @@ import { categories } from "@/lib/data";
 import { people } from "@/lib/people";
 import type { Person } from "@/lib/data";
 import { categoryName, loadRising } from "@/lib/rising";
+import { defaultVertical, pslug } from "@/lib/verticals";
+import { weeks, getWeek } from "@/lib/weekly";
 
 export type SearchHit = {
   id: string;
@@ -12,6 +14,8 @@ export type SearchHit = {
   secondary: string;
   /** Role, org and category names: matched together with the name. */
   keywords: string[];
+  /** Icon category: where the person ranks highest (best rank on any list, newest edition on ties); "rising" for Rising Stars only. */
+  cat?: string;
   /** Role and org only (no category names), for the strict /people lookup. */
   core: string[];
   /** Profile prose (why, short, status, products, notable...). Matches here are "mentions", never name matches. */
@@ -33,7 +37,21 @@ function profileText(p: Person): string[] {
   ].filter((s): s is string => !!s && !!s.trim());
 }
 
+// Category where each person holds their best rank across the current list and every archived edition.
+// Ties go to the newer edition, then to the site's category order.
+function bestCategories(): Map<string, string> {
+  const best = new Map<string, { rank: number; ed: number; ci: number; cat: string }>();
+  const editions = [defaultVertical, ...weeks().map((w) => getWeek(w))].filter((v): v is NonNullable<typeof v> => !!v);
+  editions.forEach((v, ed) => v.categories.forEach((c, ci) => c.people.forEach((p, rank) => {
+    const slug = pslug(p.name);
+    const cur = best.get(slug);
+    if (!cur || rank < cur.rank || (rank === cur.rank && (ed < cur.ed || (ed === cur.ed && ci < cur.ci)))) best.set(slug, { rank, ed, ci, cat: c.slug });
+  })));
+  return new Map([...best].map(([k, v]) => [k, v.cat]));
+}
+
 export function searchPeople(): SearchHit[] {
+  const bestCat = bestCategories();
   const hits: SearchHit[] = [];
   const seen = new Set<string>();
 
@@ -46,6 +64,7 @@ export function searchPeople(): SearchHit[] {
       href: `/${e.home}/${e.slug}`,
       secondary: line(e.p.role, e.p.org, homeName),
       keywords: [e.p.role, e.p.org, ...catNames].filter(Boolean),
+      cat: bestCat.get(e.slug) ?? e.home,
       core: [e.p.role, e.p.org].filter(Boolean),
       mentions: profileText(e.p),
     });
@@ -61,6 +80,7 @@ export function searchPeople(): SearchHit[] {
       href: `/rising-stars#${p.slug}`,
       secondary: line(p.role, p.org, "Rising Stars"),
       keywords: [p.role, p.org, cat, "Rising Stars"].filter(Boolean),
+      cat: "rising",
       core: [p.role, p.org].filter(Boolean),
       mentions: [],
     });

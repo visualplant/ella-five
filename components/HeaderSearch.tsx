@@ -13,11 +13,18 @@ import {
   AutocompleteItem,
   AutocompleteList,
 } from "@ui-sdk/react/autocomplete";
-import { isSearchReady, shouldOpenSuggestions } from "@/lib/search-query";
+import CatIcon from "@/components/CatIcon";
+import { isNameLike, isSearchReady, shouldOpenSuggestions } from "@/lib/search-query";
 
-type Hit = { id: string; name: string; href: string; secondary: string };
+type Hit = { id: string; name: string; href: string; secondary: string; cat?: string | null };
 type Found = { results: Hit[]; mentioned: Hit[] };
 const NONE: Found = { results: [], mentioned: [] };
+
+// Wikipedia lookup for names that are not on the lists: waits for typing to settle, gives up after a few seconds.
+type WikiPerson = { name: string; title: string | null; href: string };
+type Wiki = { q: string; status: "done" | "failed"; person: WikiPerson | null };
+const WIKI_DEBOUNCE_MS = 300;
+const WIKI_TIMEOUT_MS = 3500;
 
 // Results come from the server once 3 characters are typed, so pages don't carry the index.
 const serverFilter = (_item: unknown, query: string) => isSearchReady(query);
@@ -31,8 +38,18 @@ export default function HeaderSearch({ variant = "nav" }: { variant?: "nav" | "b
   const cache = useRef(new Map<string, Found>());
   const hits = res.results;
   const mentioned = res.mentioned;
+  const q = query.trim().toLowerCase();
+  const [wiki, setWiki] = useState<Wiki | null>(null);
+  const wikiCache = useRef(new Map<string, WikiPerson | null>());
+  // No list match for a name-like query: look the person up before saying they are not on the lists.
+  const wikiEligible = !loading && hits.length === 0 && isSearchReady(q) && isNameLike(q);
+  const wikiDone = wikiEligible ? (wikiCache.current.has(q) ? { q, status: "done" as const, person: wikiCache.current.get(q) ?? null } : wiki?.q === q ? wiki : null) : null;
+  const wikiPending = wikiEligible && !wikiDone;
+  const wikiPerson = wikiDone?.person ?? null;
+  const pending = loading || wikiPending;
+  // While the lookup runs only the spinner shows, so the first row that appears is the default option for Enter.
   // Prose-only matches: the lookup block comes first and is the default option, so Enter goes to /people.
-  const lookupFirst = !loading && hits.length === 0 && mentioned.length > 0;
+  const lookupFirst = !pending && !wikiPerson && hits.length === 0 && mentioned.length > 0;
   const suggestOpen = shouldOpenSuggestions(expanded, query);
   const router = useRouter();
   const moreHref = `/people?q=${encodeURIComponent(query.trim())}`;
@@ -49,10 +66,31 @@ export default function HeaderSearch({ variant = "nav" }: { variant?: "nav" | "b
       fetch(`/api/search?q=${encodeURIComponent(q)}`, { signal: ctrl.signal })
         .then((r) => (r.ok ? r.json() : NONE))
         .then((d: Partial<Found>) => { const f: Found = { results: d.results ?? [], mentioned: d.mentioned ?? [] }; cache.current.set(q, f); setRes(f); setLoading(false); })
-        .catch(() => {});
+        .catch((err) => { if (!ctrl.signal.aborted) { setRes(NONE); setLoading(false); } void err; });
     }, 150);
     return () => { window.clearTimeout(t); ctrl.abort(); };
   }, [query]);
+
+  const wikiAsk = wikiEligible && !wikiCache.current.has(q);
+  useEffect(() => {
+    if (!wikiAsk) return;
+    const ctrl = new AbortController();
+    let timedOut = false;
+    const t = window.setTimeout(() => {
+      const limit = window.setTimeout(() => { timedOut = true; ctrl.abort(); }, WIKI_TIMEOUT_MS);
+      fetch(`/api/search/wiki?q=${encodeURIComponent(q)}`, { signal: ctrl.signal })
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error("lookup failed"))))
+        .then((d: { person?: WikiPerson | null; final?: boolean }) => {
+          const person = d.person ?? null;
+          if (person || d.final !== false) wikiCache.current.set(q, person);
+          setWiki({ q, status: "done", person });
+        })
+        // A timeout or error falls back to the Not-on-lists row. A stale (aborted) request is simply dropped.
+        .catch(() => { if (timedOut || !ctrl.signal.aborted) setWiki({ q, status: "failed", person: null }); })
+        .finally(() => window.clearTimeout(limit));
+    }, WIKI_DEBOUNCE_MS);
+    return () => { window.clearTimeout(t); ctrl.abort(); };
+  }, [q, wikiAsk]);
 
   function collapse() {
     setExpanded(false);
@@ -147,7 +185,7 @@ export default function HeaderSearch({ variant = "nav" }: { variant?: "nav" | "b
             aria-label="Search"
             placeholder="Search people…"
             onKeyDown={(e) => {
-              if (e.key === "Enter" && !loading && hits.length === 0 && mentioned.length === 0 && isSearchReady(query.trim())) {
+              if (e.key === "Enter" && !loading && !wikiPerson && hits.length === 0 && mentioned.length === 0 && isSearchReady(query.trim())) {
                 e.preventDefault();
                 router.push(moreHref);
                 collapse();
@@ -155,8 +193,20 @@ export default function HeaderSearch({ variant = "nav" }: { variant?: "nav" | "b
             }}
           />
           <AutocompleteContent side="bottom" align="end" sideOffset={6}>
-            <AutocompleteEmpty>{loading ? <span className="hs-loading" role="status"><span className="hs-spinner" aria-hidden="true" />Searching…</span> : <span>Not on Ella's lists.<Link className="hs-more" href={moreHref} onClick={collapse}>Look up “{query.trim()}”</Link></span>}</AutocompleteEmpty>
+            <AutocompleteEmpty>{pending ? <span className="hs-loading" role="status"><span className="hs-spinner" aria-hidden="true" />Searching…</span> : <span>Not on Ella's lists.<Link className="hs-more" href={moreHref} onClick={collapse}>Look up “{query.trim()}”</Link></span>}</AutocompleteEmpty>
             <AutocompleteList>
+              {wikiPerson && (
+                <AutocompleteItem
+                  key="wiki"
+                  value="wiki"
+                  label={wikiPerson.name}
+                  className="hs-wiki"
+                  render={<Link href={wikiPerson.href} onClick={collapse} />}
+                >
+                  <span className="hs-name">{wikiPerson.name}</span>
+                  {wikiPerson.title && <span className="hs-secondary">{wikiPerson.title}</span>}
+                </AutocompleteItem>
+              )}
               {lookupFirst && (
                 <AutocompleteItem
                   key="lookup"
@@ -178,9 +228,10 @@ export default function HeaderSearch({ variant = "nav" }: { variant?: "nav" | "b
                 >
                   <span className="hs-name">{hit.name}</span>
                   <span className="hs-secondary">{hit.secondary}</span>
+                  {hit.cat && <CatIcon slug={hit.cat} className="hs-ico" />}
                 </AutocompleteItem>
               ))}
-              {mentioned.length > 0 && (
+              {mentioned.length > 0 && !wikiPending && (
                 <AutocompleteGroup className="hs-group">
                   <AutocompleteGroupLabel className="hs-group-label">Mentioned in</AutocompleteGroupLabel>
                   {mentioned.map((hit) => (
@@ -192,6 +243,7 @@ export default function HeaderSearch({ variant = "nav" }: { variant?: "nav" | "b
                     >
                       <span className="hs-name">{hit.name}</span>
                       <span className="hs-secondary">{hit.secondary}</span>
+                      {hit.cat && <CatIcon slug={hit.cat} className="hs-ico" />}
                     </AutocompleteItem>
                   ))}
                 </AutocompleteGroup>

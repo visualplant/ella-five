@@ -4,6 +4,7 @@
 // and the official website Wikidata lists. No search engines, no LLM text.
 // A card is returned only when one Wikidata person matches the full name and
 // that person is clearly in AI or tech; otherwise the caller shows no card.
+import { personHeadline } from "./headline";
 import { foldName } from "./text";
 
 const UA = "EllaFive/1.0 (https://ellafive.com; directory lookup)";
@@ -23,6 +24,8 @@ type Entity = {
 export type StructuredCard = {
   name: string;
   description: string | null;
+  /** Current role from the summary ("CEO of Tesla and SpaceX"), else the description without "(born …)". */
+  headline: string | null;
   roles: { org: string; title: string | null; since: string | null; dated: boolean }[];
   lastRole: { org: string; title: string | null; from: string | null; to: string | null } | null;
   summary: string | null;
@@ -238,6 +241,7 @@ export async function structuredLookup(rawName: string): Promise<LookupOutcome> 
     card: {
       name: label(person) ?? rawName.trim(),
       description: desc(person),
+      headline: personHeadline(extract, desc(person)),
       roles,
       lastRole,
       summary,

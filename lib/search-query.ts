@@ -4,6 +4,13 @@ export function isSearchReady(value: string, min = MIN_QUERY): boolean {
   return value.trim().length >= min;
 }
 
+/** A name-like query for the Wikipedia lookup: two or more words, or four or more characters. */
+export function isNameLike(value: string): boolean {
+  const t = value.trim();
+  if (!/\p{L}/u.test(t) || /https?:|www\.|@|<|>/i.test(t)) return false;
+  return t.split(/\s+/).filter((w) => /\p{L}/u.test(w)).length >= 2 || t.length >= 4;
+}
+
 export function shouldOpenSuggestions(expanded: boolean, value: string): boolean {
   return expanded && isSearchReady(value);
 }

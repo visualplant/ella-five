@@ -124,6 +124,7 @@ export function publicSearch(query: string): { error: string } | { query: string
 
 
 type Hit = { id: string; name: string; href: string; secondary: string };
+const toHitCat = (h: SearchHit) => ({ ...toHit(h), cat: h.cat ?? null });
 const toHit = (h: SearchHit): Hit => ({ id: h.id, name: h.name, href: h.href, secondary: h.secondary });
 
 /**
@@ -139,13 +140,13 @@ export function listLookup(query: string): Hit[] {
  * Header autocomplete (site only, no API key). `results` match by name, role, org or category;
  * `mentioned` holds people found only through profile prose. Nobody appears in both.
  */
-export function siteSearch(query: string): { error: string } | { query: string; results: Hit[]; mentioned: Hit[] } {
+export function siteSearch(query: string): { error: string } | { query: string; results: (Hit & { cat: string | null })[]; mentioned: (Hit & { cat: string | null })[] } {
   if (!isSearchReady(query)) return { error: "Query must be at least 3 characters" };
   const all = searchPeople();
   const results = all.filter((h) => searchFilter({ value: h.id, label: h.name, keywords: h.keywords }, query));
   const seen = new Set(results.map((h) => h.id));
   const mentioned = all.filter((h) => !seen.has(h.id) && mentionFilter(h, query));
-  return { query: query.trim(), results: results.map(toHit), mentioned: mentioned.map(toHit) };
+  return { query: query.trim(), results: results.map(toHitCat), mentioned: mentioned.map(toHitCat) };
 }
 
 /** Every person on every 5x5 (current + all weekly archives), full public profile plus where they placed. */

@@ -833,7 +833,7 @@ nav[aria-label="Categories"] .u-pop a::before { display: none; }
   .header-search[data-expanded] { position: fixed; left: 0; right: 0; top: 0; margin: 0; width: auto; background: var(--bg); padding: 14px 20px; border-bottom: 1px solid var(--line); box-sizing: border-box; }
   .site-header .header-search[data-expanded] { padding: 20px 22px; }
   .header-search[data-expanded] .header-search-panel { width: 100%; }
-  .header-search [data-slot="autocomplete-content"] { width: 100%; max-width: none; }
+  .header-search [data-slot="autocomplete-content"] { width: calc(100vw - 16px); max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .header-search-btn, .header-search-panel, .b-upd, .talk-ella-board { transition: none; }
@@ -1157,3 +1157,13 @@ h1.ar-week { margin: 0 0 14px; }
 .header-search .hs-lookup .hs-more { text-decoration: none; }
 .header-search .hs-lookup:hover .hs-more,
 .header-search .hs-lookup[data-highlighted] .hs-more { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Header search: category icon flush right on a lister, and the Wikipedia person row (dashed, no gray fill). */
+.header-search [data-slot="autocomplete-item"]:has(.hs-ico) { position: relative; padding-right: 38px; }
+.header-search .hs-ico { --ico: 16px; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--soft); flex: none; }
+.header-search [data-slot="autocomplete-item"].hs-wiki { padding: 7px 9px; border: 1px dashed var(--line); overflow: hidden; }
+.header-search [data-slot="autocomplete-item"].hs-wiki .hs-secondary { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.header-search [data-slot="autocomplete-item"].hs-wiki:hover,
+.header-search [data-slot="autocomplete-content"][data-modality="keyboard"] [data-slot="autocomplete-item"].hs-wiki[data-highlighted],
+.header-search [data-slot="autocomplete-item"].hs-wiki[data-highlighted] { background: transparent; border-color: var(--soft); }
+.header-search .hs-wiki:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
