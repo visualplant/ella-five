@@ -1,5 +1,5 @@
 // OAuth return: exchange the code, keep only the provider identity in a signed cookie.
-import { exchangeCode, PROVIDERS, publicOrigin, readCookie, SESSION_COOKIE, signIdentity, VERIFIER_COOKIE, type Provider } from "@/lib/dir/oauth";
+import { exchangeCode, PROVIDERS, publicOrigin, readCookie, setClaimSessionCookie, signIdentity, VERIFIER_COOKIE, type Provider } from "@/lib/dir/oauth";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +15,7 @@ export async function GET(req: Request) {
   if (!id) return fail("signin");
   console.log(JSON.stringify({ evt: "claim_signin", provider }));
   const res = new Response(null, { status: 303, headers: { location: new URL("/claim", origin).toString() } });
-  res.headers.append("set-cookie", `${SESSION_COOKIE}=${encodeURIComponent(signIdentity(id))}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=3600`);
+  setClaimSessionCookie(res, signIdentity(id));
   res.headers.append("set-cookie", `${VERIFIER_COOKIE}=; Path=/api/directory/claim; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
   return res;
 }

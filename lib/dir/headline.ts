@@ -8,7 +8,8 @@ const ROLE_LIST = String.raw`${ROLE_ITEM}(?:(?:,\s*(?:and\s+)?|\s+and\s+)${ROLE_
 // Present tense only: "was", "served as", "formerly" and "co-founded" never start a match.
 const START = new RegExp(String.raw`\b(?:is|are|has\s+been|have\s+been|serves\s+as|currently\s+serves\s+as)\s+(?:the|a|an)\s+(${ROLE_LIST})`, "gi");
 
-const TOKEN = String.raw`[A-Z][\p{L}\p{N}.&'’-]*`;
+// A period is only allowed inside initials ("U.S.", "A.I."), not as a sentence end ("AI. He").
+const TOKEN = String.raw`[A-Z][\p{L}\p{N}&'’-]*(?:\.[A-Z][\p{L}\p{N}&'’-]*)*`;
 const ORG = String.raw`${TOKEN}(?:(?:\s+(?:of|for|the|and|&)\s+|\s+)${TOKEN})*`;
 // "of the artificial intelligence company OpenAI", "of Tesla and SpaceX", "at Stanford University".
 const NOUN = String.raw`(?:(?:[A-Za-z-]+\s+){0,5}?(?:company|corporation|firm|startup|organization|laboratory)\s+)?`;
@@ -32,7 +33,8 @@ function tidyRoles(roles: string): string {
 }
 
 function tidyOrg(org: string): string {
-  const o = org.trim();
+  // If the org matcher ran into the next sentence, cut at that boundary.
+  const o = org.trim().replace(/[.!?]["'”’]?\s+[A-Z0-9].*$/, "");
   return /\b(?:Inc|Ltd|Corp|Co|Jr|Sr)\.$/.test(o) ? o : o.replace(/\.+$/, "");
 }
 
@@ -57,7 +59,19 @@ export function cleanDescription(desc: string | null | undefined): string | null
   return d || null;
 }
 
-/** Title for the suggestion: the current role from the summary, else the cleaned Wikipedia description. */
+/** Capitalize the first letter so a Wikidata description like "entrepreneur and computer scientist" matches the dropdown. */
+export function sentenceCase(s: string): string {
+  const t = s.replace(/\s+/g, " ").trim();
+  if (!t) return t;
+  const i = t.search(/\p{L}/u);
+  if (i < 0) return t;
+  const ch = t[i];
+  const up = ch.toLocaleUpperCase("en");
+  return ch === up ? t : t.slice(0, i) + up + t.slice(i + 1);
+}
+
+/** Title for the suggestion and the people page: the current role from the summary, else the cleaned description, sentence-cased. */
 export function personHeadline(extract: string | null | undefined, description: string | null | undefined): string | null {
-  return currentRoleFromSummary(extract) ?? cleanDescription(description);
+  const title = currentRoleFromSummary(extract) ?? cleanDescription(description);
+  return title ? sentenceCase(title) : null;
 }

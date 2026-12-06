@@ -56,7 +56,7 @@ export default function ClaimProfile({ initialName, demoKey = null }: { initialN
     try { saved = JSON.parse(localStorage.getItem(STORE) || "null"); } catch {}
     if (saved?.c && saved?.k) setIds(saved);
     const qs = saved?.c ? `?c=${encodeURIComponent(saved.c)}&k=${encodeURIComponent(saved.k)}` : "";
-    fetch(`/api/directory/claim${qs}`)
+    fetch(`/api/directory/claim${qs}`, { cache: "no-store", credentials: "include" })
       .then((r) => r.json())
       .then((j: State) => {
         setSt(j);
@@ -104,15 +104,14 @@ export default function ClaimProfile({ initialName, demoKey = null }: { initialN
     setMsg(j.found ? "Found it. Your site is linked to your listing." : j.error === "rate_limited" ? "Give it a few seconds, then try again." : "We didn't find the tag yet. It can take a minute to show up after you publish.");
   }
 
-  async function signOut() {
-    if (demoKey) { window.location.href = "/claim?demo=signed-out"; return; }
-    await fetch("/api/directory/claim/signout", { method: "POST" }).catch(() => {});
+  function onSignOut(e: React.FormEvent) {
+    if (demoKey) { e.preventDefault(); window.location.href = "/claim?demo=signed-out"; return; }
     try { localStorage.removeItem(STORE); } catch {}
-    setIds(null);
-    setEditing(false);
-    setMsg("");
-    setSt((s) => (s ? { ...s, identity: null, claim: null } : s));
   }
+
+  const signOutForm = (
+    <form id="ella-claim-signout" method="POST" action="/api/directory/claim/signout" hidden onSubmit={onSignOut} />
+  );
 
   if (!st) return <p className="sub-fine" role="status">Loading…</p>;
   const c = st.claim;
@@ -140,9 +139,12 @@ export default function ClaimProfile({ initialName, demoKey = null }: { initialN
         )}
         {st.identity && c.status !== "rejected" && <p><button type="button" className="dir-quiet" onClick={() => setEditing(true)}>Edit my listing</button></p>}
         {st.identity && (
-          <p className="sub-fine">
-            <button type="button" className="dir-link" onClick={signOut}>Sign out</button>
-          </p>
+          <>
+            {signOutForm}
+            <p className="sub-fine">
+              <button type="submit" className="dir-link" form="ella-claim-signout">Sign out</button>
+            </p>
+          </>
         )}
         {msg && <p className="sub-fine" role="status">{msg}</p>}
         <p className="sub-fine">A Directory listing is in your own words. It is not a place on Ella's lists.</p>
@@ -169,10 +171,12 @@ export default function ClaimProfile({ initialName, demoKey = null }: { initialN
   }
 
   return (
+    <>
+    {signOutForm}
     <form className="dir-form" onSubmit={save}>
       <p className="sub-fine">
         Signed in with {st.identity.provider}{st.identity.login ? ` as @${st.identity.login}` : ""}.{" "}
-        <button type="button" className="dir-link" onClick={signOut}>Sign out</button>
+        <button type="submit" className="dir-link" form="ella-claim-signout">Sign out</button>
       </p>
       <label className="dir-label"><span>Your name</span><input value={f.name} onChange={set("name")} required minLength={3} maxLength={80} autoComplete="name" /></label>
       <div className="dir-pair">
@@ -186,5 +190,6 @@ export default function ClaimProfile({ initialName, demoKey = null }: { initialN
       <button type="submit" disabled={busy}>{busy ? "Saving…" : "Send to Ella for review"}</button>
       {msg && <p className="sub-fine" role="alert">{msg}</p>}
     </form>
+    </>
   );
 }

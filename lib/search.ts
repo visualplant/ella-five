@@ -18,6 +18,10 @@ export type SearchHit = {
   cat?: string;
   /** Role and org only (no category names), for the strict /people lookup. */
   core: string[];
+  /** Separate fields for ranking: org before role/headline/category. Never published. */
+  role?: string;
+  org?: string;
+  categories?: string[];
   /** Profile prose (why, short, status, products, notable...). Matches here are "mentions", never name matches. */
   mentions: string[];
 };
@@ -66,6 +70,7 @@ export function searchPeople(): SearchHit[] {
       keywords: [e.p.role, e.p.org, ...catNames].filter(Boolean),
       cat: bestCat.get(e.slug) ?? e.home,
       core: [e.p.role, e.p.org].filter(Boolean),
+      role: e.p.role, org: e.p.org, categories: catNames,
       mentions: profileText(e.p),
     });
     seen.add(e.slug);
@@ -82,6 +87,7 @@ export function searchPeople(): SearchHit[] {
       keywords: [p.role, p.org, cat, "Rising Stars"].filter(Boolean),
       cat: "rising",
       core: [p.role, p.org].filter(Boolean),
+      role: p.role, org: p.org, categories: [cat, "Rising Stars"].filter(Boolean),
       mentions: [],
     });
     seen.add(p.slug);

@@ -4,7 +4,7 @@
 import { rpc, dbConfigured } from "@/lib/dir/db";
 import { claimView, getClaim, ipHash, randomToken, sha256 } from "@/lib/dir/claims";
 import { authorizedClaim } from "@/lib/dir/claim-auth";
-import { enabledProviders, PROVIDER_LABEL, readIdentity } from "@/lib/dir/oauth";
+import { CLAIM_NO_STORE, enabledProviders, PROVIDER_LABEL, readIdentity } from "@/lib/dir/oauth";
 import { cleanText, isPlausibleName, normalizeUrl } from "@/lib/dir/text";
 import { queueNotice } from "@/lib/dir/notify";
 
@@ -26,7 +26,7 @@ export async function GET(req: Request) {
       identity: id ? { provider: PROVIDER_LABEL[id.provider], login: id.login, name: id.name } : null,
       claim,
     },
-    { headers: { "Cache-Control": "no-store" } },
+    { headers: { "Cache-Control": CLAIM_NO_STORE, Pragma: "no-cache", Expires: "0", Vary: "Cookie" } },
   );
 }
 

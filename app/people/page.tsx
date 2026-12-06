@@ -65,7 +65,7 @@ function Main({ r, tipped }: { r: DirectoryLookup; tipped: string }) {
     const suggestLink = `/people?${new URLSearchParams({ q: c.name, suggest: "1" }).toString()}`;
     return (
       <article className="dir-card dir-card-wiki">
-        {c.description && <p className="dir-role">{c.description}</p>}
+        {c.headline && <p className="dir-role">{c.headline}</p>}
         {c.summary && (
           <blockquote className="dir-quote">
             {c.summary}

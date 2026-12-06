@@ -111,3 +111,56 @@ export function readCookie(cookieHeader: string | null, name: string): string | 
   const v = (cookieHeader || "").split(/;\s*/).find((c) => c.startsWith(`${name}=`))?.slice(name.length + 1);
   return v ? decodeURIComponent(v) : null;
 }
+
+const PAST = "Thu, 01 Jan 1970 00:00:00 GMT";
+/** Session and sign-out responses must never be stored by a shared cache. */
+export const CLAIM_NO_STORE = "private, no-store, no-cache, max-age=0, must-revalidate";
+
+function requestHost(req: Request): string {
+  return (req.headers.get("x-forwarded-host") || req.headers.get("host") || "").split(",")[0]?.trim().toLowerCase().replace(/:\d+$/, "") || "";
+}
+
+/** Set the short-lived signed identity cookie. Attributes must stay in lockstep with clearClaimSessionCookies. */
+export function setClaimSessionCookie(res: Response, token: string) {
+  res.headers.append("set-cookie", `${SESSION_COOKIE}=${encodeURIComponent(token)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=3600`);
+}
+
+function appendClear(res: Response, name: string, path: string, domain?: string) {
+  const domainPart = domain ? `; Domain=${domain}` : "";
+  res.headers.append("set-cookie", `${name}=; Path=${path}${domainPart}; HttpOnly; Secure; SameSite=Lax; Max-Age=0; Expires=${PAST}`);
+}
+
+/**
+ * Expire every claim-auth cookie variant the browser may still hold: the session
+ * cookie and the PKCE verifier, host-only and Domain-scoped, at the paths we set
+ * them on. Also set no-store so a CDN cannot reuse this response.
+ */
+export function clearClaimSessionCookies(res: Response, req?: Request) {
+  const paths = ["/", "/api/directory/claim"];
+  const domains: (string | undefined)[] = [undefined];
+  const host = req ? requestHost(req) : "";
+  if (host && host !== "localhost" && !/^\d/.test(host)) {
+    domains.push(host, `.${host}`);
+    const labels = host.split(".");
+    if (labels.length > 2) {
+      const parent = labels.slice(1).join(".");
+      if (parent.includes(".")) domains.push(parent, `.${parent}`);
+    }
+  }
+  const unique = [...new Set(domains)];
+  for (const name of [SESSION_COOKIE, VERIFIER_COOKIE]) {
+    for (const path of paths) {
+      for (const domain of unique) appendClear(res, name, path, domain);
+    }
+  }
+  res.headers.set("Cache-Control", CLAIM_NO_STORE);
+  res.headers.set("Pragma", "no-cache");
+  res.headers.set("Expires", "0");
+}
+
+/** Top-level POST sign-out: clear cookies, then 303 to /claim so the next render cannot reuse in-memory auth state. */
+export function signOutResponse(req: Request): Response {
+  const res = new Response(null, { status: 303, headers: { Location: new URL("/claim", publicOrigin(req)).toString() } });
+  clearClaimSessionCookies(res, req);
+  return res;
+}

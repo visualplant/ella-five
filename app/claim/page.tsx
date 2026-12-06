@@ -4,6 +4,9 @@ import ClaimProfile from "@/components/ClaimProfile";
 import { DEMO_LINKS, parseDemo } from "@/lib/dir/claim-demo";
 import { cleanText } from "@/lib/dir/text";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export const metadata: Metadata = {
   title: "Claim your profile",
   description: "Add a self-described Directory listing.",

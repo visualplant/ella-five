@@ -7,7 +7,7 @@ import { SITE } from "@/lib/data";
 import { defaultVertical, pslug as pslugOf, type Person } from "@/lib/verticals";
 import { loadRising } from "@/lib/rising";
 import { searchPeople, type SearchHit } from "@/lib/search";
-import { isSearchReady, mentionFilter, nameRoleOrgFilter, searchFilter } from "@/lib/search-query";
+import { isSearchReady, mentionMatch, rankItems } from "@/lib/search-query";
 import { initVisibility, publicVisibility, VISIBILITY_LABELS, UNCONFIRMED_LABEL } from "@/lib/visibility";
 
 initVisibility(() => new Set(people().keys()));
@@ -112,12 +112,20 @@ export function publicRisingStars() {
   };
 }
 
-/** Keyed developer API search (/api/v1/search). Unchanged contract: full-text over name, role, org, categories and profile text. */
+const rankFields = (h: SearchHit) => ({ name: h.name, org: h.org, role: h.role, categories: h.categories });
+
+/**
+ * Keyed developer API search (/api/v1/search). Same shape as before. Matches are whole words or word
+ * prefixes (never the middle of a word): names first, then organizations, then role, headline and
+ * category, then people found only in profile text (whole words).
+ */
 export function publicSearch(query: string): { error: string } | { query: string; results: { id: string; name: string; href: string; secondary: string }[] } {
   if (!isSearchReady(query)) return { error: "Query must be at least 3 characters" };
-  const results = searchPeople()
-    .filter((h: SearchHit) => searchFilter({ value: h.id, label: h.name, keywords: [...h.keywords, ...h.mentions] }, query))
-    .map((h) => ({ id: h.id, name: h.name, href: h.href, secondary: h.secondary }));
+  const all = searchPeople();
+  const ranked = rankItems(all, query, rankFields, { categories: true });
+  const seen = new Set(ranked.map((h) => h.id));
+  const mentioned = all.filter((h) => !seen.has(h.id) && mentionMatch(h.mentions, query));
+  const results = [...ranked, ...mentioned].map((h) => ({ id: h.id, name: h.name, href: h.href, secondary: h.secondary }));
   return { query: query.trim(), results };
 }
 
@@ -128,24 +136,26 @@ const toHitCat = (h: SearchHit) => ({ ...toHit(h), cat: h.cat ?? null });
 const toHit = (h: SearchHit): Hit => ({ id: h.id, name: h.name, href: h.href, secondary: h.secondary });
 
 /**
- * The /people lookup: name, role or org only. Profile prose never matches, so a name that is merely
+ * The /people lookup: name, org, role or headline only, on whole words or word prefixes. Names rank
+ * first, then organizations, then role. Profile prose never matches, so a name that is merely
  * mentioned in someone's "Why chosen" does not find that person.
  */
 export function listLookup(query: string): Hit[] {
   if (!isSearchReady(query)) return [];
-  return searchPeople().filter((h) => nameRoleOrgFilter(h, query)).map(toHit);
+  return rankItems(searchPeople(), query, rankFields).map(toHit);
 }
 
 /**
- * Header autocomplete (site only, no API key). `results` match by name, role, org or category;
- * `mentioned` holds people found only through profile prose. Nobody appears in both.
+ * Header autocomplete (site only, no API key). `results` match by name, org, role or category on
+ * whole words or word prefixes, best rank first; `mentioned` holds people found only as whole words in
+ * profile prose. Nobody appears in both.
  */
 export function siteSearch(query: string): { error: string } | { query: string; results: (Hit & { cat: string | null })[]; mentioned: (Hit & { cat: string | null })[] } {
   if (!isSearchReady(query)) return { error: "Query must be at least 3 characters" };
   const all = searchPeople();
-  const results = all.filter((h) => searchFilter({ value: h.id, label: h.name, keywords: h.keywords }, query));
+  const results = rankItems(all, query, rankFields, { categories: true });
   const seen = new Set(results.map((h) => h.id));
-  const mentioned = all.filter((h) => !seen.has(h.id) && mentionFilter(h, query));
+  const mentioned = all.filter((h) => !seen.has(h.id) && mentionMatch(h.mentions, query));
   return { query: query.trim(), results: results.map(toHitCat), mentioned: mentioned.map(toHitCat) };
 }
 

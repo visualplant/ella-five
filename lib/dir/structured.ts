@@ -1,10 +1,11 @@
 // Structured-sources lookup for people who are not on Ella's lists.
 // Sources: Wikidata (identity, occupation, employers with dates), the English
-// Wikipedia summary (quoted verbatim), the GitHub account Wikidata links to,
+// Wikipedia summary (quoted verbatim, or a section when the sitelink redirects), the GitHub account Wikidata links to,
 // and the official website Wikidata lists. No search engines, no LLM text.
 // A card is returned only when one Wikidata person matches the full name and
 // that person is clearly in AI or tech; otherwise the caller shows no card.
 import { personHeadline } from "./headline";
+import { firstSentences, htmlToPlain, mentionsName } from "./wiki-text";
 import { foldName } from "./text";
 
 const UA = "EllaFive/1.0 (https://ellafive.com; directory lookup)";
@@ -174,12 +175,13 @@ export async function structuredLookup(rawName: string): Promise<LookupOutcome> 
   const enTitle = person.sitelinks?.enwiki?.title;
   if (enTitle) {
     const wpUrl = `https://en.wikipedia.org/wiki/${encodeURIComponent(enTitle.replace(/ /g, "_"))}`;
-    const s = await getJson<{ extract?: string; type?: string }>(
-      `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(enTitle.replace(/ /g, "_"))}`,
-    );
-    if (s?.extract && s.type !== "disambiguation") {
-      extract = s.extract;
-      summary = firstSentences(s.extract, 320);
+    const wiki = await wikipediaPersonText(enTitle, person);
+    if (wiki) {
+      extract = wiki.text;
+      const quoted = firstSentences(wiki.text, 320);
+      // Own-article extracts may use a nickname ("Andy" vs "Andrew"); section
+      // fallbacks must name the person so a company or list section is not quoted.
+      if (quoted && (wiki.from === "article" || mentionsPerson(quoted, person))) summary = quoted;
     }
     links.push({ label: "Wikipedia", url: wpUrl });
     sources.push({ label: "Wikipedia", url: wpUrl });
@@ -253,15 +255,79 @@ export async function structuredLookup(rawName: string): Promise<LookupOutcome> 
   };
 }
 
-/** Whole sentences from the start of a Wikipedia extract, up to max characters. */
-function firstSentences(text: string, max: number): string {
-  const clean = text.replace(/\s+/g, " ").trim();
-  if (clean.length <= max) return clean;
-  const parts = clean.match(/[^.!?]+[.!?]+(\s|$)/g) ?? [clean];
-  let out = "";
-  for (const p of parts) {
-    if ((out + p).length > max) break;
-    out += p;
+const wikiApi = (params: Record<string, string>) =>
+  `https://en.wikipedia.org/w/api.php?${new URLSearchParams({ format: "json", formatversion: "2", origin: "*", ...params })}`;
+
+function personNames(person: Entity): string[] {
+  return [label(person), ...(person.aliases?.en ?? []).map((a) => a.value)].filter((n): n is string => Boolean(n));
+}
+
+function mentionsPerson(text: string, person: Entity): boolean {
+  return mentionsName(text, personNames(person), foldName);
+}
+
+type WikiSummary = {
+  extract?: string;
+  type?: string;
+  title?: string;
+  wikibase_item?: string;
+  titles?: { normalized?: string; canonical?: string };
+};
+
+/**
+ * Plain text about this person from English Wikipedia.
+ * The REST summary follows sitelink redirects, so a person whose page
+ * redirects to a company article would otherwise be quoted as that company.
+ * When the summary is a different Wikidata item, use a section only if the
+ * redirect points at one and that text names the person; otherwise quote nothing.
+ */
+async function wikipediaPersonText(
+  enTitle: string,
+  person: Entity,
+): Promise<{ text: string; from: "article" | "section" } | null> {
+  const titleKey = enTitle.replace(/ /g, "_");
+  const s = await getJson<WikiSummary>(
+    `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(titleKey)}`,
+  );
+  if (s?.extract && s.type !== "disambiguation") {
+    // The REST summary follows redirects, so compare the item (and title if the
+    // item is missing) before treating the lead as this person's article.
+    if (s.wikibase_item === person.id) return { text: s.extract, from: "article" };
+    const sameTitle = foldName(s.titles?.normalized || s.title || "") === foldName(enTitle);
+    if (!s.wikibase_item && sameTitle) return { text: s.extract, from: "article" };
   }
-  return (out || parts[0]).trim();
+
+  const q = await getJson<{ query?: { redirects?: { from: string; to: string; tofragment?: string }[] } }>(
+    wikiApi({ action: "query", titles: enTitle, redirects: "1" }),
+  );
+  const redir = q?.query?.redirects?.[0];
+  if (!redir?.to || !redir.tofragment) return null;
+  const section = await wikipediaSectionPlain(redir.to, redir.tofragment);
+  if (!section || !mentionsPerson(section, person)) return null;
+  return { text: section, from: "section" };
+}
+
+async function wikipediaSectionPlain(pageTitle: string, fragment: string): Promise<string | null> {
+  const sections = await getJson<{ parse?: { sections?: { index: number | string; line: string; anchor: string }[] } }>(
+    wikiApi({ action: "parse", page: pageTitle, prop: "sections" }),
+  );
+  const frag = fragment.replace(/ /g, "_");
+  const sec = (sections?.parse?.sections ?? []).find(
+    (x) => x.anchor === fragment || x.anchor === frag || x.line === fragment || x.line.replace(/ /g, "_") === frag,
+  );
+  if (!sec) return null;
+  const parsed = await getJson<{ parse?: { text?: string | { ["*"]?: string } } }>(
+    wikiApi({
+      action: "parse",
+      page: pageTitle,
+      section: String(sec.index),
+      prop: "text",
+      disableeditsection: "1",
+      disablelimitreport: "1",
+    }),
+  );
+  const html = typeof parsed?.parse?.text === "string" ? parsed.parse.text : parsed?.parse?.text?.["*"] ?? "";
+  if (!html) return null;
+  const plain = htmlToPlain(html, fragment.replace(/_/g, " "));
+  return plain || null;
 }

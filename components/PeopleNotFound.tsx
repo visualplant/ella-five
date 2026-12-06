@@ -58,7 +58,7 @@ export default function PeopleNotFound({ query, categories, tipped }: { query: s
           <section className="dir-opt" aria-labelledby="opt-self">
             <p className="eyebrow">Add yourself</p>
             <h2 id="opt-self" className="dir-opt-h">Add yourself to the Directory</h2>
-            <p className="dir-p">Sign in with GitHub or LinkedIn to show it&apos;s you, then describe your work in your own words. Ella reviews every listing before it appears. A listing is not a place on her lists.</p>
+            <p className="dir-p">Sign in with GitHub or LinkedIn to show it&apos;s you, then describe your work in your own words. Ella reviews every submission. A spot in the directory is not a place on the 5x5.</p>
             <p className="eyebrow dir-signin-label">Sign in with</p>
             <div className="dir-signin dir-signin-compact">
               <a className="dir-btn" href="/api/directory/claim/start?provider=github">GitHub</a>

@@ -15,28 +15,119 @@ export function shouldOpenSuggestions(expanded: boolean, value: string): boolean
   return expanded && isSearchReady(value);
 }
 
+// ---------------------------------------------------------------------------------------------
+// Matching. Everything works on whole words or word prefixes at word boundaries, so "Igor" finds
+// Igor Babuschkin and "Ig" finds him while typing, but "Igor" never matches "rigor".
+// Case, accents and punctuation are ignored (Unicode-aware). No dependencies, so node can run it.
+// ---------------------------------------------------------------------------------------------
+
+const SPECIAL: Record<string, string> = { "ø": "o", "ł": "l", "đ": "d", "ß": "ss", "æ": "ae", "œ": "oe", "ı": "i", "ð": "d", "þ": "th" };
+
+/** Lowercase, accents removed, anything that is not a letter or digit becomes a single space. */
+export function foldText(s: string): string {
+  return s
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[øłđßæœıðþ]/g, (c) => SPECIAL[c] ?? c)
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+}
+
+/** The words of a text after folding. */
+export function wordsOf(s: string): string[] {
+  const f = foldText(s);
+  return f ? f.split(" ") : [];
+}
+
+// Function words that never count as a match in description text.
+const STOPWORDS = new Set((
+  "a about after all also an and any are as at be because been but by can could did do does for from had has have he her his how i if in into is it its just like may more most my no not of on one or our out over she so some such than that the their them then there these they this to up us was we were what when which who why will with would you your"
+).split(" "));
+const MIN_PROSE_TOKEN = 3;
+
+/** A query token that can count as a whole-word match inside description text. */
+export function isOperativeToken(t: string): boolean {
+  return t.length >= MIN_PROSE_TOKEN && !STOPWORDS.has(t);
+}
+
+const startsWord = (words: string[], tok: string) => words.some((w) => w.startsWith(tok));
+
+/** A field matches when every query token starts some word of it (the last token is the one being typed). */
+function prefixMatches(fieldWords: string[], qt: string[]): boolean {
+  return qt.length > 0 && qt.every((t) => startsWord(fieldWords, t));
+}
+
+export type RankFields = { name: string; org?: string | null; role?: string | null; categories?: string[] };
+
+/**
+ * Rank of a person for a query, or null when they do not match. Lower is better:
+ *   0 the full name        1 the name starts with the query     2 every query word starts a name word
+ *   3 the organization is the query   4 every query word starts an organization word
+ *   5 role / headline / category words (each query word may match a different field)
+ * Prose never matches here; see mentionMatch.
+ */
+export function rankMatch(item: RankFields, query: string, opts: { categories?: boolean } = {}): number | null {
+  if (!isSearchReady(query)) return null;
+  const q = foldText(query);
+  const qt = q ? q.split(" ") : [];
+  if (!qt.length) return null;
+  const name = foldText(item.name);
+  if (name === q) return 0;
+  const nameWords = name ? name.split(" ") : [];
+  if (name.startsWith(q)) return 1;
+  if (prefixMatches(nameWords, qt)) return 2;
+  const org = foldText(item.org ?? "");
+  const orgWords = org ? org.split(" ") : [];
+  if (org && org === q) return 3;
+  if (org && prefixMatches(orgWords, qt)) return 4;
+  const roleWords = wordsOf(item.role ?? "");
+  const catWords = opts.categories ? (item.categories ?? []).flatMap(wordsOf) : [];
+  // Mixed queries ("igor openai"): each word may land in a different field.
+  const nameOrg = [...nameWords, ...orgWords];
+  if (prefixMatches(nameOrg, qt)) return 4;
+  if (prefixMatches([...nameOrg, ...roleWords, ...catWords], qt)) return 5;
+  return null;
+}
+
+/**
+ * "Mentioned in": the query appears as whole words in description text. Case, accent and
+ * punctuation insensitive. Stopwords and very short tokens are ignored; a query made only of those
+ * matches nothing. Every remaining word must appear in the same text field.
+ */
+export function mentionMatch(texts: string[] | undefined, query: string): boolean {
+  if (!isSearchReady(query) || !texts?.length) return false;
+  const qt = wordsOf(query).filter(isOperativeToken);
+  if (!qt.length) return false;
+  return texts.some((t) => {
+    const w = new Set(wordsOf(t));
+    return qt.every((x) => w.has(x));
+  });
+}
+
+/** Word-prefix filter over a label and keywords (no ids). Kept for the generic autocomplete filter. */
 export function searchFilter(
   item: { label?: string; value: string; keywords?: string[] },
   query: string,
 ): boolean {
-  if (!isSearchReady(query)) return false;
-  const q = query.trim().toLowerCase();
-  const hay = [item.label, item.value, ...(item.keywords ?? [])].join(" ").toLowerCase();
-  return hay.includes(q);
+  return rankMatch({ name: item.label ?? "", role: (item.keywords ?? []).join(" ") }, query) !== null;
 }
 
-const norm = (v: string) => v.trim().toLowerCase();
-
-/** Strict match for the /people lookup: the name, the role, or the org on its own. Never prose. */
-export function nameRoleOrgFilter(item: { name: string; core?: string[] }, query: string): boolean {
-  if (!isSearchReady(query)) return false;
-  const q = norm(query);
-  return [item.name, ...(item.core ?? [])].some((f) => norm(f).includes(q));
+/** Strict match for the /people lookup: the name, the role, or the org. Never prose. */
+export function nameRoleOrgFilter(item: { name: string; org?: string | null; role?: string | null }, query: string): boolean {
+  return rankMatch(item, query) !== null;
 }
 
 /** Prose match for the header's "Mentioned in" group. */
 export function mentionFilter(item: { mentions?: string[] }, query: string): boolean {
-  if (!isSearchReady(query)) return false;
-  const q = norm(query);
-  return (item.mentions ?? []).some((f) => norm(f).includes(q));
+  return mentionMatch(item.mentions, query);
+}
+
+/** Matching items, best rank first; equal ranks keep their original order. */
+export function rankItems<T>(items: T[], query: string, fields: (t: T) => RankFields, opts: { categories?: boolean } = {}): T[] {
+  return items
+    .map((t, i) => ({ t, i, r: rankMatch(fields(t), query, opts) }))
+    .filter((x): x is { t: T; i: number; r: number } => x.r !== null)
+    .sort((a, b) => a.r - b.r || a.i - b.i)
+    .map((x) => x.t);
 }
