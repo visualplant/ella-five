@@ -8261,6 +8261,1260 @@
           }
         ],
         "spotted": true
+      },
+      {
+        "date": "2026-12-06",
+        "signals": {
+          "role": 1,
+          "press": 0,
+          "stage": 0,
+          "following": 0,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": 703,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-05"
+        },
+        "total": 2,
+        "level": 1,
+        "note": "Status unconfirmed.",
+        "sources": [
+          {
+            "url": "https://burd.in/",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/buburdin",
+            "signal": "following"
+          },
+          {
+            "url": "https://www.linkedin.com/in/buburdin",
+            "signal": "peers"
+          },
+          {
+            "url": "https://techcrunch.com/2020/01/28/pinterest-launches-virtual-makeup-try-on-feature-starting-with-lipstick/",
+            "signal": "press"
+          },
+          {
+            "url": "https://patents.google.com/patent/US20220122354A1/en",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/buburdin_pinterest-launches-virtual-makeup-try-on-activity-6628437267105091584-E24R",
+            "signal": "peers"
+          }
+        ]
+      }
+    ],
+    "igor-babuschkin": [
+      {
+        "date": "2026-12-06",
+        "signals": {
+          "role": 4,
+          "press": 4,
+          "stage": 3,
+          "following": 3,
+          "peers": 4
+        },
+        "followingCounts": {
+          "x": 113943,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-05"
+        },
+        "total": 18,
+        "level": 5,
+        "note": "Co-founder and CEO of River AI, which raised $1.1 billion across its seed and Series A in August 2026; River's API passed a $100 million annualized run rate in November 2026.",
+        "sources": [
+          {
+            "url": "https://river.ai/series-seed-series-a-funding",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/ibab",
+            "signal": "following"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=78uR65ljtUU",
+            "signal": "stage"
+          },
+          {
+            "url": "https://www.reuters.com/technology/xai-co-founders-startup-river-ai-raises-11-billion-expand-custom-ai-tools-2026-08-11/",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.reuters.com/technology/xai-co-founder-babuschkin-departs-launch-ai-safety-investment-firm-2025-08-13/",
+            "signal": "press"
+          },
+          {
+            "url": "https://dealroom.co/news/175254-river-ai-s-api-crosses-100m-arr-five-months-after-launch/",
+            "signal": "press"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "jake-grogan": [
+      {
+        "date": "2026-12-06",
+        "signals": {
+          "role": 2,
+          "press": 1,
+          "stage": 0,
+          "following": null,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-05"
+        },
+        "total": 5,
+        "level": 2,
+        "note": "Engineering lead for payments at Evervault since October 2025; Evervault launched Browser Tokens for agentic payments on October 19, 2026.",
+        "sources": [
+          {
+            "url": "https://evervault.com/blog/introducing-browser-tokens-for-agentic-payments",
+            "signal": "role"
+          },
+          {
+            "url": "https://docs.evervault.com/browser-tokens",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/jakegrogan_agentic-payments-on-any-website-evervault-activity-7518404415326744576-sZES",
+            "signal": "peers"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/jakegrogan_we-recently-launched-a-par-lookup-product-activity-7498081741216129024-dYZb",
+            "signal": "peers"
+          },
+          {
+            "url": "https://www.linkedin.com/in/jakegrogan",
+            "signal": "peers"
+          },
+          {
+            "url": "https://github.com/jakekgrog",
+            "signal": "peers"
+          }
+        ],
+        "spotted": true,
+        "provisional": true,
+        "nullReasons": {
+          "following": "No X account confirmed as theirs on 2026-12-05; candidate handles had tiny counts and could not be tied to the person, so following is left unknown rather than misattributed."
+        }
+      }
+    ],
+    "adithya-s-kolavi": [
+      {
+        "date": "2026-12-06",
+        "signals": {
+          "role": 2,
+          "press": 1,
+          "stage": 2,
+          "following": 2,
+          "peers": 2
+        },
+        "followingCounts": {
+          "x": 17025,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-05"
+        },
+        "total": 9,
+        "level": 3,
+        "note": "Research engineer at Hugging Face since April 2026, scaling open reinforcement-learning environments; speaking at PyTorch Day Japan on December 10, 2026.",
+        "sources": [
+          {
+            "url": "https://adithyask.com/",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/adithya_s_k",
+            "signal": "following"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=E9wVPmWvovI",
+            "signal": "stage"
+          },
+          {
+            "url": "https://events.linuxfoundation.org/pytorch-day-japan/program/schedule/?id=1342758",
+            "signal": "press"
+          },
+          {
+            "url": "https://huggingface.co/AdithyaSK",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=6o1PjeWVwC0",
+            "signal": "press"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "jacky-kwok": [
+      {
+        "date": "2026-12-06",
+        "signals": {
+          "role": 1,
+          "press": 1,
+          "stage": 1,
+          "following": 1,
+          "peers": 2
+        },
+        "followingCounts": {
+          "x": 6817,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-05"
+        },
+        "total": 6,
+        "level": 2,
+        "note": "Third-year Stanford computer science PhD student; launched OpenVerify, an open-source hub for AI-agent verifiers, on December 3, 2026.",
+        "sources": [
+          {
+            "url": "https://open-verify.com/",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/jackyk02",
+            "signal": "following"
+          },
+          {
+            "url": "https://jackyk02.github.io/",
+            "signal": "peers"
+          },
+          {
+            "url": "https://blockchain.news/ainews/openverify-launches-apis-to-train-ultra-fast-ai-verifiers",
+            "signal": "press"
+          },
+          {
+            "url": "https://scalingintelligence.stanford.edu/pubs/robomonkey/",
+            "signal": "press"
+          },
+          {
+            "url": "https://proceedings.mlr.press/v305/kwok25a.html",
+            "signal": "press"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "logan-allen": [
+      {
+        "date": "2026-12-06",
+        "signals": {
+          "role": 3,
+          "press": 1,
+          "stage": 2,
+          "following": 1,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": 2614,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-05"
+        },
+        "total": 8,
+        "level": 2,
+        "note": "Founder and CEO of National Compute, which open-sourced Allen 1.0, a durable Rust agent harness, on December 2, 2026.",
+        "sources": [
+          {
+            "url": "https://nationalcompute.io/writing/introducing-allen",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/loganallc",
+            "signal": "following"
+          },
+          {
+            "url": "https://nationalcompute.io/about",
+            "signal": "press"
+          },
+          {
+            "url": "https://github.com/National-Compute/allen",
+            "signal": "peers"
+          },
+          {
+            "url": "https://crates.io/crates/allen-harness",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=TlZGbF8wr8o",
+            "signal": "press"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "shadcn": [
+      {
+        "date": "2026-12-06",
+        "signals": {
+          "role": 3,
+          "press": 2,
+          "stage": 3,
+          "following": 4,
+          "peers": 4
+        },
+        "followingCounts": {
+          "x": 252672,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-05"
+        },
+        "total": 16,
+        "level": 4,
+        "note": "Design engineer on Vercel's AI team; shadcn/ui 4.24 added UI SDK as a base option on December 3, 2026.",
+        "sources": [
+          {
+            "url": "https://shadcn.com",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/shadcn",
+            "signal": "following"
+          },
+          {
+            "url": "https://github.com/shadcn-ui/ui/releases/tag/shadcn%404.24.0",
+            "signal": "peers"
+          },
+          {
+            "url": "https://ui.shadcn.com",
+            "signal": "press"
+          },
+          {
+            "url": "https://github.com/shadcn",
+            "signal": "peers"
+          },
+          {
+            "url": "https://vercel.com/blog/announcing-v0-generative-ui",
+            "signal": "press"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "karl-koch": [
+      {
+        "date": "2026-12-06",
+        "signals": {
+          "role": 2,
+          "press": 0,
+          "stage": 2,
+          "following": 1,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": 2135,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-05"
+        },
+        "total": 6,
+        "level": 2,
+        "note": "Founding design engineer at DuckDuckGo since 2023, building its design-engineering practice; released kstack on December 4, 2026.",
+        "sources": [
+          {
+            "url": "https://karlkoch.me/",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/_kejk",
+            "signal": "following"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=2nTtdxPLqCw",
+            "signal": "stage"
+          },
+          {
+            "url": "https://karlkoch.me/about",
+            "signal": "press"
+          },
+          {
+            "url": "https://karlkoch.me/writing/introducing-kstack/",
+            "signal": "press"
+          },
+          {
+            "url": "https://github.com/kemiljk",
+            "signal": "peers"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "emily-campbell": [
+      {
+        "date": "2026-12-06",
+        "signals": {
+          "role": 3,
+          "press": 1,
+          "stage": 2,
+          "following": null,
+          "peers": 2
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-05"
+        },
+        "total": 10,
+        "level": 3,
+        "note": "Director of Design for AI Models at Figma since August 2026, leading the model design team.",
+        "sources": [
+          {
+            "url": "https://emilycampbell.co/work",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=PEDzBT-jNmI",
+            "signal": "stage"
+          },
+          {
+            "url": "https://emilycampbell.co/info",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.shapeof.ai/about",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/emmiecampbell_ai-aiux-artificialintelligence-activity-7499118409016627201-ix9H",
+            "signal": "peers"
+          },
+          {
+            "url": "https://vault.hatchconference.com/2024/speaker/emily-campbell/",
+            "signal": "press"
+          }
+        ],
+        "spotted": true,
+        "provisional": true,
+        "nullReasons": {
+          "following": "No X account confirmed as theirs on 2026-12-05; candidate handles had tiny counts and could not be tied to the person, so following is left unknown rather than misattributed."
+        }
+      }
+    ],
+    "nikola-kostadinovic": [
+      {
+        "date": "2026-12-06",
+        "signals": {
+          "role": 2,
+          "press": 0,
+          "stage": 1,
+          "following": 2,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": 11853,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-05"
+        },
+        "total": 6,
+        "level": 2,
+        "note": "Founding designer at Steel, the open-source browser API for AI agents; his design library 4hands opens fully on December 14, 2026.",
+        "sources": [
+          {
+            "url": "https://kosta.fyi/",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/kosta4a",
+            "signal": "following"
+          },
+          {
+            "url": "https://www.4hands.dev/",
+            "signal": "press"
+          },
+          {
+            "url": "https://github.com/kosta4a",
+            "signal": "peers"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/nikola-kostadinovi%C4%87-83b88230b_steel-open-source-headless-browser-api-activity-7474086334425645057-oTbI",
+            "signal": "peers"
+          },
+          {
+            "url": "https://steel.dev/",
+            "signal": "press"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "seb-krier": [
+      {
+        "date": "2026-12-06",
+        "signals": {
+          "role": 3,
+          "press": 2,
+          "stage": 3,
+          "following": 2,
+          "peers": 3
+        },
+        "followingCounts": {
+          "x": 33291,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-05"
+        },
+        "total": 13,
+        "level": 4,
+        "note": "Research scientist at Google DeepMind, where he previously led frontier policy development; posted the paper Intelligence as a Resource on arXiv in December 2026.",
+        "sources": [
+          {
+            "url": "https://arxiv.org/abs/2612.04545",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/sebkrier",
+            "signal": "following"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=aUBVDF7GoWE",
+            "signal": "stage"
+          },
+          {
+            "url": "https://arxiv.org/html/2612.04545",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.brocker.org/sebastien-krier-intelligence-as-a-resource-arxiv-preprint",
+            "signal": "press"
+          },
+          {
+            "url": "https://aicrier.com/post/ocnjdx3l961nw3f2y6m5",
+            "signal": "press"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "cyrus-asgari": [
+      {
+        "date": "2026-12-06",
+        "signals": {
+          "role": 2,
+          "press": 1,
+          "stage": 0,
+          "following": 0,
+          "peers": 2
+        },
+        "followingCounts": {
+          "x": 1800,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-05"
+        },
+        "total": 5,
+        "level": 2,
+        "note": "Research engineer at Decagon since January 2025 and tech lead for post-training and inference; lead author of the report on Arcus, the model Decagon released December 3, 2026.",
+        "sources": [
+          {
+            "url": "https://decagon.ai/blog/how-we-built-arcus",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/cyrusasg",
+            "signal": "following"
+          },
+          {
+            "url": "https://decagon.ai/blog/arcus-and-adherence-bench",
+            "signal": "press"
+          },
+          {
+            "url": "https://huggingnews.com/ai/decagon-debuts-500b-arcus-orchestration-model-and-open-ai-agent-benchmar-f23bf0ab",
+            "signal": "press"
+          },
+          {
+            "url": "https://linkedin.com/in/cyrus-asgari",
+            "signal": "peers"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "sai-rajeswar": [
+      {
+        "date": "2026-12-06",
+        "signals": {
+          "role": 2,
+          "press": 1,
+          "stage": 2,
+          "following": 0,
+          "peers": 2
+        },
+        "followingCounts": {
+          "x": 1068,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-05"
+        },
+        "total": 7,
+        "level": 2,
+        "note": "Staff research lead for enterprise evaluations at ServiceNow Research and adjunct professor at Mila; co-author of EnterpriseOps-Gym (ICML 2026).",
+        "sources": [
+          {
+            "url": "https://sairajeswar.com/",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/RajeswarSai",
+            "signal": "following"
+          },
+          {
+            "url": "https://enterpriseops-gym.github.io/",
+            "signal": "peers"
+          },
+          {
+            "url": "https://github.com/servicenow/enterpriseops-gym",
+            "signal": "peers"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/sairajeswar_announcing-%F0%9D%97%98%F0%9D%97%BB%F0%9D%98%81%F0%9D%97%B2%F0%9D%97%BF%F0%9D%97%BD%F0%9D%97%BF%F0%9D%97%B6%F0%9D%98%80%F0%9D%97%B2%F0%9D%97%A2%F0%9D%97%BD%F0%9D%98%80-%F0%9D%97%9A%F0%9D%98%86%F0%9D%97%BA-activity-7439703160878751745-ZhFi",
+            "signal": "peers"
+          },
+          {
+            "url": "https://linkedin.com/in/sairajeswar",
+            "signal": "peers"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "neil-chowdhury": [
+      {
+        "date": "2026-12-06",
+        "signals": {
+          "role": 2,
+          "press": 1,
+          "stage": 1,
+          "following": 1,
+          "peers": 3
+        },
+        "followingCounts": {
+          "x": 6003,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-05"
+        },
+        "total": 8,
+        "level": 2,
+        "note": "Member of technical staff on safety and alignment at Thinking Machines Lab since September 2026; co-author of Training Language Models for Introspective Oversight (November 2026).",
+        "sources": [
+          {
+            "url": "https://nchowdhury.com/",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/ChowdhuryNeil",
+            "signal": "following"
+          },
+          {
+            "url": "https://transluce.org/introspective-oversight",
+            "signal": "press"
+          },
+          {
+            "url": "https://arxiv.org/abs/2611.23365",
+            "signal": "press"
+          },
+          {
+            "url": "https://openai.com/index/introducing-swe-bench-verified/",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/nch0w_why-im-joining-thinking-machines-activity-7505303923927363585-v3Ge",
+            "signal": "peers"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "teun-van-der-weij": [
+      {
+        "date": "2026-12-06",
+        "signals": {
+          "role": 2,
+          "press": 1,
+          "stage": 2,
+          "following": null,
+          "peers": 2
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-05"
+        },
+        "total": 9,
+        "level": 3,
+        "note": "Project lead for RL dynamics at Apollo Research since June 2025; lead author of Toward a Science of RL Dynamics, published December 3, 2026.",
+        "sources": [
+          {
+            "url": "https://teunvanderweij.com/",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=XGTp9o7e6NE",
+            "signal": "stage"
+          },
+          {
+            "url": "https://www.apolloresearch.ai/science/rl-dynamics-trait-selection-decomposition",
+            "signal": "press"
+          },
+          {
+            "url": "https://arxiv.org/abs/2612.04323",
+            "signal": "press"
+          },
+          {
+            "url": "https://arxiv.org/abs/2406.07358",
+            "signal": "press"
+          },
+          {
+            "url": "https://apolloresearch.ai/team/teun-van-der-weij",
+            "signal": "press"
+          }
+        ],
+        "spotted": true,
+        "provisional": true,
+        "nullReasons": {
+          "following": "No X account confirmed as theirs on 2026-12-05; candidate handles had tiny counts and could not be tied to the person, so following is left unknown rather than misattributed."
+        }
+      }
+    ],
+    "jordan-singer": [
+      {
+        "date": "2026-12-06",
+        "signals": {
+          "role": 3,
+          "press": 3,
+          "stage": 3,
+          "following": 3,
+          "peers": 4
+        },
+        "followingCounts": {
+          "x": 181893,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-05"
+        },
+        "total": 16,
+        "level": 4,
+        "note": "Co-founder and CEO of Mainframe, which began rolling out invites to its canvas for designing in a codebase with coding agents in November 2026.",
+        "sources": [
+          {
+            "url": "https://ibuildmyideas.com",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/jsngr",
+            "signal": "following"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/jordansinger_over-the-past-few-months-weve-been-testing-activity-7525938854722191360-uRID",
+            "signal": "peers"
+          },
+          {
+            "url": "https://digg.com/ai/gn1xpgwx",
+            "signal": "press"
+          },
+          {
+            "url": "https://alleywatch.com/2024/12/mainframe-proactive-ai-assistant-generative-productivity-collaboration-platform-anticipatory-automation-jordan-singer/",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.figma.com/blog/ai-the-next-chapter-in-design/",
+            "signal": "press"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "andrew-ambrosino": [
+      {
+        "date": "2026-12-06",
+        "signals": {
+          "role": 3,
+          "press": 2,
+          "stage": 3,
+          "following": null,
+          "peers": 3
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-05"
+        },
+        "total": 14,
+        "level": 4,
+        "note": "Member of technical staff at OpenAI since 2025, leading the team behind the Codex desktop app.",
+        "sources": [
+          {
+            "url": "https://ambrosino.io/",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=k8gofajVe-0",
+            "signal": "stage"
+          },
+          {
+            "url": "https://www.lennysnewsletter.com/p/openai-codex-lead-on-the-new-shape",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=P3KDebPTUrw",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.macstories.net/podcasts/appstories/499/",
+            "signal": "press"
+          },
+          {
+            "url": "https://ambrosino.io/resume.pdf",
+            "signal": "press"
+          }
+        ],
+        "spotted": true,
+        "provisional": true,
+        "nullReasons": {
+          "following": "No X account confirmed as theirs on 2026-12-05; candidate handles had tiny counts and could not be tied to the person, so following is left unknown rather than misattributed."
+        }
+      }
+    ],
+    "aj-asver": [
+      {
+        "date": "2026-12-06",
+        "signals": {
+          "role": 3,
+          "press": 2,
+          "stage": 2,
+          "following": null,
+          "peers": 2
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-05"
+        },
+        "total": 11,
+        "level": 3,
+        "note": "Co-founder and CEO of Grep AI, formerly Parcha, which launched AgentRun Cloud on December 2, 2026.",
+        "sources": [
+          {
+            "url": "https://agentrun.ai/blog/agentrun-cloud",
+            "signal": "role"
+          },
+          {
+            "url": "https://grep.ai/about",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.ycombinator.com/founders/aj-asver",
+            "signal": "press"
+          },
+          {
+            "url": "https://kindredventures.com/announcement/our-investment-in-parcha-ai-agents-for-the-enterprise/",
+            "signal": "press"
+          },
+          {
+            "url": "https://blog.parcha.ai/why-we-founded-parcha/",
+            "signal": "press"
+          },
+          {
+            "url": "https://launcharchive.ai/launches/agentrun-cloud--x_2128189133357007234",
+            "signal": "press"
+          }
+        ],
+        "spotted": true,
+        "provisional": true,
+        "nullReasons": {
+          "following": "No X account confirmed as theirs on 2026-12-05; candidate handles had tiny counts and could not be tied to the person, so following is left unknown rather than misattributed."
+        }
+      }
+    ],
+    "rodrigo-davies": [
+      {
+        "date": "2026-12-06",
+        "signals": {
+          "role": 2,
+          "press": 1,
+          "stage": 2,
+          "following": 1,
+          "peers": 2
+        },
+        "followingCounts": {
+          "x": 2554,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-05"
+        },
+        "total": 8,
+        "level": 2,
+        "note": "Product manager for AI agents at Figma since April 2025; Figma's design agent became available to everyone in October 2026.",
+        "sources": [
+          {
+            "url": "https://www.figma.com/blog/the-figma-agent-is-here/",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/rodrigodavies",
+            "signal": "following"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=vY5IoRVTnJs",
+            "signal": "stage"
+          },
+          {
+            "url": "https://www.figma.com/blog/agent-custom-tools-context-skills/",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/rodrigodavies_excited-to-share-that-today-figma-agent-is-activity-7513254999955718145-8gSB",
+            "signal": "peers"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/rodrigodavies_im-having-the-most-fun-ive-ever-had-building-activity-7462866677286875137-OVFr",
+            "signal": "peers"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "agustin-armellini-fischer": [
+      {
+        "date": "2026-12-06",
+        "signals": {
+          "role": 2,
+          "press": 1,
+          "stage": 0,
+          "following": null,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-05"
+        },
+        "total": 5,
+        "level": 2,
+        "note": "Product manager for agentic payments at Crossmint since July 2024; Crossmint released Menta, its open-source shopping plugin for AI assistants, on November 18, 2026.",
+        "sources": [
+          {
+            "url": "https://www.prnewswire.com/news-releases/crossmint-launches-menta-the-first-plugin-that-lets-any-ai-assistant-shop-anywhere-worldwide-302942957.html",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.crossmint.com/announcement/introducing-menta",
+            "signal": "press"
+          },
+          {
+            "url": "https://github.com/Crossmint/menta",
+            "signal": "peers"
+          },
+          {
+            "url": "https://thepaypers.com/payments/news/crossmint-launches-menta-plugin-to-let-ai-assistants-make-purchases",
+            "signal": "press"
+          },
+          {
+            "url": "https://menta.crossmint.com/",
+            "signal": "press"
+          },
+          {
+            "url": "https://officehours.com/agustin",
+            "signal": "press"
+          }
+        ],
+        "spotted": true,
+        "provisional": true,
+        "nullReasons": {
+          "following": "No X account confirmed as theirs on 2026-12-05; candidate handles had tiny counts and could not be tied to the person, so following is left unknown rather than misattributed."
+        }
+      }
+    ],
+    "cristina-cordova": [
+      {
+        "date": "2026-12-06",
+        "signals": {
+          "role": 4,
+          "press": 3,
+          "stage": 3,
+          "following": 2,
+          "peers": 4
+        },
+        "followingCounts": {
+          "x": 39374,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-05"
+        },
+        "total": 16,
+        "level": 4,
+        "note": "Chief operating officer at Linear since May 2023, leading go-to-market and operations; announced Linear Documents on December 3, 2026.",
+        "sources": [
+          {
+            "url": "https://linear.app/now/welcoming-cristina-cordova-to-linear",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/cjc",
+            "signal": "following"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=x0VSm6IjcDQ",
+            "signal": "stage"
+          },
+          {
+            "url": "https://latent.space/p/linear-scaling/",
+            "signal": "press"
+          },
+          {
+            "url": "https://linear.app/changelog/2026-12-03-linear-documents",
+            "signal": "press"
+          },
+          {
+            "url": "https://productschool.com/resources/product-podcast/cristina-cordova-linear-product-dev-lifecycle-teams-agents",
+            "signal": "press"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "liuda-mekhed": [
+      {
+        "date": "2026-12-06",
+        "signals": {
+          "role": 2,
+          "press": 1,
+          "stage": 0,
+          "following": null,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-05"
+        },
+        "total": 5,
+        "level": 2,
+        "note": "Founding head of growth at Superapp since June 2026; ran the creator campaign for Selfdrive, Superapp's AI marketing agent for iOS apps, launched October 13, 2026.",
+        "sources": [
+          {
+            "url": "https://linkedin.com/in/liudmylamekhed",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/liudmylamekhed_ive-joined-superapp-as-founding-head-of-activity-7467974260976791552-2PF_",
+            "signal": "peers"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/vitali-kotick_im-really-excited-to-welcome-liuda-mekhed-activity-7467894325914267648-feN3",
+            "signal": "peers"
+          },
+          {
+            "url": "https://www.linkedin.com/feed/update/urn:li:activity:7518645404473958401",
+            "signal": "peers"
+          },
+          {
+            "url": "https://superapp.dev/selfdrive",
+            "signal": "press"
+          },
+          {
+            "url": "https://superapp.dev/docs/selfdrive-creator-campaigns",
+            "signal": "press"
+          }
+        ],
+        "spotted": true,
+        "provisional": true,
+        "nullReasons": {
+          "following": "No X account confirmed as theirs on 2026-12-05; candidate handles had tiny counts and could not be tied to the person, so following is left unknown rather than misattributed."
+        }
+      }
+    ],
+    "lakshmanan-raman": [
+      {
+        "date": "2026-12-06",
+        "signals": {
+          "role": 2,
+          "press": 0,
+          "stage": 1,
+          "following": null,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-05"
+        },
+        "total": 5,
+        "level": 2,
+        "note": "Heads growth at Dadan, an AI video platform in Riyadh, since April 2025.",
+        "sources": [
+          {
+            "url": "https://lakshmananraman.com/reflections-2025-lakshmananraman/",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=PuI_gh_RhRc",
+            "signal": "stage"
+          },
+          {
+            "url": "https://rss.com/podcasts/sounds-good/3369545/",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/lakshmanan-raman_chatgpt-became-one-of-dadans-top-acquisition-activity-7496091105537675265-JnMw",
+            "signal": "peers"
+          },
+          {
+            "url": "https://linkedin.com/in/lakshmanan-raman",
+            "signal": "peers"
+          }
+        ],
+        "spotted": true,
+        "provisional": true,
+        "nullReasons": {
+          "following": "No X account confirmed as theirs on 2026-12-05; candidate handles had tiny counts and could not be tied to the person, so following is left unknown rather than misattributed."
+        }
+      }
+    ],
+    "justin-witcoff": [
+      {
+        "date": "2026-12-06",
+        "signals": {
+          "role": 2,
+          "press": 0,
+          "stage": 0,
+          "following": null,
+          "peers": 2
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-05"
+        },
+        "total": 5,
+        "level": 2,
+        "note": "Head of product marketing at Cantina Labs since October 2026; previously HeyGen's product marketing manager and launch lead.",
+        "sources": [
+          {
+            "url": "https://www.heygen.com/author/justin-witcoff",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/justinwitcoff_my-first-major-campaign-at-heygen-shattered-activity-7424376119664992257-t9EZ",
+            "signal": "peers"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/justinwitcoff_heygen-for-business-activity-7417707537120243712-H3_i",
+            "signal": "peers"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/justinwitcoff_i-recently-joined-cantina-labs-as-head-of-activity-7516584013021646848-S2g9",
+            "signal": "peers"
+          },
+          {
+            "url": "https://builtin.com/job/head-product-marketing/8783256",
+            "signal": "press"
+          },
+          {
+            "url": "https://linkedin.com/in/justinwitcoff",
+            "signal": "peers"
+          }
+        ],
+        "spotted": true,
+        "provisional": true,
+        "nullReasons": {
+          "following": "No X account confirmed as theirs on 2026-12-05; candidate handles had tiny counts and could not be tied to the person, so following is left unknown rather than misattributed."
+        }
+      }
+    ],
+    "najmuzzaman-mohammad": [
+      {
+        "date": "2026-12-06",
+        "signals": {
+          "role": 2,
+          "press": 1,
+          "stage": 0,
+          "following": null,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-05"
+        },
+        "total": 5,
+        "level": 2,
+        "note": "Co-founder of Nex (YC S26), an AI GTM engineer for high-volume revenue workflows; Nex's August 2026 launch video was the most viral of its YC batch.",
+        "sources": [
+          {
+            "url": "https://www.ycombinator.com/launches/Sv1-nex-claude-cowork-for-high-volume-workflows-starting-with-gtm",
+            "signal": "role"
+          },
+          {
+            "url": "https://nex.beehiiv.com/p/we-broke-linkedin-with-our-launch",
+            "signal": "peers"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/najmuzzaman_we-are-now-officially-the-most-viral-launch-activity-7497810437862981633-zjFV",
+            "signal": "peers"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/najmuzzaman_this-is-on-track-to-be-the-most-viral-launch-activity-7496003076194144256-Ho2z",
+            "signal": "peers"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/anand-parashar-825492a8_apparently-putting-two-yc-founders-inside-activity-7495544678021308417-TWzp",
+            "signal": "peers"
+          },
+          {
+            "url": "https://www.hackerneue.com/item?id=49471423",
+            "signal": "press"
+          }
+        ],
+        "spotted": true,
+        "provisional": true,
+        "nullReasons": {
+          "following": "No X account confirmed as theirs on 2026-12-05; candidate handles had tiny counts and could not be tied to the person, so following is left unknown rather than misattributed."
+        }
       }
     ]
   }

@@ -1,0 +1,1220 @@
+{
+  "slug": "ai",
+  "name": "AI",
+  "title": "AI Talent Tracker",
+  "updated": "2026-12-06T09:06:33-08:00",
+  "compiled": "2026-12-06",
+  "sourcesChecked": "2026-12-05",
+  "categories": [
+    {
+      "slug": "technical",
+      "name": "Technical",
+      "blurb": "Engineers and builders shaping how frontier AI systems are made and shipped.",
+      "people": [
+        {
+          "name": "Igor Babuschkin",
+          "url": "https://babuschk.in/",
+          "role": "Co-founder and CEO",
+          "org": "River AI",
+          "status": "Co-founder and CEO of River AI, which raised $1.1 billion across its seed and Series A in August 2026; River's API passed a $100 million annualized run rate in November 2026.",
+          "verified": true,
+          "verifiedHow": "River AI's own funding announcement and Reuters coverage name him as co-founder and CEO.",
+          "note": null,
+          "sources": [
+            "https://river.ai/series-seed-series-a-funding",
+            "https://www.reuters.com/technology/xai-co-founders-startup-river-ai-raises-11-billion-expand-custom-ai-tools-2026-08-11/",
+            "https://www.reuters.com/technology/xai-co-founder-babuschkin-departs-launch-ai-safety-investment-firm-2025-08-13/",
+            "https://www.youtube.com/watch?v=78uR65ljtUU",
+            "https://dealroom.co/news/175254-river-ai-s-api-crosses-100m-arr-five-months-after-launch/",
+            "https://blockster.com/igor-babuschkin-river-ai-own-models-y-combinator",
+            "https://babuschk.in/",
+            "https://x.com/ibab"
+          ],
+          "short": "Helped build Grok at xAI, now helping companies train and own their models.",
+          "signal": "Physics → DeepMind (AlphaStar) → OpenAI → xAI co-founder (2023) → Babuschkin Ventures (2025) → River AI CEO (2026)",
+          "tag": "Anchor",
+          "orgShort": "River AI",
+          "why": "**He connects the labs that train frontier models with the companies that want to own theirs.** He came to AI from physics, worked on DeepMind's AlphaStar and did research at OpenAI, then in 2023 co-founded xAI and helped build Grok. In August 2025 he left xAI to start Babuschkin Ventures, backing AI built with care for safety. In June 2026 he unveiled River AI, which lets companies fine-tune and run reinforcement learning on open-weight models and keep the weights. In August it raised $1.1 billion led by General Catalyst and AMP PBC, and by November 23 its API had passed a $100 million run rate. Rent less, own more.",
+          "media": {
+            "type": "youtube",
+            "id": "78uR65ljtUU",
+            "caption": "He Helped Build Grok. Now He's Betting Against the Labs. (YC Lightcone, December 2026)",
+            "credit": "Y Combinator / YouTube",
+            "link": "https://www.youtube.com/watch?v=78uR65ljtUU"
+          },
+          "added": "2026-12-06",
+          "location": "Palo Alto"
+        },
+        {
+          "name": "Jake Grogan",
+          "url": "https://www.linkedin.com/in/jakegrogan",
+          "role": "Engineering Lead, Payments",
+          "org": "Evervault",
+          "status": "Engineering lead for payments at Evervault since October 2025; Evervault launched Browser Tokens for agentic payments on October 19, 2026.",
+          "verified": false,
+          "note": null,
+          "sources": [
+            "https://evervault.com/blog/introducing-browser-tokens-for-agentic-payments",
+            "https://docs.evervault.com/browser-tokens",
+            "https://www.linkedin.com/posts/jakegrogan_agentic-payments-on-any-website-evervault-activity-7518404415326744576-sZES",
+            "https://www.linkedin.com/posts/jakegrogan_we-recently-launched-a-par-lookup-product-activity-7498081741216129024-dYZb",
+            "https://www.linkedin.com/in/jakegrogan",
+            "https://github.com/jakekgrog",
+            "https://theorg.com/org/evervault/person/jake-grogan"
+          ],
+          "short": "Leads the payments engineering behind Evervault's agent checkout tokens.",
+          "signal": "Dublin City University → Evervault engineer → Engineering Lead, Payments (2025) → Browser Tokens (2026)",
+          "tag": "Builder",
+          "orgShort": "Evervault",
+          "why": "**He connects card-vault engineering with agents that can finally get through checkout.** After studying computer applications at Dublin City University, he joined Evervault, the Dublin payments-security company, and in October 2025 became its engineering lead for payments. His team shipped a PAR lookup product, then on October 19, 2026 Evervault launched Browser Tokens: an agent fills a payment form with stand-in card values, and Evervault swaps in the real ones only for approved merchant hosts, with time limits and audit logs. The agent never sees the card. Pay without peeking.",
+          "media": {
+            "type": "youtube",
+            "id": "v8QIZQ5FqWI",
+            "caption": "Evervault launches Browser Tokens at Money20/20, with CEO Shane Curran (The Payments Shed Podcast, October 2026)",
+            "credit": "The Payments Shed Podcast / YouTube",
+            "link": "https://www.youtube.com/watch?v=v8QIZQ5FqWI"
+          },
+          "added": "2026-12-06",
+          "location": "Dublin"
+        },
+        {
+          "name": "Adithya S Kolavi",
+          "url": "https://adithyask.com/",
+          "role": "Research Engineer, RL environments",
+          "org": "Hugging Face",
+          "status": "Research engineer at Hugging Face since April 2026, scaling open reinforcement-learning environments; speaking at PyTorch Day Japan on December 10, 2026.",
+          "verified": true,
+          "verifiedHow": "The PyTorch Day Japan 2026 program lists him as a Hugging Face speaker on RL environments, and his Hugging Face profile shows the work.",
+          "note": null,
+          "sources": [
+            "https://adithyask.com/",
+            "https://events.linuxfoundation.org/pytorch-day-japan/program/schedule/?id=1342758",
+            "https://huggingface.co/AdithyaSK",
+            "https://x.com/adithya_s_k",
+            "https://www.youtube.com/watch?v=E9wVPmWvovI",
+            "https://www.youtube.com/watch?v=6o1PjeWVwC0"
+          ],
+          "short": "Founded the open-source lab behind Ambari-7B, now scaling RL environments at Hugging Face.",
+          "signal": "CognitiveLab founder → Apple (ML) → Microsoft Research fellow (2025) → Hugging Face (2026)",
+          "tag": "Builder",
+          "orgShort": "Hugging Face",
+          "why": "**He connects a self-started open-source lab in Bengaluru with the training grounds open models learn in.** He founded CognitiveLab, the open-source lab behind the Ambari-7B model and Nayana, backed by Meta's Llama Impact Grant, then built knowledge-graph retrieval at Apple. From August 2025 he was a research fellow at Microsoft Research, where his real-time voice agent won the company's global hackathon and his agentic memory work moved into M365 Copilot. In April 2026 he joined Hugging Face to scale reinforcement-learning environments in the open, building FineEnvs and Repo2RLEnv, and on December 10 he presents that work at PyTorch Day Japan. Twenty-two, and building the gym.",
+          "media": {
+            "type": "youtube",
+            "id": "E9wVPmWvovI",
+            "caption": "Shipping at Inference Speed: Building for the AI Agent Economy (Lossfunk, May 2026)",
+            "credit": "Lossfunk / YouTube",
+            "link": "https://www.youtube.com/watch?v=E9wVPmWvovI"
+          },
+          "added": "2026-12-06",
+          "location": "Bengaluru"
+        },
+        {
+          "name": "Jacky Kwok",
+          "url": "https://jackyk02.github.io/",
+          "role": "PhD student, Computer Science; creator of OpenVerify",
+          "org": "Stanford University",
+          "status": "Third-year Stanford computer science PhD student; launched OpenVerify, an open-source hub for AI-agent verifiers, on December 3, 2026.",
+          "verified": true,
+          "verifiedHow": "Stanford's Scaling Intelligence Lab and the CoRL 2025 proceedings list him as first author of RoboMonkey, and OpenVerify's site credits Stanford and UC Berkeley researchers.",
+          "note": null,
+          "sources": [
+            "https://open-verify.com/",
+            "https://jackyk02.github.io/",
+            "https://x.com/jackyk02/status/2128600085080727701",
+            "https://blockchain.news/ainews/openverify-launches-apis-to-train-ultra-fast-ai-verifiers",
+            "https://scalingintelligence.stanford.edu/pubs/robomonkey/",
+            "https://proceedings.mlr.press/v305/kwok25a.html",
+            "https://github.com/robomonkey-vla/RoboMonkey"
+          ],
+          "short": "Builds the verifiers that pick an agent's best answer, now open to everyone.",
+          "signal": "UC Berkeley (Sky Lab, BAIR) → Stanford PhD → RoboMonkey (CoRL 2025) → LLM-as-a-Verifier + CLM → OpenVerify (2026)",
+          "tag": "Builder",
+          "orgShort": "Stanford",
+          "why": "**He connects robot learning with the verifiers that decide which agent answer to keep.** He earned his bachelor's and master's degrees at UC Berkeley, researching in the Sky Computing Lab and BAIR, then began a Stanford PhD advised by Azalia Mirhoseini, Ion Stoica, Marco Pavone and Chelsea Finn. In 2025 he was first author of RoboMonkey at CoRL, scaling test-time verification for robot policies. In 2026 he released LLM-as-a-Verifier and Contrastive Language Models, two open-source packages with more than 6,000 GitHub stars between them, and on December 3 he folded them into OpenVerify, a community hub for training and scaling verifiers. Generate wide, keep the best.",
+          "media": {
+            "type": "image",
+            "url": "/media/2026-12-06/jacky-kwok.webp",
+            "alt": "OpenVerify home page: \"Turn any LLM into a Verifier\"",
+            "caption": "OpenVerify (December 2026)",
+            "credit": "OpenVerify",
+            "link": "https://open-verify.com/"
+          },
+          "added": "2026-12-06",
+          "location": "Palo Alto"
+        },
+        {
+          "name": "Logan Allen",
+          "url": "https://nationalcompute.io/about",
+          "role": "Founder and CEO",
+          "org": "National Compute",
+          "status": "Founder and CEO of National Compute, which open-sourced Allen 1.0, a durable Rust agent harness, on December 2, 2026.",
+          "verified": true,
+          "verifiedHow": "National Compute's About page names him as founder and CEO, and the company published the Allen 1.0 release.",
+          "note": null,
+          "sources": [
+            "https://nationalcompute.io/writing/introducing-allen",
+            "https://nationalcompute.io/about",
+            "https://github.com/National-Compute/allen",
+            "https://crates.io/crates/allen-harness",
+            "https://x.com/loganallc",
+            "https://www.youtube.com/watch?v=TlZGbF8wr8o"
+          ],
+          "short": "Took blockchain rigor into an agent harness that refuses to fire twice.",
+          "signal": "Zorp CEO → Nockchain founder → National Compute CEO → Allen 1.0 (2026)",
+          "tag": "Builder",
+          "orgShort": "National Compute",
+          "why": "**He connects zero-knowledge blockchains with agent harnesses that won't double-fire.** As CEO of Zorp he introduced Nockchain in 2023, a proof-of-work layer one built on Urbit's Nock language. He went on to found National Compute, an applied-AI company whose SentryTower platform prepares tested security patches and merges them only after a person approves. On December 2, 2026 the team open-sourced Allen 1.0, the Rust harness that runs SentryTower: workers boot in under five milliseconds, approvals and spend caps run as compiled state machines rather than prompt instructions, and every turn commits durably. Rules in code, not in prompts.",
+          "media": {
+            "type": "image",
+            "url": "/media/2026-12-06/logan-allen.webp",
+            "alt": "National Compute's announcement \"Introducing Allen 1.0: A Fast, Durable Rust Agent Harness\"",
+            "caption": "Introducing Allen 1.0 (National Compute, December 2026)",
+            "credit": "National Compute",
+            "link": "https://nationalcompute.io/writing/introducing-allen"
+          },
+          "added": "2026-12-06"
+        }
+      ],
+      "alternates": [
+        {
+          "name": "Liam Farrelly",
+          "url": "https://l3f7.dev/",
+          "role": "Lead Engineer, Product",
+          "org": "Evervault",
+          "status": "Engineer at Evervault since November 2019; shared the October 2026 Browser Tokens launch for agentic payments.",
+          "verified": false,
+          "note": null,
+          "sources": [
+            "https://www.linkedin.com/posts/l3f7_agentic-payments-on-any-website-evervault-activity-7518393360680751104-ms0V",
+            "https://l3f7.dev/",
+            "https://evervault.com/blog/how-we-built-relay",
+            "https://crates.io/users/lfarrel6",
+            "https://www.linkedin.com/in/l3f7"
+          ],
+          "short": "Seven years building Evervault's security proxies, now aimed at agent checkout.",
+          "signal": "Evervault (2019) → Relay → Browser Tokens (2026)",
+          "tag": "Builder",
+          "orgShort": "Evervault",
+          "why": "**He connects encryption proxies with agents that pay safely.** He joined Evervault in November 2019, helped build its Relay encryption proxy and maintains its Rust attestation tooling, then shared the October 2026 launch of Browser Tokens for agent checkout. Seven years of plumbing, one clean handoff.",
+          "media": null,
+          "added": "2026-12-06",
+          "alternate": true
+        },
+        {
+          "name": "Tianyi Yao",
+          "url": "https://www.alphaxiv.org/@tianyi-yao",
+          "role": "Research Engineer",
+          "org": "Decagon",
+          "status": "Research engineer at Decagon since early 2026; co-author of the December 3, 2026 Arcus model report.",
+          "verified": true,
+          "verifiedHow": "Decagon's Arcus technical report lists him as a co-author.",
+          "note": null,
+          "sources": [
+            "https://decagon.ai/blog/how-we-built-arcus",
+            "https://decagon.ai/blog/arcus-and-adherence-bench",
+            "https://www.linkedin.com/posts/sreenivasashwin_its-been-a-busy-start-to-2026-at-decagon-activity-7458183163748470784-ZQFc",
+            "https://www.alphaxiv.org/@tianyi-yao"
+          ],
+          "short": "Co-built the RL pipeline behind Decagon's 500B-parameter Arcus.",
+          "signal": "Decagon research engineer (2026) → Arcus",
+          "tag": "Builder",
+          "orgShort": "Decagon",
+          "why": "**He connects reinforcement learning with production speed.** He joined Decagon's research team in early 2026 and co-wrote the report on Arcus, the 500-billion-plus-parameter model Decagon post-trained with multi-turn RL in simulated businesses and released on December 3. New hire, big model.",
+          "media": null,
+          "added": "2026-12-06",
+          "alternate": true
+        },
+        {
+          "name": "Feross Aboukhadijeh",
+          "url": "https://feross.org/",
+          "role": "Founder and CEO",
+          "org": "Socket",
+          "status": "Founder and CEO of Socket, which in December 2026 shipped AI-assisted patches for every known patchable RubyGems vulnerability.",
+          "verified": true,
+          "verifiedHow": "Socket's own launch post and The Register's December 3, 2026 coverage describe the release.",
+          "note": null,
+          "sources": [
+            "https://www.socket.dev/blog/zero",
+            "https://socket.dev/features/zero",
+            "https://www.theregister.com/security/2026/12/03/socket-polishes-rubygems-to-make-packages-nearly-flawless/5314385",
+            "https://x.com/feross/status/2128644569495695482",
+            "https://feross.org/"
+          ],
+          "short": "Creator of WebTorrent and StandardJS, now fixing open source as fast as AI breaks it.",
+          "signal": "WebTorrent + StandardJS → Stanford web security lecturer → Socket founder → Socket Zero (2026)",
+          "tag": "Anchor",
+          "orgShort": "Socket",
+          "why": "**He connects open-source maintenance with AI that writes the fix.** He created WebTorrent and StandardJS, taught web security at Stanford, and founded Socket to protect the software supply chain. In December 2026 Socket Zero shipped validated patches for 100% of known, patchable RubyGems CVEs. Find it, fix it, prove it.",
+          "media": null,
+          "added": "2026-12-06",
+          "alternate": true
+        }
+      ]
+    },
+    {
+      "slug": "design",
+      "name": "Design",
+      "blurb": "Designers defining how people experience AI products.",
+      "people": [
+        {
+          "name": "shadcn",
+          "url": "https://shadcn.com",
+          "role": "Design engineer, AI team",
+          "org": "Vercel",
+          "status": "Design engineer on Vercel's AI team; shadcn/ui 4.24 added UI SDK as a base option on December 3, 2026.",
+          "verified": true,
+          "verifiedHow": "The shadcn-ui/ui GitHub repository and its December 3, 2026 release notes show the work under his account.",
+          "note": null,
+          "sources": [
+            "https://shadcn.com",
+            "https://github.com/shadcn-ui/ui/releases/tag/shadcn%404.24.0",
+            "https://ui.shadcn.com",
+            "https://github.com/shadcn",
+            "https://x.com/shadcn",
+            "https://vercel.com/blog/announcing-v0-generative-ui"
+          ],
+          "short": "Created shadcn/ui, the component library AI app builders reach for first.",
+          "signal": "shadcn/ui (2023) → v0 → Vercel AI team → shadcn/registry → UI SDK (2026)",
+          "tag": "Anchor",
+          "orgShort": "Vercel",
+          "why": "**He connects a copy-and-own component library with the interfaces agents now build.** In 2023 he released shadcn/ui, components you copy into your project as code instead of installing as a dependency, and Vercel's v0 launch that year cited it as a building block. As a design engineer on Vercel's AI team he added shadcn/registry for distributing code, and his own count puts npm downloads at 215 million a month. On December 3, 2026 shadcn/ui 4.24 made UI SDK, his library of behaviors for agents that build interfaces, a base option in every new project. Own the code, keep the taste.",
+          "media": {
+            "type": "youtube",
+            "id": "ubK6Q53jKg8",
+            "caption": "Shadcn Just Rebuilt UI for AI Agents (UI SDK) (Better Stack, November 2026)",
+            "credit": "Better Stack / YouTube",
+            "link": "https://www.youtube.com/watch?v=ubK6Q53jKg8"
+          },
+          "added": "2026-12-06"
+        },
+        {
+          "name": "Karl Koch",
+          "url": "https://karlkoch.me/",
+          "role": "Founding Design Engineer",
+          "org": "DuckDuckGo",
+          "status": "Founding design engineer at DuckDuckGo since 2023, building its design-engineering practice; released kstack on December 4, 2026.",
+          "verified": false,
+          "note": null,
+          "sources": [
+            "https://karlkoch.me/",
+            "https://karlkoch.me/about",
+            "https://karlkoch.me/writing/introducing-kstack/",
+            "https://github.com/kemiljk",
+            "https://www.linkedin.com/in/kejk",
+            "https://x.com/_kejk/status/2128844350419296757",
+            "https://www.youtube.com/watch?v=2nTtdxPLqCw",
+            "https://www.youtube.com/watch?v=yfh4MWB78jY"
+          ],
+          "short": "Leads design and frontend for DuckDuckGo's AI answers, and packages taste for agents.",
+          "signal": "NeuerEnergy → HomeHero → Moneybox design lead → DuckDuckGo founding design engineer (2023) → kstack (2026)",
+          "tag": "Builder",
+          "orgShort": "DuckDuckGo",
+          "why": "**He connects Danish functionalism with the code that makes a private browser feel right.** From 2021 he led product design, DesignOps and design systems at the London fintech Moneybox, moving its 12-person design team to Figma, while serving as design lead at Cosmic on the side. In 2023 he joined DuckDuckGo, where he is building its design-engineering practice and leads the design and frontend of Search Assist, its AI-assisted answers. On December 4, 2026 he released kstack, a skill router that hands a coding agent the right design playbook in the right order. Taste, packaged for agents.",
+          "media": {
+            "type": "youtube",
+            "id": "2nTtdxPLqCw",
+            "caption": "Design Engineering Night 7: The Overlap Is the Job with Karl Koch (Granola, May 2026)",
+            "credit": "Granola / YouTube",
+            "link": "https://www.youtube.com/watch?v=2nTtdxPLqCw"
+          },
+          "added": "2026-12-06",
+          "location": "England"
+        },
+        {
+          "name": "Emily Campbell",
+          "url": "https://emilycampbell.co/",
+          "role": "Director of Design, AI Models",
+          "org": "Figma",
+          "status": "Director of Design for AI Models at Figma since August 2026, leading the model design team.",
+          "verified": false,
+          "note": null,
+          "sources": [
+            "https://emilycampbell.co/work",
+            "https://emilycampbell.co/info",
+            "https://www.shapeof.ai/about",
+            "https://www.linkedin.com/posts/emmiecampbell_ai-aiux-artificialintelligence-activity-7499118409016627201-ix9H",
+            "https://x.com/elou",
+            "https://www.youtube.com/watch?v=PEDzBT-jNmI",
+            "https://vault.hatchconference.com/2024/speaker/emily-campbell/"
+          ],
+          "short": "Created The Shape of AI, now shapes how Figma's creative models behave.",
+          "signal": "InVision → Vendr Sr Director → HackerRank VP Design (Chakra.sh) → Figma Director, AI Models (2026)",
+          "tag": "Leads product",
+          "orgShort": "Figma",
+          "why": "**She connects a public library of AI interaction patterns with the models inside Figma.** After design-transformation work at InVision, she led product design and research at Vendr from 2022 and created The Shape of AI, an open catalog of AI-first and agentic interface patterns. From March 2024 she was VP of Design at HackerRank, where she led design for Chakra.sh, its AI interviewer. In August 2026 she joined Figma as Director of Design for AI Models, shaping how its creative models behave and building the evals framework that judges their quality. Patterns first, then the model.",
+          "media": {
+            "type": "youtube",
+            "id": "PEDzBT-jNmI",
+            "caption": "Emily Campbell - AI UX Deep Dive (Dive Club, November 2025)",
+            "credit": "Dive Club / YouTube",
+            "link": "https://www.youtube.com/watch?v=PEDzBT-jNmI"
+          },
+          "added": "2026-12-06"
+        },
+        {
+          "name": "Nikola Kostadinović",
+          "url": "https://kosta.fyi/",
+          "role": "Founding Designer",
+          "org": "Steel",
+          "status": "Founding designer at Steel, the open-source browser API for AI agents; his design library 4hands opens fully on December 14, 2026.",
+          "verified": false,
+          "note": null,
+          "sources": [
+            "https://kosta.fyi/",
+            "https://www.4hands.dev/",
+            "https://github.com/kosta4a",
+            "https://www.linkedin.com/posts/nikola-kostadinovi%C4%87-83b88230b_steel-open-source-headless-browser-api-activity-7474086334425645057-oTbI",
+            "https://x.com/kosta4a",
+            "https://steel.dev/"
+          ],
+          "short": "Steel's founding designer, turning interface craft into installable agent skills.",
+          "signal": "Adria Studio co-founder → Steel founding designer → 4hands (2026)",
+          "tag": "Builder",
+          "orgShort": "Steel",
+          "why": "**He connects boutique-studio polish with the browser infrastructure AI agents run on.** Known online as Kosta, he co-founded Adria Studio, a two-person design studio that grew past $400,000 a year working with a16z- and YC-backed startups including Chaos Labs, Whop and Ostium, with work featured on Mobbin and Godly. He then joined Steel, the open-source headless browser API for AI agents, as its founding designer and wrote its design-system skill. In December 2026 he is opening 4hands, a design playbook of lessons, before-and-after demos and installable agent skills. Craft you can install.",
+          "media": {
+            "type": "youtube",
+            "id": "zza15TDliGI",
+            "caption": "figma isn't dead. you just have bad taste. (Kosta, April 2026)",
+            "credit": "uxkosta / YouTube",
+            "link": "https://www.youtube.com/watch?v=zza15TDliGI"
+          },
+          "added": "2026-12-06",
+          "location": "Serbia"
+        },
+        {
+          "name": "Alex Burdin",
+          "url": "https://burd.in/",
+          "role": "Designer",
+          "org": "Wabi",
+          "status": "Status unconfirmed.",
+          "verified": true,
+          "verifiedHow": "He is named as first inventor on Pinterest's published U.S. patent application US20220122354A1 for skin-tone determination and filtering.",
+          "note": null,
+          "sources": [
+            "https://burd.in/",
+            "https://www.linkedin.com/in/buburdin",
+            "https://x.com/buburdin",
+            "https://techcrunch.com/2020/01/28/pinterest-launches-virtual-makeup-try-on-feature-starting-with-lipstick/",
+            "https://patents.google.com/patent/US20220122354A1/en",
+            "https://www.linkedin.com/posts/buburdin_pinterest-launches-virtual-makeup-try-on-activity-6628437267105091584-E24R",
+            "https://www.behance.net/burdin",
+            "https://winners.webbyawards.com/2017/apps-mobile-and-voice/apps-mobile-sites-general/services-utilities/18564/my-beeline"
+          ],
+          "short": "Designed Pinterest R&D's AR Try On, then generative tools at Universe and Wabi.",
+          "signal": "red_mad_robot → Gero → Pinterest R&D → Universe → Highlight → Wabi",
+          "tag": "Builder",
+          "orgShort": "Wabi",
+          "why": "**He connects augmented-reality try-on with playful generative tools.** He rose to design manager at red_mad_robot, the mobile studio whose My Beeline app was a 2017 Webby honoree, and taught a year-long mobile app design course at the British Higher School of Art and Design. At Pinterest from 2019 he led design for the R&D team's AR experiences, including the 2020 makeup Try On launch, and he is first inventor on Pinterest's skin-tone filtering patent application. He went on to design generative-AI tools at Universe and Wabi, and his portfolio features work for Replika AI. Delight, engineered.",
+          "media": {
+            "type": "image",
+            "url": "/media/2026-12-06/alex-burdin.webp",
+            "alt": "Pinterest try on, a project on Alex Burdin's portfolio",
+            "caption": "Pinterest Try On, from burd.in",
+            "credit": "burd.in",
+            "link": "https://burd.in/"
+          },
+          "added": "2026-12-06",
+          "location": "San Francisco"
+        }
+      ],
+      "alternates": [
+        {
+          "name": "Ryo Lu",
+          "url": "https://ryo.lu/",
+          "role": "Former Head of Design",
+          "org": "Cursor",
+          "status": "Left Cursor, where he led design, in August 2026 and moved to Taipei.",
+          "verified": false,
+          "note": null,
+          "sources": [
+            "https://ryo.lu/journal/i-left-cursor",
+            "https://www.turingtree.com/updates/ryo-lu-leaves-cursor",
+            "https://x.com/ryolu_",
+            "https://www.youtube.com/watch?v=az6OEZV8iHw"
+          ],
+          "short": "Designed Cursor and was a founding designer at Notion.",
+          "signal": "Stripe → Notion (founding designer) → Cursor Head of Design → Taipei (2026)",
+          "tag": "Anchor",
+          "orgShort": "Cursor",
+          "why": "**He connects Notion's blocks with Cursor's agent-first editor.** He designed at Stripe and was a founding designer at Notion, then led design at Cursor and left in August 2026 for Taipei to build on his own terms. Software anyone can make.",
+          "media": null,
+          "added": "2026-12-06",
+          "alternate": true
+        },
+        {
+          "name": "Pratyay Suvarnapathaki",
+          "url": "https://pratyay.work/",
+          "role": "Human-AI Interaction researcher",
+          "org": "Microsoft Research",
+          "status": "Human-AI interaction researcher at Microsoft Research; helped craft DesignWorld, a benchmark of design craft for computer-use agents, with Perpetual Research.",
+          "verified": false,
+          "note": null,
+          "sources": [
+            "https://pratyay.work/",
+            "https://perpetualresearch.si/designworld/",
+            "https://huggingface.co/datasets/perpetual-research/designworld-bench",
+            "https://x.com/spratyey"
+          ],
+          "short": "Helped build DesignWorld, which grades whether agents have design craft.",
+          "signal": "IIIT Hyderabad (2025) → Microsoft Research → DesignWorld",
+          "tag": "Builder",
+          "orgShort": "Microsoft Research",
+          "why": "**He connects design craft with agent evaluation.** After IIIT Hyderabad he joined Microsoft Research and helped craft DesignWorld: 420 tasks across 14 graphic-design apps and 11,760 graded frontier-model attempts. Taste, measured.",
+          "media": null,
+          "added": "2026-12-06",
+          "alternate": true
+        },
+        {
+          "name": "Adrian Kuleszo",
+          "url": "https://www.linkedin.com/in/adrian-kul",
+          "role": "Founder",
+          "org": "designme",
+          "status": "Runs designme, an AI-driven design agency shipping for startups including Cluely and Ethena; published his Mobbin plus Figma MCP workflow on December 3, 2026.",
+          "verified": false,
+          "note": null,
+          "sources": [
+            "https://x.com/adriankuleszo",
+            "https://www.threads.com/@uiadrian/post/DgfR9jnCE3j",
+            "https://www.linkedin.com/posts/adrian-kul_how-we-run-an-ai-driven-design-agency-on-activity-7516106906655051776-MdXB",
+            "https://bsky.app/profile/uiadrian.bsky.social"
+          ],
+          "short": "Runs an AI-driven design agency and teaches the workflow in public.",
+          "signal": "designme founder → AI-driven agency workflow (2026)",
+          "tag": "Builder",
+          "orgShort": "designme",
+          "why": "**He connects agency craft with an AI-native workflow.** He runs designme, shipping for more than 100 startups, and publishes how his team designs with Mobbin references, the Figma MCP and code. Show the work, then ship it.",
+          "media": null,
+          "added": "2026-12-06",
+          "alternate": true
+        }
+      ]
+    },
+    {
+      "slug": "research",
+      "name": "Research",
+      "blurb": "Researchers advancing what models can learn, reason about and do.",
+      "people": [
+        {
+          "name": "Séb Krier",
+          "url": "https://x.com/sebkrier",
+          "role": "Research scientist",
+          "org": "Google DeepMind",
+          "status": "Research scientist at Google DeepMind, where he previously led frontier policy development; posted the paper Intelligence as a Resource on arXiv in December 2026.",
+          "verified": true,
+          "verifiedHow": "The arXiv preprint 2612.04545 carries his name, and December 2026 interviews identify him as a Google DeepMind research scientist.",
+          "note": null,
+          "sources": [
+            "https://arxiv.org/abs/2612.04545",
+            "https://arxiv.org/html/2612.04545",
+            "https://www.brocker.org/sebastien-krier-intelligence-as-a-resource-arxiv-preprint",
+            "https://aicrier.com/post/ocnjdx3l961nw3f2y6m5",
+            "https://www.youtube.com/watch?v=aUBVDF7GoWE",
+            "https://www.youtube.com/watch?v=cCVnQlsWIVM",
+            "https://www.justifiedposteriors.com/transcripts/seb-krier-on-agi-the-coasean-singularity/",
+            "https://x.com/sebkrier/status/2128696808314405271"
+          ],
+          "short": "DeepMind's AGI policy thinker, arguing AI is a resource to harness, not a creature.",
+          "signal": "Google DeepMind frontier policy development lead → research scientist → Intelligence as a Resource (2026)",
+          "tag": "Anchor",
+          "orgShort": "Google DeepMind",
+          "why": "**He connects AI policy with an engineer's view of how to keep powerful systems in check.** He led frontier policy development at Google DeepMind, working on AGI risk, oversight and regulation, and now works there as a research scientist. On December 3, 2026 he posted Intelligence as a Resource, a paper that revives Eric Drexler's Comprehensive AI Services and agoric open systems to argue that frontier AI is better understood, and governed, as an ecosystem of task-bounded services with harnesses, permissions and auditor agents than as a single alien mind. The same week he made the case on camera that recursive self-improvement won't mean a two-year takeoff. Fewer shoggoths, more interfaces.",
+          "media": {
+            "type": "youtube",
+            "id": "aUBVDF7GoWE",
+            "caption": "True Superintelligence Won't Happen in 2 Years | Séb Krier (MTS, December 2026)",
+            "credit": "MTS / YouTube",
+            "link": "https://www.youtube.com/watch?v=aUBVDF7GoWE"
+          },
+          "added": "2026-12-06"
+        },
+        {
+          "name": "Cyrus Asgari",
+          "url": "https://linkedin.com/in/cyrus-asgari",
+          "role": "Research engineer; tech lead, post-training and inference",
+          "org": "Decagon",
+          "status": "Research engineer at Decagon since January 2025 and tech lead for post-training and inference; lead author of the report on Arcus, the model Decagon released December 3, 2026.",
+          "verified": true,
+          "verifiedHow": "Decagon's Arcus launch post and technical report list him as an author.",
+          "note": null,
+          "sources": [
+            "https://decagon.ai/blog/how-we-built-arcus",
+            "https://decagon.ai/blog/arcus-and-adherence-bench",
+            "https://x.com/cyrusasg/status/2128542213567361121",
+            "https://huggingnews.com/ai/decagon-debuts-500b-arcus-orchestration-model-and-open-ai-agent-benchmar-f23bf0ab",
+            "https://linkedin.com/in/cyrus-asgari",
+            "https://x.com/cyrusasg"
+          ],
+          "short": "Post-trained Decagon's 500B-parameter Arcus with multi-turn RL.",
+          "signal": "CSElab (Bayesian RL) → LinkedIn ads ML → Decagon research engineer (2025) → Arcus (2026)",
+          "tag": "Builder",
+          "orgShort": "Decagon",
+          "why": "**He connects Bayesian reinforcement-learning research with a 500-billion-parameter model that talks to customers.** He researched Bayesian approaches to reinforcement learning in Petros Koumoutsakos's CSElab, then built click-through prediction for LinkedIn's ads systems. In January 2025 he joined Decagon as a research engineer and became tech lead for post-training and inference. On December 3, 2026 he and the Decagon Labs team released Arcus, post-trained with multi-turn RL in simulated businesses; Decagon reports it scores 75.6% on its new adherence-bench, above GPT-6.2 Sol and Claude Opus 5.5, at a fraction of their latency. Follow the procedure, fast.",
+          "media": {
+            "type": "image",
+            "url": "/media/2026-12-06/cyrus-asgari.webp",
+            "alt": "Decagon's post \"How we built Arcus: Scaling RL for production customer agents\"",
+            "caption": "How we built Arcus (Decagon, December 2026)",
+            "credit": "Decagon",
+            "link": "https://decagon.ai/blog/how-we-built-arcus"
+          },
+          "added": "2026-12-06",
+          "location": "San Francisco"
+        },
+        {
+          "name": "Sai Rajeswar",
+          "url": "https://sairajeswar.com/",
+          "role": "Staff Research Lead, enterprise evaluations",
+          "org": "ServiceNow Research",
+          "status": "Staff research lead for enterprise evaluations at ServiceNow Research and adjunct professor at Mila; co-author of EnterpriseOps-Gym (ICML 2026).",
+          "verified": true,
+          "verifiedHow": "The EnterpriseOps-Gym project page and ServiceNow's GitHub release list him as an author.",
+          "note": null,
+          "sources": [
+            "https://sairajeswar.com/",
+            "https://enterpriseops-gym.github.io/",
+            "https://github.com/servicenow/enterpriseops-gym",
+            "https://www.linkedin.com/posts/sairajeswar_announcing-%F0%9D%97%98%F0%9D%97%BB%F0%9D%98%81%F0%9D%97%B2%F0%9D%97%BF%F0%9D%97%BD%F0%9D%97%BF%F0%9D%97%B6%F0%9D%98%80%F0%9D%97%B2%F0%9D%97%A2%F0%9D%97%BD%F0%9D%98%80-%F0%9D%97%9A%F0%9D%98%86%F0%9D%97%BA-activity-7439703160878751745-ZhFi",
+            "https://x.com/RajeswarSai/status/2128872679319253384",
+            "https://linkedin.com/in/sairajeswar"
+          ],
+          "short": "Builds the enterprise benchmarks that show where agents still fail at real work.",
+          "signal": "IIT Delhi → Mila PhD (Courville) → Google DeepMind intern → ServiceNow Staff Research Lead → EnterpriseOps-Gym (2026)",
+          "tag": "Builder",
+          "orgShort": "ServiceNow",
+          "why": "**He connects world-model research with the enterprise systems agents actually have to run.** He studied computer science at IIT Delhi, earned his PhD at Mila and the Université de Montréal with Aaron Courville, and interned at Google DeepMind. At ServiceNow Research he became staff research lead for enterprise evaluations and an adjunct professor at Mila. In 2026 he helped build EnterpriseOps-Gym, 1,150 expert tasks across 164 tables and 512 tools, accepted at ICML 2026, and in December he shared results showing frontier models' scores collapsing once its workflows were rebuilt to be harder. Real work, honestly graded.",
+          "media": {
+            "type": "youtube",
+            "id": "JcXS4AKTfrQ",
+            "caption": "UI-Vision: Improving 'Digital Agents' Capable of Real Actions, presented by Sai Rajeswar (ServiceNow AI Research Bites, May 2025)",
+            "credit": "ServiceNow / YouTube",
+            "link": "https://www.youtube.com/watch?v=JcXS4AKTfrQ"
+          },
+          "added": "2026-12-06",
+          "location": "Montréal"
+        },
+        {
+          "name": "Neil Chowdhury",
+          "url": "https://nchowdhury.com/",
+          "role": "Member of Technical Staff, safety and alignment",
+          "org": "Thinking Machines Lab",
+          "status": "Member of technical staff on safety and alignment at Thinking Machines Lab since September 2026; co-author of Training Language Models for Introspective Oversight (November 2026).",
+          "verified": true,
+          "verifiedHow": "OpenAI's SWE-bench Verified release and the MLE-bench paper list him as an author, and Transluce's introspective-oversight post credits him.",
+          "note": null,
+          "sources": [
+            "https://nchowdhury.com/",
+            "https://transluce.org/introspective-oversight",
+            "https://arxiv.org/abs/2611.23365",
+            "https://openai.com/index/introducing-swe-bench-verified/",
+            "https://www.linkedin.com/posts/nch0w_why-im-joining-thinking-machines-activity-7505303923927363585-v3Ge",
+            "https://x.com/ChowdhuryNeil"
+          ],
+          "short": "Co-built SWE-bench Verified, now teaching models to report on themselves.",
+          "signal": "OpenAI safety (SWE-bench Verified, MLE-bench) → Transluce founding engineer (2024) → Thinking Machines (2026)",
+          "tag": "Builder",
+          "orgShort": "Thinking Machines",
+          "why": "**He connects benchmark-building with models that can describe their own behavior.** As a safety researcher at OpenAI he was a lead author of SWE-bench Verified in 2024, the human-validated coding benchmark, and of MLE-bench, an ICLR 2025 oral. He joined Transluce as a founding engineer in September 2024, building red-teaming for rare harmful behaviors and WeirdChat, a public catalog of more than 175,000 annotated transcripts. In September 2026 he joined Thinking Machines Lab to work on safety and alignment, and in November he co-authored Training Language Models for Introspective Oversight, in which a model's own observer role catches deception and sycophancy better than transcript monitors. Watch from the inside.",
+          "media": {
+            "type": "image",
+            "url": "/media/2026-12-06/neil-chowdhury.webp",
+            "alt": "Transluce's page for \"Training Language Models for Introspective Oversight\", listing Neil Chowdhury as an author",
+            "caption": "Training Language Models for Introspective Oversight (Transluce, November 2026)",
+            "credit": "Transluce",
+            "link": "https://transluce.org/introspective-oversight"
+          },
+          "added": "2026-12-06",
+          "location": "San Francisco"
+        },
+        {
+          "name": "Teun van der Weij",
+          "url": "https://teunvanderweij.com/",
+          "role": "Project lead, RL dynamics",
+          "org": "Apollo Research",
+          "status": "Project lead for RL dynamics at Apollo Research since June 2025; lead author of Toward a Science of RL Dynamics, published December 3, 2026.",
+          "verified": true,
+          "verifiedHow": "Apollo Research's team page and its December 3, 2026 paper page list him, and arXiv 2612.04323 carries his name first.",
+          "note": null,
+          "sources": [
+            "https://teunvanderweij.com/",
+            "https://www.apolloresearch.ai/science/rl-dynamics-trait-selection-decomposition",
+            "https://arxiv.org/abs/2612.04323",
+            "https://arxiv.org/abs/2406.07358",
+            "https://apolloresearch.ai/team/teun-van-der-weij",
+            "https://www.matsprogram.org/alumni/teun-van-der-weij",
+            "https://www.youtube.com/watch?v=XGTp9o7e6NE"
+          ],
+          "short": "Showed models can sandbag evals, now maps what RL does to them.",
+          "signal": "ENAIS co-founder (2022) → AI Sandbagging (2024) → Mantic → Apollo Research RL dynamics lead (2025)",
+          "tag": "Builder",
+          "orgShort": "Apollo Research",
+          "why": "**He connects AI-safety community building with a science of what reinforcement learning does to models.** In December 2022 he co-founded the European Network for AI Safety, and in 2024 he was lead author of AI Sandbagging, showing language models can strategically underperform on evaluations. After a residency at the forecasting startup Mantic and independent work on monitors that catch sabotage, he joined Apollo Research in June 2025 to lead its RL-dynamics project from Zürich. On December 3, 2026 Apollo published Toward a Science of RL Dynamics, introducing trait selection decomposition, with co-authors from OpenAI, Anthropic and Redwood Research. Measure the training, not just the model.",
+          "media": {
+            "type": "youtube",
+            "id": "XGTp9o7e6NE",
+            "caption": "Can You Train an AI to Stop Deceiving You? | Teun van der Weij, Apollo Research (Zurich AI Safety, August 2026)",
+            "credit": "Zurich AI Safety / YouTube",
+            "link": "https://www.youtube.com/watch?v=XGTp9o7e6NE"
+          },
+          "added": "2026-12-06",
+          "location": "Zürich"
+        }
+      ],
+      "alternates": [
+        {
+          "name": "Ziqi Ma",
+          "url": "https://ziqi-ma.github.io/",
+          "role": "PhD student",
+          "org": "Caltech",
+          "status": "Caltech PhD student, previously at World Labs; gave a Cohere Labs talk on physically grounded world models on November 24, 2026.",
+          "verified": false,
+          "note": null,
+          "sources": [
+            "https://ziqi-ma.github.io/",
+            "https://luma.com/zq9ngr1z",
+            "https://www.linkedin.com/posts/ziqi-ma_very-excited-to-talk-about-building-world-activity-7529209011955671040-qAd3",
+            "https://x.com/ziqi__ma"
+          ],
+          "short": "Builds world models that keep space and physics, not just pretty pixels.",
+          "signal": "UChicago → Microsoft → Meta AI → World Labs → Caltech PhD",
+          "tag": "Builder",
+          "orgShort": "Caltech",
+          "why": "**She connects video generation with physical consistency.** After Microsoft, Meta AI and World Labs, where she built LoGo for long-horizon 3D-consistent video, she is pursuing a Caltech PhD and spoke at Cohere Labs in November 2026. Pixels that obey physics.",
+          "media": null,
+          "added": "2026-12-06",
+          "alternate": true
+        },
+        {
+          "name": "Haven Feng",
+          "url": "https://havenfeng.github.io/",
+          "role": "Postdoc; project lead",
+          "org": "UC Berkeley; Impossible Research",
+          "status": "Postdoctoral researcher at UC Berkeley AI Research and a project lead at Impossible Research; part of the Schema team on world models as executable code.",
+          "verified": false,
+          "note": null,
+          "sources": [
+            "https://havenfeng.github.io/",
+            "https://guanning03.github.io/schema-webpage/",
+            "https://x.com/HavenFeng"
+          ],
+          "short": "Writes world models as code that agents can test and plan inside.",
+          "signal": "Max Planck PhD → Berkeley AI postdoc → Impossible Research → Schema",
+          "tag": "Builder",
+          "orgShort": "UC Berkeley",
+          "why": "**He connects recreating the physical world with agents that learn its rules.** After a PhD at the Max Planck Institute for Intelligent Systems he joined Berkeley as a postdoc, and his Schema team has agents write, backtest and plan inside world models expressed as code. Hypothesize, verify, act.",
+          "media": null,
+          "added": "2026-12-06",
+          "alternate": true
+        },
+        {
+          "name": "Joschka Braun",
+          "url": "https://www.alignmentforum.org/users/joschka-braun",
+          "role": "Researcher",
+          "org": "Apollo Research",
+          "status": "Researcher at Apollo Research in London since July 2026; co-author of Toward a Science of RL Dynamics (December 3, 2026).",
+          "verified": true,
+          "verifiedHow": "Apollo Research's December 3, 2026 paper lists him as a co-author.",
+          "note": null,
+          "sources": [
+            "https://www.apolloresearch.ai/science/rl-dynamics-trait-selection-decomposition",
+            "https://arxiv.org/abs/2612.04323",
+            "https://www.matsprogram.org/research/exploration-hacking-can-llms-learn-to-resist-rl-training",
+            "https://www.linkedin.com/posts/joschka-braun_i-recently-joined-apollo-research-in-london-activity-7493623545231765505-krex",
+            "https://www.alignmentforum.org/users/joschka-braun"
+          ],
+          "short": "Studies whether models can resist RL training, now at Apollo.",
+          "signal": "MATS 8.0 (exploration hacking) → Apollo Research (2026)",
+          "tag": "Builder",
+          "orgShort": "Apollo Research",
+          "why": "**He connects exploration hacking with the science of scheming.** As a MATS scholar he studied whether LLMs can strategically under-explore to resist RL training, then joined Apollo Research in July 2026 and co-wrote its RL-dynamics paper. Training, under the microscope.",
+          "media": null,
+          "added": "2026-12-06",
+          "alternate": true
+        }
+      ]
+    },
+    {
+      "slug": "product",
+      "name": "Product",
+      "blurb": "Product leaders turning research into things people use every day.",
+      "people": [
+        {
+          "name": "Jordan Singer",
+          "url": "https://ibuildmyideas.com",
+          "role": "Co-founder and CEO",
+          "org": "Mainframe",
+          "status": "Co-founder and CEO of Mainframe, which began rolling out invites to its canvas for designing in a codebase with coding agents in November 2026.",
+          "verified": true,
+          "verifiedHow": "Figma's 2023 announcement covers its acquisition of Diagram, and AlleyWatch reported Mainframe's $5.5 million seed with him as co-founder and CEO.",
+          "note": null,
+          "sources": [
+            "https://ibuildmyideas.com",
+            "https://www.linkedin.com/posts/jordansinger_over-the-past-few-months-weve-been-testing-activity-7525938854722191360-uRID",
+            "https://creatorstoolbox.com/products/mainframe",
+            "https://digg.com/ai/gn1xpgwx",
+            "https://alleywatch.com/2024/12/mainframe-proactive-ai-assistant-generative-productivity-collaboration-platform-anticipatory-automation-jordan-singer/",
+            "https://www.figma.com/blog/ai-the-next-chapter-in-design/",
+            "https://blog.mainfra.me/p/coding-agents-need-product-agents",
+            "https://x.com/jsngr"
+          ],
+          "short": "Sold Diagram to Figma, now building the canvas where designers direct coding agents.",
+          "signal": "Square → Diagram founder (2022) → Figma (acq. 2023) → Mainframe co-founder and CEO (2024)",
+          "tag": "Anchor",
+          "orgShort": "Mainframe",
+          "why": "**He connects a decade of shipped side projects with the canvas where designers now direct coding agents.** He designed at Square before founding Diagram in 2022, whose AI design tools Figma acquired in June 2023, and at Figma he helped shape its 2024 AI release. He left in 2024 to co-found Mainframe, which raised a $5.5 million seed that December. Mainframe shipped Async, a product agent in Slack, in January 2026, and in November began rolling out invites to a canvas for designing directly in a codebase alongside Claude Code, Codex, Cursor and Devin. Ideas, built.",
+          "media": {
+            "type": "image",
+            "url": "/media/2026-12-06/jordan-singer.webp",
+            "alt": "Mainframe home page: \"Design in your codebase with your agents and team\"",
+            "caption": "Mainframe (November 2026)",
+            "credit": "Mainframe",
+            "link": "https://mainfra.me/"
+          },
+          "added": "2026-12-06",
+          "location": "New York"
+        },
+        {
+          "name": "Andrew Ambrosino",
+          "url": "https://ambrosino.io/",
+          "role": "Member of Technical Staff; Codex app lead",
+          "org": "OpenAI",
+          "status": "Member of technical staff at OpenAI since 2025, leading the team behind the Codex desktop app.",
+          "verified": true,
+          "verifiedHow": "Lenny's Podcast, MacStories' AppStories and The Information each interviewed him in 2026 as the lead of OpenAI's Codex app team.",
+          "note": null,
+          "sources": [
+            "https://ambrosino.io/",
+            "https://www.lennysnewsletter.com/p/openai-codex-lead-on-the-new-shape",
+            "https://www.youtube.com/watch?v=P3KDebPTUrw",
+            "https://www.youtube.com/watch?v=k8gofajVe-0",
+            "https://www.macstories.net/podcasts/appstories/499/",
+            "https://ambrosino.io/resume.pdf"
+          ],
+          "short": "Founded and leads the team behind OpenAI's Codex desktop app.",
+          "signal": "MITRE → KPCB Design Fellow → Catch co-founder (YC W19) → Noyo → OpenAI Codex app (2025)",
+          "tag": "Leads product",
+          "orgShort": "OpenAI",
+          "why": "**He connects a fintech founder's product instincts with the desktop app where agents write code.** He began as a senior design engineer at MITRE and a KPCB Design Fellow, then in 2016 co-founded Catch, the YC W19 benefits platform for gig workers, serving as CTO and CPO through a $12 million Series A in 2021. After leading frontend, design and then product at Noyo, he joined OpenAI in 2025 and founded the team behind the Codex desktop app, which he still leads as Codex and ChatGPT come together. Founder reflexes, frontier tools.",
+          "media": {
+            "type": "youtube",
+            "id": "k8gofajVe-0",
+            "caption": "OpenAI's Andrew Ambrosino on the Future of AI Coding (The Information, November 2026)",
+            "credit": "The Information / YouTube",
+            "link": "https://www.youtube.com/watch?v=k8gofajVe-0"
+          },
+          "added": "2026-12-06"
+        },
+        {
+          "name": "AJ Asver",
+          "url": "https://grep.ai/about",
+          "role": "Co-founder and CEO",
+          "org": "Grep AI (formerly Parcha)",
+          "status": "Co-founder and CEO of Grep AI, formerly Parcha, which launched AgentRun Cloud on December 2, 2026.",
+          "verified": true,
+          "verifiedHow": "Y Combinator's founder directory and Grep AI's About page name him as co-founder and CEO.",
+          "note": null,
+          "sources": [
+            "https://agentrun.ai/blog/agentrun-cloud",
+            "https://grep.ai/about",
+            "https://www.ycombinator.com/founders/aj-asver",
+            "https://kindredventures.com/announcement/our-investment-in-parcha-ai-agents-for-the-enterprise/",
+            "https://blog.parcha.ai/why-we-founded-parcha/",
+            "https://launcharchive.ai/launches/agentrun-cloud--x_2128189133357007234",
+            "https://www.launchvideo.com/directory/agentrun",
+            "https://linkedin.com/in/ajasver"
+          ],
+          "short": "Took agents from compliance work to an open platform anyone can run them on.",
+          "signal": "Google (Photos AI) → Coinbase data product lead → Parcha co-founder and CEO → AgentRun Cloud (2026)",
+          "tag": "Leads product",
+          "orgShort": "Grep AI",
+          "why": "**He connects Google-scale computer vision and Coinbase risk data with an open home for running agents.** He built AI features for Google Photos, then led Coinbase's data product team across machine learning, payments risk and blockchain analytics. He co-founded Parcha, now Grep AI, to put agents to work on compliance and due diligence. On December 2, 2026 he launched AgentRun Cloud, an open managed platform for running agents, with $1 million in partner credits from OpenAI, Daytona and fal; the launch video passed a million views on X. From compliance to commons.",
+          "media": {
+            "type": "youtube",
+            "id": "Mp_vULu0o5M",
+            "caption": "AgentRun: Supercharge your agents (Grep AI launch video, November 2026)",
+            "credit": "GREP AI / YouTube",
+            "link": "https://www.youtube.com/watch?v=Mp_vULu0o5M"
+          },
+          "added": "2026-12-06"
+        },
+        {
+          "name": "Rodrigo Davies",
+          "url": "https://linkedin.com/in/rodrigodavies",
+          "role": "Product Manager, AI agents",
+          "org": "Figma",
+          "status": "Product manager for AI agents at Figma since April 2025; Figma's design agent became available to everyone in October 2026.",
+          "verified": true,
+          "verifiedHow": "Figma's own May 20, 2026 launch video introduces him as product manager of the design agent.",
+          "note": null,
+          "sources": [
+            "https://www.figma.com/blog/the-figma-agent-is-here/",
+            "https://www.figma.com/blog/agent-custom-tools-context-skills/",
+            "https://www.youtube.com/watch?v=vY5IoRVTnJs",
+            "https://www.linkedin.com/posts/rodrigodavies_excited-to-share-that-today-figma-agent-is-activity-7513254999955718145-8gSB",
+            "https://www.linkedin.com/posts/rodrigodavies_im-having-the-most-fun-ive-ever-had-building-activity-7462866677286875137-OVFr",
+            "https://www.youtube.com/watch?v=3u_4zXCvJAM",
+            "https://cosign.co/rodrigodavies",
+            "https://x.com/rodrigodavies"
+          ],
+          "short": "Product manager behind Figma's design agent, from beta to everyone.",
+          "signal": "BBC → Strava → Asana Director of Product (AI) → Figma PM, AI agents (2025)",
+          "tag": "Leads product",
+          "orgShort": "Figma",
+          "why": "**He connects the BBC, Strava and Asana's first AI products with an agent that works on the canvas.** After the BBC and Strava, he led AI product management at Asana as a director of product, taking its AI work from zero to one. He joined Figma in April 2025 as product manager for AI agents, and on May 20, 2026 Figma launched its design agent in beta: it explores directions, makes bulk edits and applies feedback using a team's own design system. It became available to everyone in October 2026, followed by custom tools and skills. Beside you, not instead of you.",
+          "media": {
+            "type": "youtube",
+            "id": "vY5IoRVTnJs",
+            "caption": "Meet the Figma design agent, with Tammy Taabassum and Rodrigo Davies (Figma, May 2026)",
+            "credit": "Figma / YouTube",
+            "link": "https://www.youtube.com/watch?v=vY5IoRVTnJs"
+          },
+          "added": "2026-12-06",
+          "location": "San Francisco"
+        },
+        {
+          "name": "Agustín Armellini Fischer",
+          "url": "https://linkedin.com/in/armellinifischer",
+          "role": "Product Manager, Agentic Payments",
+          "org": "Crossmint",
+          "status": "Product manager for agentic payments at Crossmint since July 2024; Crossmint released Menta, its open-source shopping plugin for AI assistants, on November 18, 2026.",
+          "verified": true,
+          "verifiedHow": "Crossmint's Menta press release quotes him by name.",
+          "note": null,
+          "sources": [
+            "https://www.prnewswire.com/news-releases/crossmint-launches-menta-the-first-plugin-that-lets-any-ai-assistant-shop-anywhere-worldwide-302942957.html",
+            "https://www.crossmint.com/announcement/introducing-menta",
+            "https://github.com/Crossmint/menta",
+            "https://thepaypers.com/payments/news/crossmint-launches-menta-plugin-to-let-ai-assistants-make-purchases",
+            "https://menta.crossmint.com/",
+            "https://officehours.com/agustin",
+            "https://linkedin.com/in/armellinifischer"
+          ],
+          "short": "Product lead on Menta, the open-source plugin that lets any assistant buy anything.",
+          "signal": "Crossmint PM, agentic payments (2024) → Agent Commerce Toolkit → Menta (2026)",
+          "tag": "Leads product",
+          "orgShort": "Crossmint",
+          "why": "**He connects card checkout with assistants that can actually finish the purchase.** He joined Crossmint in July 2024 as product manager for agentic payments, the stack that lets AI agents hold cards and transact under limits their users set. On November 18, 2026 Crossmint released Menta, an Apache-2.0 plugin that lets ChatGPT, Claude, Devin and other assistants buy from any store worldwide with the user's own card, spending limits and approvals, and he pitched it to teams as something to fork rather than rebuild. Ask, approve, delivered.",
+          "media": {
+            "type": "youtube",
+            "id": "MMmg3gkOA7E",
+            "caption": "Introducing Menta: An Open-Source Plugin for Agentic Payments (Crossmint, November 2026)",
+            "credit": "Crossmint / YouTube",
+            "link": "https://www.youtube.com/watch?v=MMmg3gkOA7E"
+          },
+          "added": "2026-12-06"
+        }
+      ],
+      "alternates": [
+        {
+          "name": "Lee Robinson",
+          "url": "https://leerob.com/",
+          "role": "Product",
+          "org": "SpaceX",
+          "status": "Works on product at SpaceX, previously at Cursor and Vercel.",
+          "verified": false,
+          "note": null,
+          "sources": [
+            "https://leerob.com/",
+            "https://x.com/leerob",
+            "https://linkedin.com/in/leeerob",
+            "https://cosign.co/leerob"
+          ],
+          "short": "Made Next.js approachable at Vercel, then moved to Cursor and SpaceX.",
+          "signal": "Vercel (Next.js) → Cursor → SpaceX product",
+          "tag": "Anchor",
+          "orgShort": "SpaceX",
+          "why": "**He connects developer education with frontier agent products.** He made Next.js approachable at Vercel, moved to Cursor, and now works on product at SpaceX. Teach it, then ship it.",
+          "media": null,
+          "added": "2026-12-06",
+          "alternate": true
+        },
+        {
+          "name": "Nikrad Nassiri",
+          "url": "https://linkedin.com/in/nikrad-nassiri-0727451b0",
+          "role": "Head of Product and Delivery",
+          "org": "Noah",
+          "status": "Head of product and delivery at Noah since July 2023; Noah launched an agentic finance platform with Catena.",
+          "verified": false,
+          "note": null,
+          "sources": [
+            "https://linkedin.com/in/nikrad-nassiri-0727451b0",
+            "https://noah.com/blog/noah-agentic-finance-platform",
+            "https://thepaypers.com/fintech/news/noah-launches-agentic-finance-platform-in-partnership-with-catena",
+            "https://itbrief.co.uk/story/noah-catena-launch-ai-finance-platform-with-controls"
+          ],
+          "short": "Runs product at Noah as it opens stablecoin rails to agents.",
+          "signal": "Noah Head of Product and Delivery (2023) → agentic finance platform",
+          "tag": "Leads product",
+          "orgShort": "Noah",
+          "why": "**He connects stablecoin payment rails with agents that need guardrails.** He has led product and delivery at Noah since 2023, as the company launched an agentic finance platform with Catena. Money that moves on instruction.",
+          "media": null,
+          "added": "2026-12-06",
+          "alternate": true
+        },
+        {
+          "name": "Tamar Barzilay",
+          "url": "https://www.linkedin.com/in/tamar-barzilay",
+          "role": "Senior Product Manager",
+          "org": "Salt Security",
+          "status": "Senior product manager at Salt Security; led the product behind Salt Code, its agentic security product for AI coding assistants.",
+          "verified": false,
+          "note": null,
+          "sources": [
+            "https://www.linkedin.com/posts/tamar-barzilay_cybersecurity-saltsecurity-saltcode-activity-7467213713050112000-U-iY",
+            "https://salt.security/press-releases/salt-security-launches-salt-code-the-first-agentic-security-solution-to-enforce-security-policies-inside-ai-coding-assistants",
+            "https://salt.security/code",
+            "https://www.linkedin.com/posts/tamar-barzilay_agenticai-agenticsecurity-apisecurity-activity-7470517450535690240-of-p"
+          ],
+          "short": "Led the product that puts security policy inside AI coding assistants.",
+          "signal": "Salt Security Senior PM → Salt Code (2026)",
+          "tag": "Leads product",
+          "orgShort": "Salt Security",
+          "why": "**She connects API security with the assistants writing today's code.** She led the product behind Salt Code, which enforces security policy inside AI coding assistants through MCP, and represented it at Gartner's security summit. Policy at the point of the prompt.",
+          "media": null,
+          "added": "2026-12-06",
+          "alternate": true
+        }
+      ]
+    },
+    {
+      "slug": "growth",
+      "name": "Growth",
+      "blurb": "Growth and go-to-market leaders who brought AI to its first billion users.",
+      "people": [
+        {
+          "name": "Cristina Cordova",
+          "url": "https://www.cristina.com/",
+          "role": "Chief Operating Officer",
+          "org": "Linear",
+          "status": "Chief operating officer at Linear since May 2023, leading go-to-market and operations; announced Linear Documents on December 3, 2026.",
+          "verified": true,
+          "verifiedHow": "Linear's own announcement welcomed her as COO, and Linear's December 3, 2026 changelog covers the Documents launch.",
+          "note": null,
+          "sources": [
+            "https://linear.app/now/welcoming-cristina-cordova-to-linear",
+            "https://latent.space/p/linear-scaling/",
+            "https://www.youtube.com/watch?v=x0VSm6IjcDQ",
+            "https://linear.app/changelog/2026-12-03-linear-documents",
+            "https://x.com/cjc/status/2128589343195607291",
+            "https://productschool.com/resources/product-podcast/cristina-cordova-linear-product-dev-lifecycle-teams-agents",
+            "https://www.cristina.com/"
+          ],
+          "short": "Took Stripe's partnership playbook to Linear, where agents now file half the issues.",
+          "signal": "Stripe partnerships (7+ yrs) → Notion platform and partnerships → First Round partner → Linear COO (2023)",
+          "tag": "Anchor",
+          "orgShort": "Linear",
+          "why": "**She connects Stripe's partnership playbook with a product system where agents file half the work.** She spent more than seven years at Stripe building its partnerships organization and leading business units, then led platform and partnerships at Notion and invested as a partner at First Round. In May 2023 she joined Linear as chief operating officer, running go-to-market and operations; Linear has since passed $100 million in ARR, and agents now create more than half of its issues. On December 3, 2026 she announced Linear Documents, for specs, handbooks and company knowledge written beside projects and agents, on every plan including free. Less process, more product.",
+          "media": {
+            "type": "youtube",
+            "id": "x0VSm6IjcDQ",
+            "caption": "Scaling Linear's GTM to $100M+ ARR — Cristina Cordova, COO (Latent Space, November 2026)",
+            "credit": "Latent Space / YouTube",
+            "link": "https://www.youtube.com/watch?v=x0VSm6IjcDQ"
+          },
+          "added": "2026-12-06",
+          "location": "San Francisco"
+        },
+        {
+          "name": "Liuda Mekhed",
+          "url": "https://linkedin.com/in/liudmylamekhed",
+          "role": "Founding Head of Growth",
+          "org": "Superapp",
+          "status": "Founding head of growth at Superapp since June 2026; ran the creator campaign for Selfdrive, Superapp's AI marketing agent for iOS apps, launched October 13, 2026.",
+          "verified": true,
+          "verifiedHow": "Superapp's co-founder publicly welcomed her to the founding team as head of growth in June 2026.",
+          "note": null,
+          "sources": [
+            "https://linkedin.com/in/liudmylamekhed",
+            "https://www.linkedin.com/posts/liudmylamekhed_ive-joined-superapp-as-founding-head-of-activity-7467974260976791552-2PF_",
+            "https://www.linkedin.com/posts/vitali-kotick_im-really-excited-to-welcome-liuda-mekhed-activity-7467894325914267648-feN3",
+            "https://www.linkedin.com/feed/update/urn:li:activity:7518645404473958401",
+            "https://superapp.dev/selfdrive",
+            "https://superapp.dev/docs/selfdrive-creator-campaigns",
+            "https://www.launchvideo.com/directory/superapp"
+          ],
+          "short": "Managed $1M a month in app ads, now grows an AI agent that markets apps.",
+          "signal": "Mobile app performance marketing ($1M+/mo Meta) → Superapp founding Head of Growth (2026) → Selfdrive launch",
+          "tag": "Builder",
+          "orgShort": "Superapp",
+          "why": "**She connects million-dollar app-ad budgets with an AI agent that markets apps by itself.** She built her career in mobile performance marketing, managing more than $1 million a month in Meta ads for apps. In June 2026 she joined Superapp in Berlin as founding head of growth. When Superapp launched Selfdrive on October 13, 2026, an agent that runs Apple Ads, App Store optimization, search and creator campaigns for iOS apps, her campaign with more than 50 creators carried the launch to nearly a million views across X and LinkedIn. Growth that grows apps.",
+          "media": {
+            "type": "image",
+            "url": "/media/2026-12-06/liuda-mekhed.webp",
+            "alt": "Superapp Selfdrive page: \"AI that grows your app while you sleep.\"",
+            "caption": "Selfdrive (Superapp, October 2026)",
+            "credit": "Superapp",
+            "link": "https://superapp.dev/selfdrive"
+          },
+          "added": "2026-12-06",
+          "location": "Berlin"
+        },
+        {
+          "name": "Lakshmanan Raman",
+          "url": "https://lakshmananraman.com/",
+          "role": "Head of Growth",
+          "org": "Dadan",
+          "status": "Heads growth at Dadan, an AI video platform in Riyadh, since April 2025.",
+          "verified": false,
+          "note": null,
+          "sources": [
+            "https://lakshmananraman.com/reflections-2025-lakshmananraman/",
+            "https://rss.com/podcasts/sounds-good/3369545/",
+            "https://www.youtube.com/watch?v=PuI_gh_RhRc",
+            "https://www.linkedin.com/posts/lakshmanan-raman_chatgpt-became-one-of-dadans-top-acquisition-activity-7496091105537675265-JnMw",
+            "https://linkedin.com/in/lakshmanan-raman"
+          ],
+          "short": "Made ChatGPT one of a bootstrapped AI video startup's top three channels.",
+          "signal": "Animaker growth marketer (2020) → Vmaker AI growth lead → Dadan Head of Growth (2025)",
+          "tag": "Builder",
+          "orgShort": "Dadan",
+          "why": "**He connects scrappy SaaS growth with the new channel where AI answers recommend products.** He spent more than four years at Animaker, rising from senior growth marketer to growth marketing lead for Vmaker AI and partnerships. In April 2025 he moved to Riyadh to head growth at Dadan, a bootstrapped AI video platform taking on Loom, and helped grow it to 40,000 users. By late 2026 ChatGPT had become Dadan's third-largest acquisition channel, behind only organic search and paid ads, built on solid SEO, trusted reviews and genuinely helpful Reddit answers. Be useful, get cited.",
+          "media": {
+            "type": "youtube",
+            "id": "PuI_gh_RhRc",
+            "caption": "How to get customers from ChatGPT, Reddit and organic search – Lakshmanan Raman @Dadan (sounds good., December 2026)",
+            "credit": "sounds good. with Anna Nadeina / YouTube",
+            "link": "https://www.youtube.com/watch?v=PuI_gh_RhRc"
+          },
+          "added": "2026-12-06",
+          "location": "Riyadh"
+        },
+        {
+          "name": "Justin Witcoff",
+          "url": "https://linkedin.com/in/justinwitcoff",
+          "role": "Head of Product Marketing",
+          "org": "Cantina Labs",
+          "status": "Head of product marketing at Cantina Labs since October 2026; previously HeyGen's product marketing manager and launch lead.",
+          "verified": true,
+          "verifiedHow": "HeyGen's own author page lists him as its product marketing manager, with release posts under his byline.",
+          "note": null,
+          "sources": [
+            "https://www.heygen.com/author/justin-witcoff",
+            "https://www.linkedin.com/posts/justinwitcoff_my-first-major-campaign-at-heygen-shattered-activity-7424376119664992257-t9EZ",
+            "https://www.linkedin.com/posts/justinwitcoff_heygen-for-business-activity-7417707537120243712-H3_i",
+            "https://www.linkedin.com/posts/justinwitcoff_i-recently-joined-cantina-labs-as-head-of-activity-7516584013021646848-S2g9",
+            "https://builtin.com/job/head-product-marketing/8783256",
+            "https://linkedin.com/in/justinwitcoff"
+          ],
+          "short": "Built HeyGen's launch engine, now building Cantina's creative team.",
+          "signal": "HeyGen PMM and launch lead (2025) → Cantina Labs Head of Product Marketing (2026)",
+          "tag": "Builder",
+          "orgShort": "Cantina",
+          "why": "**He connects AI video launches with the creative teams that make them land.** In October 2025 he became HeyGen's first product marketing manager and launch lead, writing its monthly release notes; his first major campaign, for Video Agent, passed 2 million impressions in under a week, set new subscription records and drove a 30% week-over-week jump in paid usage. He followed with HeyGen for Business. In October 2026 he joined Cantina Labs, the AI social entertainment platform, as head of product marketing, building a team of motion designers, editors and AI filmmakers. Launch it like a film.",
+          "media": {
+            "type": "youtube",
+            "id": "ug4vyvinaW4",
+            "caption": "Introducing the New Video Agent, with Justin Witcoff (HeyGen webinar, February 2026)",
+            "credit": "HeyGen / YouTube",
+            "link": "https://www.youtube.com/watch?v=ug4vyvinaW4"
+          },
+          "added": "2026-12-06"
+        },
+        {
+          "name": "Najmuzzaman Mohammad",
+          "url": "https://www.linkedin.com/in/najmuzzaman",
+          "role": "Co-founder",
+          "org": "Nex (YC S26)",
+          "status": "Co-founder of Nex (YC S26), an AI GTM engineer for high-volume revenue workflows; Nex's August 2026 launch video was the most viral of its YC batch.",
+          "verified": true,
+          "verifiedHow": "Y Combinator's Launch YC page for Nex introduces him (Nazz) and his co-founder.",
+          "note": null,
+          "sources": [
+            "https://www.ycombinator.com/launches/Sv1-nex-claude-cowork-for-high-volume-workflows-starting-with-gtm",
+            "https://nex.beehiiv.com/p/we-broke-linkedin-with-our-launch",
+            "https://www.linkedin.com/posts/najmuzzaman_we-are-now-officially-the-most-viral-launch-activity-7497810437862981633-zjFV",
+            "https://www.linkedin.com/posts/najmuzzaman_this-is-on-track-to-be-the-most-viral-launch-activity-7496003076194144256-Ho2z",
+            "https://www.linkedin.com/posts/anand-parashar-825492a8_apparently-putting-two-yc-founders-inside-activity-7495544678021308417-TWzp",
+            "https://www.hackerneue.com/item?id=49471423"
+          ],
+          "short": "Ran HubSpot platforms, then made the most viral launch of YC S26.",
+          "signal": "HubSpot customer platforms → Nex co-founder (YC S26) → viral launch (Aug 2026)",
+          "tag": "Builder",
+          "orgShort": "Nex",
+          "why": "**He connects HubSpot-scale revenue operations with an agent that does a GTM engineer's job.** He spent years at HubSpot running its three largest customer platforms, then co-founded Nex, backed by HubSpot founder Dharmesh Shah, to build and run high-volume go-to-market workflows across more than 1,000 integrations. For Nex's August 2026 Y Combinator launch he and his co-founder starred in an AI-generated parody of The Office that became the batch's most viral launch, taking daily signups from about three to 347 in a week. Funny sells.",
+          "media": {
+            "type": "youtube",
+            "id": "CKK709gtwYQ",
+            "caption": "START: Najmuzzaman Mohammad, CEO & Co-Founder, Nex (Fondo, November 2026)",
+            "credit": "Fondo / YouTube",
+            "link": "https://www.youtube.com/watch?v=CKK709gtwYQ"
+          },
+          "added": "2026-12-06"
+        }
+      ],
+      "alternates": [
+        {
+          "name": "Anand Parashar",
+          "url": "https://bambam.xyz/",
+          "role": "Founder",
+          "org": "BamBam",
+          "status": "Founder of BamBam, an AI-native video agency whose agents make launch videos for AI startups, including Nex's viral YC S26 launch.",
+          "verified": false,
+          "note": null,
+          "sources": [
+            "https://bambam.xyz/",
+            "https://www.linkedin.com/posts/anand-parashar-825492a8_introducing-bambam-the-first-video-agency-activity-7441877709137477632-9SnT",
+            "https://www.linkedin.com/posts/anand-parashar-825492a8_apparently-putting-two-yc-founders-inside-activity-7495544678021308417-TWzp",
+            "https://www.linkedin.com/posts/najmuzzaman_we-are-now-officially-the-most-viral-launch-activity-7497810437862981633-zjFV"
+          ],
+          "short": "Runs a video agency staffed by agents, behind several viral AI launches.",
+          "signal": "BamBam founder → Fractal launch → Nex launch (2026)",
+          "tag": "Builder",
+          "orgShort": "BamBam",
+          "why": "**He connects launch storytelling with agent-run production.** His BamBam made Fractal's chart-topping claymation launch and Nex's Office parody, the most viral of YC S26. Launches, at agent speed.",
+          "media": null,
+          "added": "2026-12-06",
+          "alternate": true
+        },
+        {
+          "name": "Térence Plissonneau",
+          "url": "https://linkedin.com/in/terence-pliss",
+          "role": "Founding Head of Growth",
+          "org": "Quest",
+          "status": "Founding head of growth at Quest, a personal AI advisor.",
+          "verified": false,
+          "note": null,
+          "sources": [
+            "https://linkedin.com/in/terence-pliss",
+            "https://www.linkedin.com/posts/terence-pliss_i-just-killed-a-250k-arr-agency-to-take-activity-7507816593461096448-KCyn",
+            "https://www.linkedin.com/posts/terence-pliss_last-year-i-quit-my-job-to-build-my-own-app-activity-7524158097624461312-LRCH",
+            "https://x.com/terencepli"
+          ],
+          "short": "Closed a $250K agency to build consumer AI growth from day one.",
+          "signal": "a16z growth engineer fellow → own agency → Quest founding Head of Growth",
+          "tag": "Builder",
+          "orgShort": "Quest",
+          "why": "**He connects consumer growth craft with a personal AI advisor.** He shut down his own $250,000-a-year agency to become founding head of growth at Quest. All in on one product.",
+          "media": null,
+          "added": "2026-12-06",
+          "alternate": true
+        },
+        {
+          "name": "Santiago Freyria Dueñas",
+          "url": "https://santiagofreyria.com/",
+          "role": "Agentic Payments Lead (most recent)",
+          "org": "Taptap Send",
+          "status": "Status unconfirmed.",
+          "verified": false,
+          "note": null,
+          "sources": [
+            "https://santiagofreyria.com/",
+            "https://linkedin.com/in/santiagofreyria",
+            "https://www.linkedin.com/posts/santiagofreyria_growth-manager-latam-job-description-activity-7436836433438453760-ejZg",
+            "https://get.taptapsend.com/en"
+          ],
+          "short": "Launched Taptap Send's WhatsApp agent for sending money home.",
+          "signal": "Taptap Send US-MX launch (2024) → Agentic Payments lead",
+          "tag": "Builder",
+          "orgShort": "Taptap Send",
+          "why": "**He connects remittance growth with a conversational agent on WhatsApp.** He launched Taptap Send's US-to-Mexico corridor in 2024, then led its agentic payments product, which lets people send money home through a chat. Money home, by message.",
+          "media": null,
+          "added": "2026-12-06",
+          "alternate": true
+        }
+      ]
+    }
+  ],
+  "approved": "2026-12-05",
+  "approvedBy": "JSN"
+}

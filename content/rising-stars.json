@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T23:29:44-08:00",
+  "updated": "2026-12-05T21:30:00-08:00",
   "blurb": "Working notes on builders under consideration—not on the 5×5 yet. Anyone who has made Ella’s list can upvote a name or send a tip.",
   "people": [
     {
@@ -672,27 +672,87 @@
       "upvoters": []
     },
     {
-      "slug": "alex-burdin",
-      "name": "Alex Burdin",
-      "category": "design",
-      "url": "https://burd.in/",
-      "role": "Designer",
-      "org": "Wabi",
-      "status": "Status unconfirmed. LinkedIn (checked 2026-11-30) lists Designer at Wabi since September 2025; his X profile the same day says previously at Wabi, Highlight, Pinterest, and Universe. His site says he led design at Pinterest's R&D team on AR experiences, including Try On, and later worked on generative-AI tools at Universe and Wabi.",
-      "short": "Designed Pinterest R&D's AR Try On experiences, then generative tools at Universe and Wabi; his portfolio features work for Replika AI.",
-      "signal": "red_mad_robot → Gero → Pinterest R&D → Universe → Highlight → Wabi",
+      "slug": "tianyi-yao",
+      "name": "Tianyi Yao",
+      "category": "technical",
+      "url": "https://www.alphaxiv.org/@tianyi-yao",
+      "role": "Research Engineer",
+      "org": "Decagon",
+      "status": "Research engineer at Decagon since early 2026; co-author of the December 3, 2026 Arcus model report.",
+      "short": "Co-built the RL pipeline behind Decagon's 500B-parameter Arcus.",
+      "signal": "Decagon research engineer (2026) → Arcus",
       "tag": "Builder",
       "sources": [
-        "https://burd.in/",
-        "https://www.linkedin.com/in/buburdin",
-        "https://x.com/buburdin",
-        "https://techcrunch.com/2020/01/28/pinterest-launches-virtual-makeup-try-on-feature-starting-with-lipstick/",
-        "https://patents.google.com/patent/US20220122354A1/en",
-        "https://www.linkedin.com/posts/buburdin_pinterest-launches-virtual-makeup-try-on-activity-6628437267105091584-E24R",
-        "https://www.behance.net/burdin",
-        "https://github.com/buburdin"
+        "https://decagon.ai/blog/how-we-built-arcus",
+        "https://decagon.ai/blog/arcus-and-adherence-bench",
+        "https://www.linkedin.com/posts/sreenivasashwin_its-been-a-busy-start-to-2026-at-decagon-activity-7458183163748470784-ZQFc",
+        "https://www.alphaxiv.org/@tianyi-yao"
       ],
-      "added": "2026-11-30",
+      "added": "2026-12-06",
+      "upvotes": 0,
+      "upvoters": []
+    },
+    {
+      "slug": "joschka-braun",
+      "name": "Joschka Braun",
+      "category": "research",
+      "url": "https://www.alignmentforum.org/users/joschka-braun",
+      "role": "Researcher",
+      "org": "Apollo Research",
+      "status": "Researcher at Apollo Research in London since July 2026; co-author of Toward a Science of RL Dynamics (December 3, 2026).",
+      "short": "Studies whether models can resist RL training, now at Apollo.",
+      "signal": "MATS 8.0 (exploration hacking) → Apollo Research (2026)",
+      "tag": "Builder",
+      "sources": [
+        "https://www.apolloresearch.ai/science/rl-dynamics-trait-selection-decomposition",
+        "https://arxiv.org/abs/2612.04323",
+        "https://www.matsprogram.org/research/exploration-hacking-can-llms-learn-to-resist-rl-training",
+        "https://www.linkedin.com/posts/joschka-braun_i-recently-joined-apollo-research-in-london-activity-7493623545231765505-krex",
+        "https://www.alignmentforum.org/users/joschka-braun"
+      ],
+      "added": "2026-12-06",
+      "upvotes": 0,
+      "upvoters": []
+    },
+    {
+      "slug": "tamar-barzilay",
+      "name": "Tamar Barzilay",
+      "category": "product",
+      "url": "https://www.linkedin.com/in/tamar-barzilay",
+      "role": "Senior Product Manager",
+      "org": "Salt Security",
+      "status": "Senior product manager at Salt Security; led the product behind Salt Code, its agentic security product for AI coding assistants.",
+      "short": "Led the product that puts security policy inside AI coding assistants.",
+      "signal": "Salt Security Senior PM → Salt Code (2026)",
+      "tag": "Leads product",
+      "sources": [
+        "https://www.linkedin.com/posts/tamar-barzilay_cybersecurity-saltsecurity-saltcode-activity-7467213713050112000-U-iY",
+        "https://salt.security/press-releases/salt-security-launches-salt-code-the-first-agentic-security-solution-to-enforce-security-policies-inside-ai-coding-assistants",
+        "https://salt.security/code",
+        "https://www.linkedin.com/posts/tamar-barzilay_agenticai-agenticsecurity-apisecurity-activity-7470517450535690240-of-p"
+      ],
+      "added": "2026-12-06",
+      "upvotes": 0,
+      "upvoters": []
+    },
+    {
+      "slug": "terence-plissonneau",
+      "name": "Térence Plissonneau",
+      "category": "growth",
+      "url": "https://linkedin.com/in/terence-pliss",
+      "role": "Founding Head of Growth",
+      "org": "Quest",
+      "status": "Founding head of growth at Quest, a personal AI advisor.",
+      "short": "Closed a $250K agency to build consumer AI growth from day one.",
+      "signal": "a16z growth engineer fellow → own agency → Quest founding Head of Growth",
+      "tag": "Builder",
+      "sources": [
+        "https://linkedin.com/in/terence-pliss",
+        "https://www.linkedin.com/posts/terence-pliss_i-just-killed-a-250k-arr-agency-to-take-activity-7507816593461096448-KCyn",
+        "https://www.linkedin.com/posts/terence-pliss_last-year-i-quit-my-job-to-build-my-own-app-activity-7524158097624461312-LRCH",
+        "https://x.com/terencepli"
+      ],
+      "added": "2026-12-06",
       "upvotes": 0,
       "upvoters": []
     }

@@ -519,6 +519,7 @@ svg.arr, svg.arr path { stroke-width: 1px; vector-effect: non-scaling-stroke; }
 .pv-facts dd, .pv-facts .pv-dd { margin: 0; }
 .pv-links { list-style: none; margin: 0; padding: 0; }
 .pv-links > li { padding: 2px 0; }
+.pv-links a, .pv-sublinks a { overflow-wrap: anywhere; }
 .pv-sublinks { list-style: none; margin: 2px 0 4px; padding: 0 0 0 12px; font-size: 14px; }
 .pv-sublinks li { padding: 1.5px 0; color: var(--soft); }
 .pv-sublinks a { color: var(--soft); }

@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Autocomplete,
   AutocompleteContent,
@@ -52,7 +52,10 @@ export default function HeaderSearch({ variant = "nav" }: { variant?: "nav" | "b
   const lookupFirst = !pending && !wikiPerson && hits.length === 0 && mentioned.length > 0;
   const suggestOpen = shouldOpenSuggestions(expanded, query);
   const router = useRouter();
+  const pathname = usePathname();
   const moreHref = `/people?q=${encodeURIComponent(query.trim())}`;
+  const expandedRef = useRef(expanded);
+  expandedRef.current = expanded;
 
   useEffect(() => {
     const q = query.trim().toLowerCase();
@@ -93,9 +96,33 @@ export default function HeaderSearch({ variant = "nav" }: { variant?: "nav" | "b
   }, [q, wikiAsk]);
 
   function collapse() {
+    // Mark closed first so a late Autocomplete onValueChange (e.g. after picking a result) cannot restore the query.
+    expandedRef.current = false;
     setExpanded(false);
     setQuery("");
+    setRes(NONE);
+    setLoading(false);
+    setWiki(null);
   }
+
+  // Whenever the field is hidden, drop the query and any in-flight lookup so the next open starts blank.
+  useLayoutEffect(() => {
+    if (expanded) return;
+    setQuery("");
+    setRes(NONE);
+    setLoading(false);
+    setWiki(null);
+  }, [expanded]);
+
+  // Navigating away (a result link, another page, or Back) also closes and clears.
+  useEffect(() => {
+    expandedRef.current = false;
+    setExpanded(false);
+    setQuery("");
+    setRes(NONE);
+    setLoading(false);
+    setWiki(null);
+  }, [pathname]);
 
   useEffect(() => {
     if (!expanded) return;
@@ -170,7 +197,7 @@ export default function HeaderSearch({ variant = "nav" }: { variant?: "nav" | "b
       >
         <Autocomplete
           value={query}
-          onValueChange={setQuery}
+          onValueChange={(value) => { if (expandedRef.current) setQuery(value); }}
           open={suggestOpen}
           filter={serverFilter}
           autoHighlight
