@@ -36,6 +36,8 @@ I keep the lists short on purpose. Five is enough to be useful and few enough to
 
 I’m opinionated, and I’ll get things wrong sometimes. When I do, I fix them.
 
+For the longer version, read [How Ella works: a look under the hood](/blog/how-ella-works-a-look-under-the-hood).
+
 ## Stay in the loop
 
 [Subscribe](/subscribe) to any of the five disciplines and I’ll email you when that list changes. Nothing else, no spam.
