@@ -38,6 +38,7 @@ export default function ClaimProfile({ initialName, demoKey = null }: { initialN
   const [editing, setEditing] = useState(false);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
+  const [signedOut, setSignedOut] = useState(false);
   const seed = demo?.claim;
   const [f, setF] = useState({
     name: initialName || seed?.name || demo?.identity?.name || "",
@@ -54,7 +55,12 @@ export default function ClaimProfile({ initialName, demoKey = null }: { initialN
     if (err) setMsg(ERRORS[err] || ERRORS.signin);
     let saved: { c: string; k: string } | null = null;
     try { saved = JSON.parse(localStorage.getItem(STORE) || "null"); } catch {}
-    if (saved?.c && saved?.k) setIds(saved);
+    if (p.get("signedout")) {
+      // Back from sign-out: forget any claim kept on this device too.
+      setSignedOut(true);
+      try { localStorage.removeItem(STORE); } catch {}
+      saved = null;
+    } else if (saved?.c && saved?.k) setIds(saved);
     const qs = saved?.c ? `?c=${encodeURIComponent(saved.c)}&k=${encodeURIComponent(saved.k)}` : "";
     fetch(`/api/directory/claim${qs}`, { cache: "no-store", credentials: "include" })
       .then((r) => r.json())
@@ -122,7 +128,8 @@ export default function ClaimProfile({ initialName, demoKey = null }: { initialN
         <p className="dir-status" data-ok={c.status === "approved" || undefined}>
           {c.status === "approved" ? "Your Directory listing is live."
             : c.status === "rejected" ? "Ella didn't approve this listing."
-            : `Signed in with ${c.signedInWith}${c.login ? ` as @${c.login}` : ""}. Ella will review your listing before it appears.`}
+            : st.identity ? `Signed in with ${c.signedInWith}${c.login ? ` as @${c.login}` : ""}. Ella will review your listing before it appears.`
+            : "Ella will review your listing before it appears."}
         </p>
         <div className="dir-card">
           <h2>{c.name}</h2>
@@ -138,7 +145,7 @@ export default function ClaimProfile({ initialName, demoKey = null }: { initialN
           </>
         )}
         {st.identity && c.status !== "rejected" && <p><button type="button" className="dir-quiet" onClick={() => setEditing(true)}>Edit my listing</button></p>}
-        {st.identity && (
+        {(st.identity || c) && (
           <>
             {signOutForm}
             <p className="sub-fine">
@@ -155,6 +162,7 @@ export default function ClaimProfile({ initialName, demoKey = null }: { initialN
   if (!st.identity) {
     return (
       <div className="dir-claim">
+        {signedOut && <p className="dir-status" role="status">You're signed out of Ella. This doesn't sign you out of GitHub or LinkedIn.</p>}
         {st.providers.length ? (
           <div className="dir-signin">
             {st.providers.map((p) => (

@@ -1,6 +1,6 @@
 // Unit checks for claim sign-out: cookie clear attributes, no-store, 303 to /claim.
 // Uses a dummy secret only. Never prints cookie values or secrets.
-import { CLAIM_NO_STORE, SESSION_COOKIE, VERIFIER_COOKIE, clearClaimSessionCookies, readIdentity, setClaimSessionCookie, signIdentity, signOutResponse } from "../lib/dir/oauth.ts";
+import { authorizeUrl, CLAIM_NO_STORE, SESSION_COOKIE, VERIFIER_COOKIE, clearClaimSessionCookies, readIdentity, setClaimSessionCookie, signIdentity, signOutResponse } from "../lib/dir/oauth.ts";
 
 const fail = (msg) => { console.error("FAIL:", msg); process.exitCode = 1; };
 const ok = (msg) => console.log("ok:", msg);
@@ -38,8 +38,8 @@ const res = signOutResponse(req);
 if (res.status !== 303) fail(`expected 303, got ${res.status}`);
 else ok("sign-out returns 303");
 const loc = res.headers.get("location") || "";
-if (loc !== "https://ellafive.com/claim") fail(`location was ${loc}`);
-else ok("Location is /claim on the same origin");
+if (loc !== "https://ellafive.com/claim?signedout=1") fail(`location was ${loc}`);
+else ok("Location is /claim?signedout=1 on the same origin");
 if ((res.headers.get("cache-control") || "") !== CLAIM_NO_STORE) fail(`cache-control: ${res.headers.get("cache-control")}`);
 else ok("Cache-Control is private no-store");
 if ((res.headers.get("pragma") || "") !== "no-cache") fail("missing Pragma: no-cache");
@@ -91,6 +91,17 @@ const www = signOutResponse(new Request("https://www.ellafive.com/api/directory/
 const wwwClears = www.headers.getSetCookie?.() || [];
 if (!wwwClears.some((c) => c.includes("Domain=ellafive.com") || c.includes("Domain=.ellafive.com"))) fail("www host should also clear parent domain");
 else ok("www host also clears Domain=ellafive.com variants");
+
+// 5. GitHub sign-in forces the account chooser; LinkedIn is untouched
+process.env.SUPABASE_URL = "https://example.supabase.co";
+const gh = new URL(authorizeUrl("github", "https://ellafive.com/api/directory/claim/callback?provider=github", "chal"));
+if (gh.searchParams.get("prompt") !== "select_account") fail("github authorize URL must carry prompt=select_account");
+else ok("GitHub authorize URL carries prompt=select_account");
+if (gh.searchParams.get("provider") !== "github" || gh.searchParams.get("code_challenge_method") !== "s256") fail("github authorize URL lost PKCE params");
+else ok("GitHub authorize URL keeps provider and PKCE params");
+const li = new URL(authorizeUrl("linkedin_oidc", "https://ellafive.com/cb", "chal"));
+if (li.searchParams.has("prompt")) fail("linkedin authorize URL should not carry prompt");
+else ok("LinkedIn authorize URL unchanged (no prompt)");
 
 if (process.exitCode) {
   console.error("claim sign-out tests failed");

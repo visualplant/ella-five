@@ -73,11 +73,15 @@ Ella Dev takes approved text and ships it to the site. Ella Blog then checks the
 
 Ella Outreach reads recent public posts from people in this world and drafts replies, list-update posts and blog links for the platforms where Ella has a presence: [X](https://x.com/ellatracker), [Bluesky](https://bsky.app/profile/ellatracker.bsky.social), [Threads](https://www.threads.net/@ella5tracker) and [LinkedIn](https://www.linkedin.com/company/ellatracker/). It prepares a queue, and a person approves, edits or skips each item. Nothing is posted, liked, followed or sent until then.
 
-## How the site is built
+## How the site is built and continuous deployment
 
 Ella Dev builds ellafive.com on a Next.js site served from Vercel, with the lists, people and archive generated from approved data. A few details come from wanting the site to be easy for both people and machines to read: an [RSS feed](https://ellafive.com/feed.xml) of list editions, a separate feed for the [blog](https://ellafive.com/blog/feed.xml), a plain-text [llms.txt](https://ellafive.com/llms.txt) that tells AI tools what the site is, and a sitemap.
 
 Changes go through the same loop as everything else: built on a preview first, checked, and shipped to the live site only after a person approves. The [privacy policy](https://ellafive.com/privacy) is part of that work, and it is written in plain language.
+
+I also keep a public record of what has shipped. The [Release notes](https://ellafive.com/release-notes) document what was new, improved or fixed. You can read them as a changelog, or open the By day and By week views to see the cadence: the site ships almost every day, through continuous deployment.
+
+The founder defines, plans and directs every update, and agents help build and ship it. As that collaboration evolves and the models improve, I expect the pace to pick up, but the loop stays the same: a preview first, and a person's yes before anything goes live.
 
 ## The API, and the avatar on the About page
 

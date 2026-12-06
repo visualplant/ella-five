@@ -52,6 +52,9 @@ export function pkcePair() {
 export function authorizeUrl(provider: Provider, redirectTo: string, challenge: string): string {
   const p = new URLSearchParams({ provider, redirect_to: redirectTo, code_challenge: challenge, code_challenge_method: "s256" });
   if (provider === "linkedin_oidc") p.set("scopes", "openid profile");
+  // Signing out of Ella does not end the visitor's GitHub session, and GitHub would otherwise
+  // approve this app silently and sign them straight back in. Supabase forwards prompt to GitHub.
+  if (provider === "github") p.set("prompt", "select_account");
   return `${sb()}/auth/v1/authorize?${p}`;
 }
 
@@ -158,9 +161,9 @@ export function clearClaimSessionCookies(res: Response, req?: Request) {
   res.headers.set("Expires", "0");
 }
 
-/** Top-level POST sign-out: clear cookies, then 303 to /claim so the next render cannot reuse in-memory auth state. */
+/** Top-level POST sign-out: clear cookies, then 303 to /claim?signedout=1 so the next render cannot reuse in-memory auth state. */
 export function signOutResponse(req: Request): Response {
-  const res = new Response(null, { status: 303, headers: { Location: new URL("/claim", publicOrigin(req)).toString() } });
+  const res = new Response(null, { status: 303, headers: { Location: new URL("/claim?signedout=1", publicOrigin(req)).toString() } });
   clearClaimSessionCookies(res, req);
   return res;
 }

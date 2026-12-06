@@ -73,7 +73,7 @@ export default function Board({ v, week }: { v: Vertical; week?: string }) {
       </div>
       {!week && <GridHover />}
       <footer className="b-foot">
-        <span>Statuses come from public sources and describe roles, not availability.</span>
+        <p className="f-note">Statuses come from public sources and describe roles, not availability.</p>
         <GitHubMark archive={hasArchive} />
       </footer>
     </div>

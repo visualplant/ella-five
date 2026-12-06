@@ -5,6 +5,7 @@ import { weeks } from "@/lib/weekly";
 import { people } from "@/lib/people";
 import { loadPosts } from "@/lib/blog";
 import { personLastModified } from "@/lib/seo";
+import { loadChangelog } from "@/lib/changelog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const out: MetadataRoute.Sitemap = verticals.flatMap((v) => { const lm = new Date(v.updated);
@@ -15,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   out.push({ url: abs("/privacy"), lastModified: new Date(verticals[0].updated), changeFrequency: "yearly", priority: 0.3 });
   out.push({ url: abs("/rising-stars"), lastModified: new Date(verticals[0].updated), changeFrequency: "weekly", priority: 0.5 });
   out.push({ url: abs("/developers"), lastModified: new Date(verticals[0].updated), changeFrequency: "monthly", priority: 0.3 });
+  const cl = loadChangelog().releases[0];
+  if (cl) out.push({ url: abs("/release-notes"), lastModified: new Date(cl.date + "T12:00:00-08:00"), changeFrequency: "daily", priority: 0.4 });
   const w = weeks(); if (w.length) { out.push({ url: abs("/archive"), lastModified: new Date(w[0] + "T12:00:00Z"), changeFrequency: "weekly", priority: 0.3 }); for (const d of w) out.push({ url: abs(`/archive/${d}`), lastModified: new Date(d + "T12:00:00Z"), changeFrequency: "yearly", priority: 0.2 }); }
   for (const e of people().values()) out.push({ url: abs(`/${e.home}/${e.slug}`), lastModified: personLastModified(e), changeFrequency: "monthly", priority: e.current ? 0.6 : 0.3 });
   const posts = loadPosts();

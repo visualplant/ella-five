@@ -5,7 +5,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "visibility:check": "node --experimental-strip-types scripts/visibility-check.mjs"
+    "visibility:check": "node --experimental-strip-types scripts/visibility-check.mjs",
+    "changelog": "node --experimental-strip-types scripts/changelog-add.mjs"
   },
   "dependencies": {
     "@tavus/widget": "latest",
