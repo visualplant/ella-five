@@ -1246,6 +1246,13 @@ button.cl-cell[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px
 .cl-legend { gap: 16px; }
 .cl-legend li { display: inline-flex; align-items: center; gap: 6px; }
 .cl-sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; box-sizing: border-box; }
+/* Release notes, date column (side-by-side layout only): the h2's UA strut (bold 24px/1.6) put the 13px
+   mono date's baseline 11px below the first entry's tag/title baseline. Give the h2 the same strut as that
+   first line (15px/1.45) so the two baselines coincide. min-height keeps the date column's old 38.4px line
+   box, so short minor-only rows keep their height. */
+@media (min-width: 701px) {
+  .cl-rel h2 { font-size: 15px; line-height: 21.75px; min-height: 38.4px; }
+}
 @media (max-width: 700px) {
   .cl-rel { grid-template-columns: 1fr; gap: 10px; padding: 22px 0; }
   .cl-cal { grid-template-columns: 1fr; gap: 16px; }
