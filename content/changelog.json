@@ -13,10 +13,15 @@
           "type": "improved",
           "title": "Clearer search results and link previews",
           "text": "Every profile, list page and list walk-through now has its own title and description in search results and when shared, saying who the person is and why Ella features them. Profile pages also gain a single, quiet way to hear when a list changes."
+        },
+        {
+          "type": "new",
+          "title": "Share images for directory pages",
+          "text": "Directory pages now have their own share image, styled like the dashed directory result in search. It shows the person's name, role and company on a plain background, with no Ella branding, so it reads as a record worth opening."
         }
       ],
       "changes": [],
-      "deploys": 2
+      "deploys": 3
     },
     {
       "date": "2026-12-06",

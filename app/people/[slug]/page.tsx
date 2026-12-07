@@ -9,6 +9,8 @@ import { publishedDirectoryPerson } from "@/lib/dir/people-db";
 import { directoryPersonCtas, isListedOrRising } from "@/lib/search-query";
 import { directorySnippet } from "@/lib/snippets";
 import ProfileSubscribe from "@/components/ProfileSubscribe";
+import { directoryShareAlt } from "@/lib/dir/share-card";
+import { ogSize } from "@/lib/og";
 
 export const dynamic = "force-dynamic";
 
@@ -28,7 +30,11 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
     title: { absolute: snip.title },
     description: snip.description,
     alternates: { canonical: `/people/${person.slug}` },
-    openGraph: { type: "profile", url: abs(`/people/${person.slug}`), siteName: "Ella", title: snip.title, description: snip.description },
+    openGraph: {
+      type: "profile", url: abs(`/people/${person.slug}`), siteName: "Ella", title: snip.title, description: snip.description,
+      // The record-style share card from this route's opengraph-image file, with a per-person alt.
+      images: [{ url: `/people/${person.slug}/opengraph-image`, ...ogSize, type: "image/png", alt: directoryShareAlt(person.name, person.roleLine, person.org) }],
+    },
     twitter: { card: "summary_large_image", title: snip.title, description: snip.description },
   };
 }
