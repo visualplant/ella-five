@@ -7,7 +7,7 @@ import { SITE } from "@/lib/data";
 import { defaultVertical, pslug as pslugOf, type Person } from "@/lib/verticals";
 import { loadRising } from "@/lib/rising";
 import { searchPeople, type SearchHit } from "@/lib/search";
-import { isSearchReady, mentionMatch, rankItems } from "@/lib/search-query";
+import { foldText, isSearchReady, mentionMatch, rankItems, toDirHits, type DirRow, type DirSearchHit } from "@/lib/search-query";
 import { initVisibility, publicVisibility, VISIBILITY_LABELS, UNCONFIRMED_LABEL } from "@/lib/visibility";
 
 initVisibility(() => new Set(people().keys()));
@@ -133,6 +133,7 @@ export function publicSearch(query: string): { error: string } | { query: string
 
 type Hit = { id: string; name: string; href: string; secondary: string };
 const toHitCat = (h: SearchHit) => ({ ...toHit(h), cat: h.cat ?? null });
+type SiteHit = Hit & { cat: string | null; dir?: true };
 const toHit = (h: SearchHit): Hit => ({ id: h.id, name: h.name, href: h.href, secondary: h.secondary });
 
 /**
@@ -150,13 +151,19 @@ export function listLookup(query: string): Hit[] {
  * whole words or word prefixes, best rank first; `mentioned` holds people found only as whole words in
  * profile prose. Nobody appears in both.
  */
-export function siteSearch(query: string): { error: string } | { query: string; results: (Hit & { cat: string | null })[]; mentioned: (Hit & { cat: string | null })[] } {
+export function siteSearch(query: string, directory: DirRow[] = []): { error: string } | { query: string; results: SiteHit[]; mentioned: SiteHit[] } {
   if (!isSearchReady(query)) return { error: "Query must be at least 3 characters" };
   const all = searchPeople();
-  const results = rankItems(all, query, rankFields, { categories: true });
-  const seen = new Set(results.map((h) => h.id));
+  // Published directory-only people join the same ranking. A `dir` flag lets the header style them apart.
+  const listed = { slugs: new Set(all.map((h) => h.id.slice(h.id.indexOf(":") + 1))), names: new Set(all.map((h) => foldText(h.name))) };
+  const dirHits = toDirHits(directory, listed);
+  const isDir = (h: SearchHit | DirSearchHit): h is DirSearchHit => h.id.startsWith("dir:");
+  const pool: (SearchHit | DirSearchHit)[] = [...all, ...dirHits];
+  const ranked = rankItems(pool, query, (h) => (isDir(h) ? { name: h.name, org: h.org, role: h.role } : rankFields(h)), { categories: true });
+  const results: SiteHit[] = ranked.map((h) => (isDir(h) ? { id: h.id, name: h.name, href: h.href, secondary: h.secondary, cat: null, dir: true as const } : toHitCat(h)));
+  const seen = new Set(ranked.map((h) => h.id));
   const mentioned = all.filter((h) => !seen.has(h.id) && mentionMatch(h.mentions, query));
-  return { query: query.trim(), results: results.map(toHitCat), mentioned: mentioned.map(toHitCat) };
+  return { query: query.trim(), results, mentioned: mentioned.map(toHitCat) };
 }
 
 /** Every person on every 5x5 (current + all weekly archives), full public profile plus where they placed. */

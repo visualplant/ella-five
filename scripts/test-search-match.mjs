@@ -1,5 +1,5 @@
 // Search matching: whole words and word prefixes only, never the middle of a word.
-import { rankMatch, mentionMatch, rankItems, foldText, isOperativeToken, nameRoleOrgFilter, mentionFilter, searchFilter } from "../lib/search-query.ts";
+import { toDirHits, rankMatch, mentionMatch, rankItems, foldText, isOperativeToken, nameRoleOrgFilter, mentionFilter, searchFilter } from "../lib/search-query.ts";
 
 let failed = 0;
 function assert(name, cond) {
@@ -73,6 +73,28 @@ assert("below min length", !mentionMatch(["Igor"], "ig"));
 assert("nameRoleOrgFilter whole-word", nameRoleOrgFilter(igor, "igor") && !nameRoleOrgFilter(rigorCo, "igor"));
 assert("mentionFilter whole-word", mentionFilter({ mentions: ["Igor wrote this"] }, "igor") && !mentionFilter({ mentions: ["rigor"] }, "igor"));
 assert("searchFilter ignores the id", !searchFilter({ value: "list:igor-babuschkin", label: "Dana Reyes" }, "list") && searchFilter({ value: "x", label: "Igor B" }, "igo"));
+
+// Directory people: published, never on a list; found by name, org or role like everyone else
+const dirRows = [
+  { slug: "aarush-selvan", full_name: "Aarush Selvan", role_line: "Product Manager, Intelligent UI", org: "OpenAI" },
+  { slug: "ayda-oz", full_name: "Ayda Oz", role_line: "Design Engineer", org: "OpenAI" },
+  { slug: "igor-babuschkin", full_name: "Igor Babuschkin", role_line: "Founder", org: null },
+  { slug: "dana-reyes", full_name: "Dana Reyes", role_line: null, org: null },
+  { slug: "Bad Slug!", full_name: "Bad Slug", role_line: null, org: null },
+  { slug: "no-name", full_name: "  ", role_line: null, org: null },
+];
+const listedNow = { slugs: new Set(["igor-babuschkin"]), names: new Set(["dana reyes"]) };
+const dirHits = toDirHits(dirRows, listedNow);
+const dirField = (h) => ({ name: h.name, org: h.org, role: h.role });
+assert("directory: listers and same-name people are left out", dirHits.map((h) => h.id).join() === "dir:aarush-selvan,dir:ayda-oz");
+assert("directory: bad slugs and empty names are skipped", !dirHits.some((h) => /bad|no-name/.test(h.id)));
+assert("directory: links to /people/<slug>", dirHits[0].href === "/people/aarush-selvan");
+assert("directory: secondary is role and org, no extra copy", dirHits[0].secondary === "Product Manager, Intelligent UI \u00b7 OpenAI" && dirHits[1].secondary === "Design Engineer \u00b7 OpenAI");
+assert("directory: full name finds Aarush Selvan", eq(rankItems(dirHits, "Aarush Selvan", dirField).map((h) => h.id), ["dir:aarush-selvan"]));
+assert("directory: first name prefix finds Aarush", eq(rankItems(dirHits, "aarush", dirField).map((h) => h.id), ["dir:aarush-selvan"]));
+assert("directory: Ayda Oz found", eq(rankItems(dirHits, "Ayda Oz", dirField).map((h) => h.id), ["dir:ayda-oz"]));
+assert("directory: org finds both, names stay whole-word", rankItems(dirHits, "openai", dirField).length === 2 && rankItems(dirHits, "rush", dirField).length === 0);
+assert("directory: no rows or null gives nothing", toDirHits([], listedNow).length === 0 && toDirHits(null, listedNow).length === 0);
 
 if (failed) { console.error(`\n${failed} failed`); process.exit(1); }
 console.log("\nall passed");

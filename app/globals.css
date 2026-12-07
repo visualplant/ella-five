@@ -1142,7 +1142,12 @@ h1.ar-week { margin: 0 0 14px; }
 .pv-dir-lite .pv-sec h2 { color: var(--mute); font-size: 13px; font-weight: 400; margin: 0 0 4px; font-family: inherit; letter-spacing: 0; text-transform: none; }
 .pv-dir-lite .pv-links { font-size: 15px; }
 .pv-dir-lite .pv-links a { overflow-wrap: anywhere; }
-@media (max-width: 700px) { .pv-dir-lite .pv-name { padding-right: 70px; } }
+.pv-dir-lite .pv-dir-cta { margin-top: 22px; display: grid; gap: 6px; font-size: 13px; line-height: 1.45; color: var(--mute); max-width: 38em; }
+.pv-dir-lite .pv-dir-cta p { margin: 0; }
+.pv-dir-lite .pv-dir-cta a { color: var(--soft); text-decoration: none; }
+.pv-dir-lite .pv-dir-cta a:hover,
+.pv-dir-lite .pv-dir-cta a:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 700px) { .pv-dir-lite .pv-name { padding-right: 70px; } .pv-dir-lite .pv-dir-cta { margin-top: 18px; } }
 
 /* Wikipedia card: title sits right under the single name heading, no divider. */
 .dir-card-wiki{border-top:0;padding-top:0;margin-top:0}

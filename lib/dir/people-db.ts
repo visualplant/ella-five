@@ -109,3 +109,23 @@ export async function publishedDirectorySlugByName(name: string): Promise<string
   const folded = foldName(name);
   return rows?.find((r) => foldName(r.full_name) === folded)?.slug ?? null;
 }
+
+/**
+ * Every published directory-only person, name and role only, for the header search. Read through the
+ * anon key and the published-only RLS, like the directory pages. Cached for a minute; a failed read
+ * gives an empty list (search then falls back to the lists) and is never cached.
+ */
+export async function publishedDirectoryIndex(): Promise<{ slug: string; full_name: string; role_line: string | null; org: string | null }[]> {
+  const base = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_ANON_KEY;
+  if (!base || !key) return [];
+  try {
+    const r = await fetch(
+      `${base.replace(/\/$/, "")}/rest/v1/person?select=slug,full_name,role_line,org&status=eq.published&tier=eq.directory&order=full_name&limit=2000`,
+      { headers: { apikey: key, authorization: `Bearer ${key}` }, next: { revalidate: 60 }, signal: AbortSignal.timeout(4000) },
+    );
+    return r.ok ? ((await r.json()) as { slug: string; full_name: string; role_line: string | null; org: string | null }[]) : [];
+  } catch {
+    return [];
+  }
+}

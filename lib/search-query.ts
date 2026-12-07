@@ -131,3 +131,53 @@ export function rankItems<T>(items: T[], query: string, fields: (t: T) => RankFi
     .sort((a, b) => a.r - b.r || a.i - b.i)
     .map((x) => x.t);
 }
+
+// ---------------------------------------------------------------------------------------------
+// Directory people in the header search: published in the database, never on a list or Rising Stars.
+// ---------------------------------------------------------------------------------------------
+
+export type DirRow = { slug: string; full_name: string; role_line: string | null; org: string | null };
+export type DirSearchHit = { id: string; name: string; href: string; secondary: string; role: string | null; org: string | null };
+
+const DIR_SLUG = /^[a-z0-9-]{1,120}$/;
+
+/**
+ * Search hits for published directory people. Anyone already on a list or Rising Stars (same slug or same
+ * name) is left out, so listers keep their own solid row and nobody shows twice.
+ */
+export function toDirHits(rows: DirRow[] | null | undefined, listed: { slugs: Set<string>; names: Set<string> }): DirSearchHit[] {
+  const out: DirSearchHit[] = [];
+  for (const r of rows ?? []) {
+    const name = (r.full_name ?? "").trim();
+    if (!name || !DIR_SLUG.test(r.slug ?? "")) continue;
+    if (listed.slugs.has(r.slug) || listed.names.has(foldText(name))) continue;
+    const role = r.role_line?.trim() || null;
+    const org = r.org?.trim() || null;
+    out.push({ id: `dir:${r.slug}`, name, href: `/people/${r.slug}`, secondary: [role, org].filter(Boolean).join(" · "), role, org });
+  }
+  return out;
+}
+
+
+export function directoryPersonCtas(name: string): { suggestHref: string; claimHref: string } {
+  return {
+    suggestHref: `/people?${new URLSearchParams({ q: name, suggest: "1" }).toString()}`,
+    claimHref: `/claim?name=${encodeURIComponent(name)}`,
+  };
+}
+
+/** True when the person has appeared on a 5x5 (current or archived) or on Rising Stars. */
+export function isListedOrRising(
+  slug: string,
+  name: string,
+  listed: Map<string, { slug: string; p?: { name: string } }>,
+  rising: { slug: string; name: string }[],
+): boolean {
+  if (listed.has(slug)) return true;
+  const folded = foldText(name);
+  for (const e of listed.values()) {
+    if (e.slug === slug) return true;
+    if (e.p?.name && foldText(e.p.name) === folded) return true;
+  }
+  return rising.some((p) => p.slug === slug || foldText(p.name) === folded);
+}

@@ -16,7 +16,8 @@ import {
 import CatIcon from "@/components/CatIcon";
 import { isNameLike, isSearchReady, shouldOpenSuggestions } from "@/lib/search-query";
 
-type Hit = { id: string; name: string; href: string; secondary: string; cat?: string | null };
+// `dir`: a published directory person who is on no list. Shown with the dashed row, like the Wikipedia match.
+type Hit = { id: string; name: string; href: string; secondary: string; cat?: string | null; dir?: boolean };
 type Found = { results: Hit[]; mentioned: Hit[] };
 const NONE: Found = { results: [], mentioned: [] };
 
@@ -251,6 +252,7 @@ export default function HeaderSearch({ variant = "nav" }: { variant?: "nav" | "b
                   key={hit.id}
                   value={hit.id}
                   label={hit.name}
+                  className={hit.dir ? "hs-wiki hs-dir" : undefined}
                   render={<Link href={hit.href} onClick={collapse} />}
                 >
                   <span className="hs-name">{hit.name}</span>

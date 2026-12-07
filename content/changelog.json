@@ -2,6 +2,18 @@
   "since": "2026-10-20",
   "releases": [
     {
+      "date": "2026-12-07",
+      "highlights": [
+        {
+          "type": "fixed",
+          "title": "Directory people in search",
+          "text": "People in the directory who are not on a list now show up in the header search. They appear with a dashed outline and open their directory page."
+        }
+      ],
+      "changes": [],
+      "deploys": 1
+    },
+    {
       "date": "2026-12-06",
       "deploys": 4,
       "highlights": [

@@ -4,7 +4,9 @@ import { notFound, permanentRedirect } from "next/navigation";
 import ShareButton from "@/components/ShareButton";
 import { abs } from "@/lib/data";
 import { people } from "@/lib/people";
+import { loadRising } from "@/lib/rising";
 import { publishedDirectoryPerson } from "@/lib/dir/people-db";
+import { directoryPersonCtas, isListedOrRising } from "@/lib/search-query";
 
 export const dynamic = "force-dynamic";
 
@@ -36,6 +38,9 @@ export default async function Page({ params }: P) {
   const person = await publishedDirectoryPerson(slug);
   if (!person) notFound();
   const role = [person.roleLine, person.org].filter(Boolean).join(" · ");
+  // These two links are only for people who have never been on a list or Rising Stars.
+  const showCtas = !isListedOrRising(person.slug, person.name, people(), loadRising().people);
+  const ctas = showCtas ? directoryPersonCtas(person.name) : null;
   return (
     <div className="pv-wrap wrap">
       <article className="pv pv-dir pv-dir-lite">
@@ -62,6 +67,12 @@ export default async function Page({ params }: P) {
                   </section>
                 ))}
               </div>
+            </div>
+          ) : null}
+          {ctas ? (
+            <div className="pv-dir-cta">
+              <p><Link href={ctas.suggestHref}>Suggest this person to Ella</Link></p>
+              <p><Link href={ctas.claimHref}>Is this you? Add yourself to the Directory.</Link></p>
             </div>
           ) : null}
         </div>
