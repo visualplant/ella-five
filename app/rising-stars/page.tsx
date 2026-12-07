@@ -74,7 +74,7 @@ export default function RisingStarsPage() {
       </nav>
 
       <section className="sub wrap">
-        <SubscribeForm heading="Follow the lists" categories={categories.map(({ slug, name }) => ({ slug, name }))} />
+        <SubscribeForm heading="Show me who’s building AI" categories={categories.map(({ slug, name }) => ({ slug, name }))} />
       </section>
     </>
   );

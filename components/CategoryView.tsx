@@ -41,7 +41,7 @@ export default function CategoryView({ v, c }: { v: Vertical; c: Category }) {
       )}
       <nav className="pv-back cat-next wrap" aria-label="Back to grid"><Link href="/">← 5×5</Link></nav>
       <section className="sub wrap">
-        <SubscribeForm heading={`Follow ${c.name}`} categories={categories.map(({ slug, name }) => ({ slug, name }))} preset={[c.slug]} />
+        <SubscribeForm heading="Show me who’s building AI" categories={categories.map(({ slug, name }) => ({ slug, name }))} preset={[c.slug]} />
       </section>
     </>
   );

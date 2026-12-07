@@ -10,7 +10,7 @@ export default function ProfileSubscribe() {
     <div className="blog-sub pv-sub">
       <SubscribeForm
         categories={categories.map(({ slug, name }) => ({ slug, name }))}
-        heading="Hear when a list changes"
+        heading="Show me who’s building AI"
       />
     </div>
   );

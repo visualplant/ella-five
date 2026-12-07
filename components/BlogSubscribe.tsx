@@ -6,7 +6,7 @@ export default function BlogSubscribe() {
     <div className="blog-sub">
       <SubscribeForm
         categories={categories.map(({ slug, name }) => ({ slug, name }))}
-        heading="Hear when a list changes"
+        heading="Show me who’s building AI"
       />
     </div>
   );

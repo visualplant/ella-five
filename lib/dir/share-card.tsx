@@ -104,6 +104,21 @@ function wrapPiece(text: string, size: number, maxW: number): string[] | null {
     }
   }
   if (!dp[0]) return null;
+  // A role of the form "<title>, <area>, <area>, and <area>": if the text after the first comma is
+  // itself a comma list (two or more commas) and fits on one line, break right after that first comma,
+  // so the list of areas stays together instead of being split by the balanced-lines preference.
+  {
+    const k = toks.findIndex((t) => t.comma);
+    if (k >= 0 && k < n - 1) {
+      const rest = toks.slice(k + 1);
+      const restCommas = rest.slice(0, -1).filter((t) => /,$/.test(t.text)).length;
+      const head = toks.slice(0, k + 1);
+      // Only when the text needs more than one line, so a role that fits on one line is never split.
+      if (dp[0]!.lines > 1 && restCommas >= 2 && !badEdges(head) && !badEdges(rest) && width(0, k + 1) <= maxW && width(k + 1, n) <= maxW) {
+        return [joinTokens(head), joinTokens(rest)];
+      }
+    }
+  }
   const out: string[] = [];
   let i = 0;
   while (i < n) { const j = dp[i]!.next; out.push(joinTokens(toks.slice(i, j))); i = j; }
