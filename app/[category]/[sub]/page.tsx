@@ -6,7 +6,8 @@ import { defaultVertical, extraVerticals, getVertical, vpath } from "@/lib/verti
 import { abs, getCategory } from "@/lib/data";
 import CategoryView from "@/components/CategoryView";
 import PersonView from "@/components/PersonView";
-import { isSeoFrozen, personTitle, categoryTitle } from "@/lib/seo";
+import { isSeoFrozen, categoryTitle, followNoun } from "@/lib/seo";
+import { personSnippet } from "@/lib/snippets";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -28,13 +29,15 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
       const t = `${p.name} – Ella`;
       return { title: { absolute: t }, description, alternates: { canonical: path }, openGraph: { title: t, description: p.short }, twitter: { card: "summary_large_image", title: t, description: p.short } };
     }
-    const t = personTitle(p);
+    // Unique, descriptive snippet from the person's own cited fields; the same text feeds Open Graph and Twitter.
+    // The Open Graph image still comes from this route's opengraph-image file.
+    const snip = personSnippet(p, followNoun(hit.c), hit.current);
     return {
-      title: { absolute: t },
-      description,
+      title: { absolute: snip.title },
+      description: snip.description,
       alternates: { canonical: path },
-      openGraph: { type: "profile", url: abs(path), title: t, description: p.short },
-      twitter: { card: "summary_large_image", title: t, description: p.short },
+      openGraph: { type: "profile", url: abs(path), siteName: "Ella", title: snip.title, description: snip.description },
+      twitter: { card: "summary_large_image", title: snip.title, description: snip.description },
     };
   }
   const v = getVertical(category); const c = v && getCategory(sub, v);

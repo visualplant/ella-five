@@ -7,19 +7,30 @@ import { people } from "@/lib/people";
 import { loadRising } from "@/lib/rising";
 import { publishedDirectoryPerson } from "@/lib/dir/people-db";
 import { directoryPersonCtas, isListedOrRising } from "@/lib/search-query";
+import { directorySnippet } from "@/lib/snippets";
+import ProfileSubscribe from "@/components/ProfileSubscribe";
 
 export const dynamic = "force-dynamic";
 
 type P = { params: Promise<{ slug: string }> };
 
-// Preview-only until approved: never indexed, never in the sitemap.
+// Published directory pages are indexable and in the sitemap. Anything else (missing, pending, hidden,
+// suppressed) is not public, so it stays noindex.
 const NOINDEX = { index: false, follow: false } as const;
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { slug } = await params;
   const person = await publishedDirectoryPerson(slug);
   if (!person) return { title: { absolute: "Ella" }, robots: NOINDEX };
-  return { title: { absolute: `${person.name} – Ella` }, robots: NOINDEX, alternates: { canonical: `/people/${person.slug}` } };
+  // A published directory person is indexable (no robots meta, so the default index, follow applies).
+  const snip = directorySnippet(person);
+  return {
+    title: { absolute: snip.title },
+    description: snip.description,
+    alternates: { canonical: `/people/${person.slug}` },
+    openGraph: { type: "profile", url: abs(`/people/${person.slug}`), siteName: "Ella", title: snip.title, description: snip.description },
+    twitter: { card: "summary_large_image", title: snip.title, description: snip.description },
+  };
 }
 
 function Arr() {
@@ -75,6 +86,7 @@ export default async function Page({ params }: P) {
               <p><Link href={ctas.claimHref}>Is this you? Add yourself to the Directory.</Link></p>
             </div>
           ) : null}
+          <ProfileSubscribe />
         </div>
       </article>
       <nav className="pv-back">

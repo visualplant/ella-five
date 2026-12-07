@@ -129,3 +129,23 @@ export async function publishedDirectoryIndex(): Promise<{ slug: string; full_na
     return [];
   }
 }
+
+/**
+ * Slug and last-change dates of every published directory-only person, for the sitemap. Read through the
+ * anon key and the published-only RLS; names, emails and tips are never selected. A failed read gives an
+ * empty list (the sitemap then simply has no directory URLs until the next revalidation).
+ */
+export async function publishedDirectorySitemapRows(): Promise<{ slug: string; updated_at: string | null; overview_at: string | null }[]> {
+  const base = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_ANON_KEY;
+  if (!base || !key) return [];
+  try {
+    const r = await fetch(
+      `${base.replace(/\/$/, "")}/rest/v1/person?select=slug,updated_at,overview_at&status=eq.published&tier=eq.directory&order=slug&limit=5000`,
+      { headers: { apikey: key, authorization: `Bearer ${key}` }, cache: "no-store", signal: AbortSignal.timeout(6000) },
+    );
+    return r.ok ? ((await r.json()) as { slug: string; updated_at: string | null; overview_at: string | null }[]) : [];
+  } catch {
+    return [];
+  }
+}

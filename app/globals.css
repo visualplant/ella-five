@@ -932,6 +932,10 @@ nav[aria-label="Categories"] .u-pop a::before { display: none; }
 .blog-sub { margin-top: 48px; padding-top: 36px; border-top: 1px solid var(--line); }
 .blog-sub h2 { font: 400 28px/1.15 var(--serif-f); letter-spacing: -.02em; margin: 0 0 8px; }
 .blog-sub .sub-form { margin-top: 18px; }
+/* On profile pages the sign-up is quieter than on a blog post: smaller heading, same form. */
+.pv-sub { margin-top: 40px; padding-top: 28px; max-width: 620px; }
+.pv-sub h2 { font-size: 22px; margin-bottom: 4px; }
+.pv-sub .sub-form { margin-top: 12px; }
 .blog .back { display: inline-block; font: 400 14px var(--sans-f); margin-top: 36px; }
 @media (max-width: 760px) {
   .blog h1 { margin-bottom: 18px; }

@@ -8,6 +8,7 @@ import Media from "@/components/PersonMedia";
 import PersonNav from "@/components/PersonNav";
 import ShareButton from "@/components/ShareButton";
 import BadgeEmbed from "@/components/BadgeEmbed";
+import ProfileSubscribe from "@/components/ProfileSubscribe";
 import { appearancesFor } from "@/lib/badge-data";
 import { profilePath } from "@/lib/people";
 import { listAppearancesFor } from "@/lib/appearances";
@@ -197,6 +198,7 @@ export default function PersonView({ v, c, p, appeared = [] }: { v: Vertical; c:
         )}
       </aside>
     )}
+    {!frozen && <ProfileSubscribe />}
     <nav className="pv-back"><Link href={vpath(v, c.slug)}>← All {c.name}</Link></nav>
   </div>;
 }

@@ -8,10 +8,15 @@
           "type": "fixed",
           "title": "Directory people in search",
           "text": "People in the directory who are not on a list now show up in the header search. They appear with a dashed outline and open their directory page."
+        },
+        {
+          "type": "improved",
+          "title": "Clearer search results and link previews",
+          "text": "Every profile, list page and list walk-through now has its own title and description in search results and when shared, saying who the person is and why Ella features them. Profile pages also gain a single, quiet way to hear when a list changes."
         }
       ],
       "changes": [],
-      "deploys": 1
+      "deploys": 2
     },
     {
       "date": "2026-12-06",

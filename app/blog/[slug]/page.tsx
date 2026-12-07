@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SITE, SITE_URL, ellaLd, ELLA_ID, abs } from "@/lib/data";
-import { breadcrumbLd } from "@/lib/seo";
+import { SITE, SITE_URL, ellaLd, ELLA_ID, abs, categories } from "@/lib/data";
+import { breadcrumbLd, followNoun } from "@/lib/seo";
+import { postSnippet, walkThrough } from "@/lib/snippets";
 import { loadPosts, getPost, formatPostDate, postBanner } from "@/lib/blog";
 import BlogSubscribe from "@/components/BlogSubscribe";
 
@@ -19,11 +20,13 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { slug } = await params;
   const p = getPost(slug);
   if (!p) return {};
-  const description = p.excerpt;
-  const title = p.metaTitle
-    ? { absolute: p.metaTitle }
-    : p.title;
-  const socialTitle = p.metaTitle || `${p.title} – Ella – AI Talent Tracker`;
+  // Walk-through posts get a title built from the list they cover; every post gets a description of about 155 characters.
+  const w = walkThrough(p.slug);
+  const cat = w ? categories.find((c) => c.slug === w.list) : undefined;
+  const snip = postSnippet(p, cat?.name, cat ? followNoun(cat) : undefined);
+  const description = snip.description;
+  const title = snip.custom ? { absolute: snip.title } : p.title;
+  const socialTitle = snip.custom ? snip.title : `${p.title} – Ella – AI Talent Tracker`;
   return {
     title,
     description,
@@ -32,6 +35,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
       title: socialTitle,
       description,
       type: "article",
+      siteName: "Ella",
       url: abs(`/blog/${p.slug}`),
       publishedTime: p.date,
       modifiedTime: p.dateModified,
