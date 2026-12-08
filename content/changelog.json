@@ -18,9 +18,23 @@
           "type": "new",
           "title": "Share images for directory pages",
           "text": "Directory pages now have their own share image, styled like the dashed directory result in search. It shows the person's name, role and company on a plain background, with no Ella branding, so it reads as a record worth opening."
+        },
+        {
+          "type": "improved",
+          "title": "One subscribe heading everywhere",
+          "text": "Every email subscribe form now uses the same heading, “Show me who’s building AI”, whether it is on the subscribe page, a category page, Rising Stars, a list profile, a directory page or the blog. It replaces “Hear when a list changes”, “Follow the lists” and headings like “Follow Design” on category pages. On category pages, that category’s list is still preselected."
         }
       ],
-      "changes": [],
+      "changes": [
+        {
+          "type": "fixed",
+          "text": "On the Release notes changelog, each date now lines up with the first entry beside it on desktop."
+        },
+        {
+          "type": "improved",
+          "text": "Directory share images now break a long role after the comma that follows the title, so the list of areas stays together."
+        }
+      ],
       "deploys": 5
     },
     {
