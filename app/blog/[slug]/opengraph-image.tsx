@@ -11,7 +11,7 @@ export function generateStaticParams() {
 export default async function OG({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = getPost(slug);
-  if (!p) return card({ eyebrow: "Blog", title: "Notes on talent." });
+  if (!p) return card({ eyebrow: "Blog", title: "Thoughts & perspective" });
   return card({
     eyebrow: p.draft ? "Draft" : p.example ? "Example post" : "Blog",
     title: p.title,

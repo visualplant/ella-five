@@ -54,8 +54,8 @@ export default function Page() {
       <p className="eyebrow">
         Blog <span className="blog-rss">· <a href="/blog/feed.xml">RSS</a></span>
       </p>
-      <h1>Notes on talent</h1>
-      <p className="lede">Short observations from watching the lists — and from the people on them.</p>
+      <h1>Thoughts &amp; perspective</h1>
+      <p className="lede">Observations from the trenches to the heights of AI, SI and ASI.</p>
       {unpublished && (
         <p className="blog-example-note" role="note">
           {note}
