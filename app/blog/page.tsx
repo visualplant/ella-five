@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 
 export function generateMetadata(): Metadata {
   const title = "Blog";
-  const description = "Notes from Ella on the people and lists she keeps.";
+  const description = "Observations from the trenches to the heights of AI, SI and ASI.";
   const full = `${title} – Ella – AI Talent Tracker`;
   return {
     title,
@@ -33,7 +33,7 @@ export default function Page() {
       "@id": SITE + "/blog#blog",
       url: SITE + "/blog",
       name: "Ella’s blog",
-      description: "Notes from Ella on the people and lists she keeps.",
+      description: "Observations from the trenches to the heights of AI, SI and ASI.",
       inLanguage: "en",
       publisher: { "@id": ELLA_ID },
       isPartOf: { "@type": "WebSite", url: SITE + "/" },
@@ -54,7 +54,7 @@ export default function Page() {
       <p className="eyebrow">
         Blog <span className="blog-rss">· <a href="/blog/feed.xml">RSS</a></span>
       </p>
-      <h1>Thoughts &amp; perspective</h1>
+      <h1>Thoughts {"&\u00A0perspective"}</h1>
       <p className="lede">Observations from the trenches to the heights of AI, SI and ASI.</p>
       {unpublished && (
         <p className="blog-example-note" role="note">

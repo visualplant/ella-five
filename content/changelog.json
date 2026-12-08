@@ -2,6 +2,17 @@
   "since": "2026-10-20",
   "releases": [
     {
+      "date": "2026-12-08",
+      "highlights": [],
+      "changes": [
+        {
+          "type": "fixed",
+          "text": "On the blog page, the heading keeps “& perspective” together instead of breaking after the ampersand."
+        }
+      ],
+      "deploys": 1
+    },
+    {
       "date": "2026-12-07",
       "highlights": [
         {

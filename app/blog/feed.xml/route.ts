@@ -27,7 +27,7 @@ export function GET() {
     <title>Ella – blog</title>
     <link>${SITE}/blog</link>
     <atom:link href="${SITE}/blog/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Notes from Ella on the people and lists she keeps.</description>
+    <description>Observations from the trenches to the heights of AI, SI and ASI.</description>
     <language>en-us</language>
 ${last ? `    <lastBuildDate>${new Date(last.date + "T12:00:00Z").toUTCString()}</lastBuildDate>\n` : ""}${items.join("\n")}
   </channel>
