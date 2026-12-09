@@ -297,11 +297,6 @@ section.col:first-of-type { border-left: 0; padding-left: 0; } section.col:last-
 .about .back { font: 400 14px var(--sans-f); margin-top: 36px; }
 @media (max-width: 760px) { .about h2 { margin-top: 36px; } }
 
-/* Nav: 5x5 home link + thin rule separator */
-.nav-home { position: relative; }
-.nav-home > a::after { content: ""; position: absolute; right: -13px; top: 50%; width: 1px; height: 14px; transform: translateY(-50%); background: var(--mute); opacity: .55; }
-@media (max-width: 760px) { .nav-home > a::after { right: -8px; } }
-
 /* Column header arrow */
 .col h2 .h-link { position: relative; display: inline-block; }
 .col h2 .h-link:hover { color: inherit; }
@@ -1033,7 +1028,7 @@ h1.ar-week { margin: 0 0 14px; }
 .header-end > .nav-sub { font-size: 14px; line-height: normal; text-decoration: none; margin-left: 8px; }
 .header-end > .u-nav { margin-left: 8px; }
 @media (max-width: 860px) { .header-end > .nav-sub, .header-end > .u-nav { margin-left: -4px; } }
-/* Phones: two calm rows, so the header fits the screen. Row 1: Ella · search · Subscribe. Row 2: 5x5 | the five lists. */
+/* Phones: two calm rows, so the header fits the screen. Row 1: Ella · search · Subscribe. Row 2: the five lists. */
 @media (max-width: 700px) {
   .site-header { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; column-gap: 14px; row-gap: 14px; padding-bottom: 16px; }
   .site-header .header-end { display: contents; }
@@ -1043,7 +1038,6 @@ h1.ar-week { margin: 0 0 14px; }
   .site-header nav { grid-column: 1 / -1; grid-row: 2; min-width: 0; }
   .site-header nav ul { justify-content: space-between; gap: 0 10px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 6px 8px; margin: -6px -8px; }
   .site-header nav a { font-size: 13px; }
-  .site-header .nav-home > a { margin-right: 9px; } .site-header .nav-home > a::after { right: -9px; }
   .site-header nav[aria-label="Categories"] a::before { inset: -5px -6px; }
   .site-header nav ul::-webkit-scrollbar { display: none; }
   .site-header nav li { flex: none; }
@@ -1257,4 +1251,13 @@ button.cl-cell[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px
   .cl-rel { grid-template-columns: 1fr; gap: 10px; padding: 22px 0; }
   .cl-cal { grid-template-columns: 1fr; gap: 16px; }
   .cl-hl p, .cl-more { font-size: 16px; }
+}
+
+/* Phones: with "5x5" after Ella, the homepage title would ellipsize "– AI Talent Tracker" on narrow screens.
+   Let the tagline drop to its own line there (same italic style), so nothing is cut off. */
+@media (max-width: 413px) {
+  .b-head h1 span, .b-head .b-brand span { display: block; }
+  /* The title box stops short of the search icon (the link's hover pill reserves room on the right);
+     let the tagline use that room so "Tracker" isn't cut at 320px. */
+  .b-head h1, .b-head .b-brand { overflow: visible; }
 }

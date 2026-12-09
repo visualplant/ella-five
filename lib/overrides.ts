@@ -5,6 +5,7 @@
 import fs from "fs";
 import path from "path";
 import type { Person, Vertical } from "@/lib/verticals";
+import { normalizeVerticalSites } from "@/lib/personal-site";
 
 const DIR = path.join(process.cwd(), "content", "people");
 const WEEKLY_DIR = path.join(process.cwd(), "data", "weekly");
@@ -79,7 +80,7 @@ function existsInAnyWeek(key: string): boolean {
 }
 
 export function applyPeopleOverrides(v: Vertical, checkExists = true): Vertical {
-  if (!fs.existsSync(DIR)) return v;
+  if (!fs.existsSync(DIR)) return normalizeVerticalSites(v);
   for (const file of fs.readdirSync(DIR).filter((f) => f.endsWith(".md")).sort()) {
     const { key, o } = parse(file, fs.readFileSync(path.join(DIR, file), "utf8"));
     const hits = v.categories.flatMap((c) => c.people.filter((p) => slug(p.name) === key));
@@ -97,5 +98,5 @@ export function applyPeopleOverrides(v: Vertical, checkExists = true): Vertical 
       Object.assign(p, o, mergedSources ? { sources: mergedSources } : {});
     }
   }
-  return v;
+  return normalizeVerticalSites(v);
 }

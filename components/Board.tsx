@@ -24,9 +24,9 @@ export default function Board({ v, week }: { v: Vertical; week?: string }) {
         ...categories.map((c) => itemListLd(c, v, { listUrl: abs(`/archive/${week}`), listId: abs(`/archive/${week}`) + "#" + c.slug + "-list" })),
       ]) }} /> : <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />}
       <header className="b-head">
-        <Link href="/about" className="b-id" aria-label="Ella – AI Talent Tracker. What about me? About Ella">
+        <Link href="/about" className="b-id" aria-label="Ella 5x5 – AI Talent Tracker. What about me? About Ella">
           <img src="/ella.webp" alt="" width="44" height="44" className="avatar" />
-          {week ? <p className="b-brand">Ella <span>– AI Talent Tracker</span></p> : <h1>Ella <span>– AI Talent Tracker</span></h1>}
+          {week ? <p className="b-brand">Ella 5x5 <span>– AI Talent Tracker</span></p> : <h1>Ella 5x5 <span>– AI Talent Tracker</span></h1>}
           <span className="b-what" aria-hidden="true">What about me?</span>
         </Link>
         <div className="b-meta">

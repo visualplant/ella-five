@@ -40,7 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="header-end">
             <HeaderSearch variant="nav" />
             <nav aria-label="Categories">
-              <ul><li className="nav-home"><Link href="/" aria-label="5x5: all five lists">5x5</Link></li>{categories.map((c) => <li key={c.slug}><NavLink slug={c.slug} name={c.name} /></li>)}</ul>
+              <ul>{categories.map((c) => <li key={c.slug}><NavLink slug={c.slug} name={c.name} /></li>)}</ul>
             </nav>
             <HeaderSubscribe variant="nav" />
           </div>

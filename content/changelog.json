@@ -8,9 +8,17 @@
         {
           "type": "fixed",
           "text": "On the blog page, the heading keeps “& perspective” together instead of breaking after the ampersand."
+        },
+        {
+          "type": "fixed",
+          "text": "Profiles no longer show a LinkedIn page as a personal website; LinkedIn now appears with the other sources."
+        },
+        {
+          "type": "improved",
+          "text": "The site name at the top left now reads “Ella 5x5” on every page, and the “5x5” link is removed from the top-right navigation."
         }
       ],
-      "deploys": 1
+      "deploys": 2
     },
     {
       "date": "2026-12-07",
