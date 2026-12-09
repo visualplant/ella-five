@@ -1,8 +1,9 @@
 ---
-title: "A walk through the Design list, December 6"
+title: "shadcn, Karl Koch and the designers writing rules for agents"
+metaTitle: "shadcn, Karl Koch and the designers writing rules for agents"
 date: 2026-12-08
 category: Lists
-excerpt: "Five new names on the Design list, updated December 6: interface behaviors for agents, a router for design skills, patterns for judging model output, a design system packaged as a skill, and an AR try-on checked against your own face."
+excerpt: "Five new names on the Design list, updated December 6: shadcn, Karl Koch, Emily Campbell, Nikola Kostadinović and Alex Burdin. Between them: interface behaviors for agents, a router for design skills, patterns for judging model output, a design system packaged as a skill, and an AR try-on checked against your own face."
 slug: a-walk-through-the-design-list-2026-12-06
 related:
   - design

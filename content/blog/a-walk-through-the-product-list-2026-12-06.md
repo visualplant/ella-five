@@ -1,8 +1,9 @@
 ---
-title: "A walk through the Product list, December 6"
+title: "Jordan Singer, Andrew Ambrosino and the new surfaces for checking an agent's work"
+metaTitle: "Jordan Singer, Andrew Ambrosino and the new surfaces for checking an agent's work"
 date: 2026-12-09
 category: Lists
-excerpt: "Five new names on the Product list, updated December 6: a design canvas on top of a codebase, a desktop app for directing agents, an open platform for running them, a design agent on Figma's canvas, and an open-source plugin that lets an assistant finish a purchase."
+excerpt: "Five new names on the Product list, updated December 6: Jordan Singer, Andrew Ambrosino, AJ Asver, Rodrigo Davies and Agustín Armellini Fischer. Between them: a design canvas on top of a codebase, a desktop app for directing agents, an open platform for running them, a design agent on Figma's canvas, and an open-source plugin that lets an assistant finish a purchase."
 slug: a-walk-through-the-product-list-2026-12-06
 related:
   - product
