@@ -968,6 +968,11 @@ h1.ar-week { margin: 0 0 14px; }
 .col li[id] { scroll-margin-top: 66px; }
 .col li:target, .col li[data-target] { background: #fbfaf6; }
 @media (min-width: 701px) { .col li:target, .col li[data-target] { z-index: 5; } .col li:target::before, .col li[data-target]::before { content: ""; position: absolute; inset: -1px; border: 1px solid #2a2622; pointer-events: none; } }
+/* Deep link + intro: where the grid plays its intro sweep, the linked cell's highlight waits until the sweep lands on it (GridHover sets data-landed). */
+@media (min-width: 701px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cols:not([data-landed]) li:target:not([data-d="0"]), .cols:not([data-landed]) li[data-target]:not([data-d="0"]) { background: none; z-index: auto; }
+  .cols:not([data-landed]) li:target:not([data-d="0"])::before, .cols:not([data-landed]) li[data-target]:not([data-d="0"])::before { content: none; }
+}
 
 /* ---------- Ella 5x5 badge: profile embed + dialog ---------- */
 .bdg { margin-top: 28px; }
@@ -1260,4 +1265,17 @@ button.cl-cell[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px
   /* The title box stops short of the search icon (the link's hover pill reserves room on the right);
      let the tagline use that room so "Tracker" isn't cut at 320px. */
   .b-head h1, .b-head .b-brand { overflow: visible; }
+}
+
+/* Deep link: the linked cell's full selected state (highlight + signal line + arrow) stays pinned for the page view (GridHover data-keep),
+   also while the bullseye hover dims the other cells. Other cells keep their own normal hover. */
+.col li[data-keep] .sig, .col li[data-keep] .arr, .col li[data-keep] h3 .arr { opacity: 1; }
+.col li[data-keep] h3 .arr { transform: none; }
+.col li[data-keep] { background-color: #fbfaf6; }
+@media (min-width: 701px) {
+  .col li[data-keep] { z-index: 5; }
+  .col li[data-keep]::before { content: ""; position: absolute; inset: -1px; border: 1px solid #2a2622; pointer-events: none; opacity: 1; }
+  .cols[data-active] li[data-keep] { opacity: 1; }
+  html:not([data-grid="solid"]) .cols[data-active] li[data-keep] { background-image: none; }
+  html:not([data-grid="solid"]) .col li[data-keep]::after { opacity: 0; }
 }

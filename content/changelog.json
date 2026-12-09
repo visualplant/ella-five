@@ -2,6 +2,16 @@
   "since": "2026-10-20",
   "releases": [
     {
+      "date": "2026-12-09",
+      "changes": [
+        {
+          "type": "improved",
+          "text": "Links to a person on an archived week now play the grid's intro animation and finish on their cell, showing the same details as when hovering it."
+        }
+      ],
+      "deploys": 1
+    },
+    {
       "date": "2026-12-08",
       "highlights": [],
       "changes": [

@@ -71,7 +71,7 @@ export default function Board({ v, week }: { v: Vertical; week?: string }) {
           </section>
         ))}
       </div>
-      {!week && <GridHover />}
+      <GridHover introOnly={!!week} />
       <footer className="b-foot">
         <p className="f-note">Statuses come from public sources and describe roles, not availability.</p>
         <GitHubMark archive={hasArchive} />
