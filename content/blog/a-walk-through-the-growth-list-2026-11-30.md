@@ -1,5 +1,6 @@
 ---
-title: "A walk through the Growth list, November 30"
+title: "Kristin Fracchia, Achkan Chavoushi and the buyer that isn't human"
+metaTitle: "Kristin Fracchia, Achkan Chavoushi and the buyer that isn't human"
 date: 2026-12-03
 category: Lists
 excerpt: "Five new names on the Growth list, updated November 30: taking AI products to users, and, as Kristin Fracchia told TNW, selling to a second buyer that isn't human."

@@ -1,8 +1,9 @@
 ---
-title: "A walk through the Design list, November 23"
+title: "Katarina Batina, Geoff Barnes and design's busy mid-November"
+metaTitle: "Katarina Batina, Geoff Barnes and design's busy mid-November"
 date: 2026-11-23
 category: Lists
-excerpt: Five designers on this week’s board, in the order you will meet them, and a mid-November stretch when a lot of their work landed at once.
+excerpt: Five designers on the Design list, November 23, in the order you will meet them, and a mid-November stretch when a lot of their work landed at once.
 slug: a-walk-through-the-design-list-2026-11-23
 related:
   - design

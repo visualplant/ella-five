@@ -1,5 +1,6 @@
 ---
-title: "A walk through the Product list, November 30"
+title: "Chethan Shriyan, Pooja Shah and just enough agency to pay"
+metaTitle: "Chethan Shriyan, Pooja Shah and just enough agency to pay"
 date: 2026-12-02
 category: Lists
 excerpt: "Five new names on the Product list, updated November 30: the work now is giving agents just enough agency to pay or act — a checkout, a vault, a computer, a pull request — with a person still in the loop."

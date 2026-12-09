@@ -1,5 +1,6 @@
 ---
-title: "A walk through the Design list, November 30"
+title: "Pat Capulong, Sandeep Baskaran and designing agents with limits"
+metaTitle: "Pat Capulong, Sandeep Baskaran and designing agents with limits"
 date: 2026-11-30
 category: Lists
 excerpt: "Five new names on the Design list, updated November 30: agents that can hold money, edit a canvas, or fill a blank page — with a person still setting the limits."

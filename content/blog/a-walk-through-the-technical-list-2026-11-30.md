@@ -1,5 +1,6 @@
 ---
-title: "A walk through the Technical list, November 30"
+title: "Albert Alises Sorribas, Maosheng Guo and agents with guardrails"
+metaTitle: "Albert Alises Sorribas, Maosheng Guo and agents with guardrails"
 date: 2026-11-30
 category: Lists
 excerpt: "Five new names on the Technical list, updated November 30: agents that can browse, search, pay, remember a job, or open a pull request — with a person still setting the limits."

@@ -1,5 +1,6 @@
 ---
-title: "A walk through the Research list, November 30"
+title: "Nate Soares, Jasmine Shone and seeing inside the models"
+metaTitle: "Nate Soares, Jasmine Shone and seeing inside the models"
 date: 2026-12-04
 category: Lists
 excerpt: "Five new names on the Research list, updated November 30: looking inside models, and at how agents treat one another — with a person still deciding what the findings are for."
