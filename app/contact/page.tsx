@@ -48,7 +48,7 @@ export default function Page() {
       <p className="eyebrow">Contact</p>
       <div className="about-head">
         <img src="/ella.webp" alt="Ella, illustrated: glasses, black bob, mustard cardigan" width="72" height="72" className="avatar" />
-        <h1>Contact</h1>
+        <h1>Contact me</h1>
       </div>
       <div className="about-body">
         <p className="lede">{DESC}</p>

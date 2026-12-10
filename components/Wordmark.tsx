@@ -1,16 +1,19 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import LogoBack from "@/components/LogoBack";
 
-// Home and About: "Ella 5x5" goes home. Every other internal page: "Ella 5x5" goes to About, with the homepage's "What’s this?" hover.
+// The header "Ella 5x5" (every page except the home and archive boards). On the homepage it goes home.
+// On every internal page it gets a back arrow to its left, and the arrow and logo are one link home.
 export default function Wordmark() {
   const path = usePathname() || "/";
-  if (path === "/" || path === "/about") {
+  if (path === "/") {
     return <Link href="/" className="wordmark" aria-label="Ella 5x5 home">Ella 5x5</Link>;
   }
   return (
-    <Link href="/about" className="wordmark wm-about" aria-label="Ella 5x5. What’s this? About Ella">
-      Ella 5x5<span className="wm-what" aria-hidden="true">What’s this?</span>
+    <Link href="/" className="wordmark lb-link" aria-label="Ella home">
+      <LogoBack />
+      Ella 5x5
     </Link>
   );
 }

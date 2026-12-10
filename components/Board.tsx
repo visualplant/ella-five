@@ -11,6 +11,7 @@ import { weeks, weekLabel, archiveNeighbors } from "@/lib/weekly";
 import { profilePath } from "@/lib/people";
 import { breadcrumbLd } from "@/lib/seo";
 import PersonNav from "@/components/PersonNav";
+import LogoBack from "@/components/LogoBack";
 import { archiveSentence } from "@/lib/attribution";
 
 export default function Board({ v, week }: { v: Vertical; week?: string }) {
@@ -26,11 +27,19 @@ export default function Board({ v, week }: { v: Vertical; week?: string }) {
         ...categories.map((c) => itemListLd(c, v, { listUrl: abs(`/archive/${week}`), listId: abs(`/archive/${week}`) + "#" + c.slug + "-list", date: week, archived: true })),
       ]) }} /> : <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />}
       <header className="b-head">
-        <Link href="/about" className="b-id" aria-label="Ella 5x5 – AI Talent Tracker. What’s this? About Ella">
-          <img src="/ella.webp" alt="" width="44" height="44" className="avatar" />
-          {week ? <p className="b-brand">Ella 5x5 <span>– AI Talent Tracker</span></p> : <h1>Ella 5x5 <span>– AI Talent Tracker</span></h1>}
-          <span className="b-what" aria-hidden="true">What’s this?</span>
-        </Link>
+        {week ? (
+          <Link href="/" className="b-id lb-link lb-board" aria-label="Ella home">
+            <LogoBack />
+            <img src="/ella.webp" alt="" width="44" height="44" className="avatar" />
+            <p className="b-brand">Ella 5x5 <span>– AI Talent Tracker</span></p>
+          </Link>
+        ) : (
+          <Link href="/about" className="b-id" aria-label="Ella 5x5 – AI Talent Tracker. What’s this? About Ella">
+            <img src="/ella.webp" alt="" width="44" height="44" className="avatar" />
+            <h1>Ella 5x5 <span>– AI Talent Tracker</span></h1>
+            <span className="b-what" aria-hidden="true">What’s this?</span>
+          </Link>
+        )}
         <div className="b-meta">
           <HeaderSearch variant="board" />
           {!week && <p className="b-upd">Updated <time dateTime={data.updated}>{formatUpdated(v.updated)}</time></p>}

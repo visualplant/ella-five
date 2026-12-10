@@ -1290,3 +1290,29 @@ button.cl-cell[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px
 .pv-cite { margin: 0 0 8px; color: var(--soft); }
 .contact .contact-socials { list-style: none; padding-left: 0; }
 .contact .about-body h2 { margin-top: 32px; }
+
+/* Back arrow left of the "Ella 5x5" logo on internal pages. Absolutely positioned in the header's left
+   margin so the logo keeps its place. Where the left margin is too narrow for it, the link gets a left
+   margin that moves the arrow and logo together to the right, only there.
+   Hover/focus background: same 28px rounded square (radius 8, ink 7%) as the category arrows' ::before. */
+.lb-link { position: relative; }
+.lb-arrow { position: absolute; left: -36px; top: 50%; width: 28px; height: 28px; margin-top: -14px; display: grid; place-items: center; color: var(--soft); border-radius: 8px; transition: background-color .15s ease, color .15s ease; --lb-up: -3px; transform: translateY(var(--lb-up)); }
+.lb-arrow svg { display: block; width: 16px; height: 16px; position: relative; top: -1px; }
+.lb-link:hover .lb-arrow, .lb-link:focus-visible .lb-arrow { background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); }
+.lb-link:active .lb-arrow { background: color-mix(in srgb, var(--ink) 11%, transparent); }
+.lb-link:focus-visible { outline: none; }
+/* Header pages (.wrap padding 28px; 22px at <=760px): margin holds 28px arrow + 8px gap from 1116px up. */
+@media (max-width: 1115px) { .site-header .lb-arrow { left: -28px; } }
+@media (max-width: 760px) { .site-header .lb-link { margin-left: 6px; } .site-header .lb-arrow { left: -28px; } }
+/* Archive boards (gutter clamp(20px, 3vw, 44px); 20px at <=700px): margin holds it from 1200px up. */
+.lb-board { --lb-gap: 8px; }
+.lb-board .lb-arrow { left: -36px; }
+@media (max-width: 1199px) { .lb-board .lb-arrow { left: -30px; } }
+@media (max-width: 932px) { .lb-board { margin-left: 8px; } }
+@media (max-width: 700px) { .lb-board { margin-left: 10px; } }
+/* Vertical centring: move the arrow box up so its centre meets the midpoint of the wordmark's cap top and
+   baseline (pixel-scanned). Header wordmark 30px: 2.8px; archive board 22px: 2.9px; archive on phones, where
+   "– AI Talent Tracker" wraps under "Ella 5x5" and the link is taller: 11.5px. */
+.site-header .lb-arrow { --lb-up: -2.8px; }
+.lb-board .lb-arrow { --lb-up: -2.9px; }
+@media (max-width: 700px) { .lb-board .lb-arrow { --lb-up: -11.5px; } }

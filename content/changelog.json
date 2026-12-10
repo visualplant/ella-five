@@ -2,6 +2,16 @@
   "since": "2026-10-20",
   "releases": [
     {
+      "date": "2026-12-10",
+      "changes": [
+        {
+          "type": "improved",
+          "text": "On internal pages, the upper-left Ella 5x5 logo now has a quiet back arrow to its left that takes you home, and the “What’s this?” hover stays on the homepage only."
+        }
+      ],
+      "deploys": 1
+    },
+    {
       "date": "2026-12-09",
       "changes": [
         {
