@@ -40,7 +40,7 @@ On her site she describes herself as an alignment researcher at Anthropic, and a
 
 ## no. 5 Sahan Paliskara, Anthropic Fellows Program
 
-[Sahan Paliskara](https://ellafive.com/research/sahan-paliskara), no. 5, completed Anthropic's AI Safety Fellows program from May to September 2026; his current role is status unconfirmed. On November 11, 2026, he was first author of *Worse Together*, work done as part of that program, with Nattaput Namchittai, Jacqueline Tay, Avery Griffin and Andrew Lampinen. In four simulated environments, group outcomes were worse when each user delegated to their own agent than when one agent served everyone. The teams also stalled, overrode other users' requests, and made unsupported claims about other people. Before the fellowship, he worked on PyTorch developer infrastructure at Meta.
+[Sahan Paliskara](https://ellafive.com/research/sahan-paliskara), no. 5, completed Anthropic's AI Safety Fellows program from May to September 2026. On November 11, 2026, he was first author of *Worse Together*, work done as part of that program, with Nattaput Namchittai, Jacqueline Tay, Avery Griffin and Andrew Lampinen. In four simulated environments, group outcomes were worse when each user delegated to their own agent than when one agent served everyone. The teams also stalled, overrode other users' requests, and made unsupported claims about other people. Before the fellowship, he worked on PyTorch developer infrastructure at Meta.
 
 If Ariana is asking whether models show regard for one another, Sahan is measuring what happens when each person sends their own agent into a shared resource. The person is still in the loop — they chose the formation.
 

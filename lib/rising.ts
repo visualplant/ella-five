@@ -4,6 +4,7 @@ import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { people, type Entry } from "@/lib/people";
 import { pslug } from "@/lib/verticals";
 import { categories, host } from "@/lib/data";
+import { stripStatusUnconfirmed } from "@/lib/status-text";
 
 export type RisingPerson = {
   slug: string;
@@ -129,7 +130,12 @@ export function loadRising(): RisingData {
   // Never throw: a missing/unreadable file (e.g. not traced into a serverless
   // function) must not take down the root layout on dynamic pages like /confirm.
   try {
-    return JSON.parse(fs.readFileSync(RISING_FILE, "utf8")) as RisingData;
+    const data = JSON.parse(fs.readFileSync(RISING_FILE, "utf8")) as RisingData;
+    for (const p of data.people ?? []) for (const k of ["status", "short", "signal"] as const) {
+      const val = (p as unknown as Record<string, unknown>)[k];
+      if (typeof val === "string") (p as unknown as Record<string, unknown>)[k] = stripStatusUnconfirmed(val);
+    }
+    return data;
   } catch (err) {
     console.error("loadRising: could not read content/rising-stars.json", (err as NodeJS.ErrnoException)?.code || err);
     return { updated: "", blurb: "", people: [] };

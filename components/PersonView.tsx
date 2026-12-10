@@ -62,7 +62,7 @@ export default function PersonView({ v, c, p, appeared = [] }: { v: Vertical; c:
   const whyValue = p.why ? <>{p.why.split(/(\*\*[^*]+\*\*)/g).map((t, i) => /^\*\*[^*]+\*\*$/.test(t) ? <strong key={i}>{t.slice(2, -2)}</strong> : t)}</> : PREVIEW ? <span className="pv-phw" key="w">Ella’s blurb goes here (preview placeholder).</span> : null;
   const workedWith = p.workedWith?.length ? <span className="pv-ww" key="ww">{p.workedWith.map((w) => { const sub = [w.role, w.org].filter(Boolean).join(", "); return <span key={w.name}>{w.url ? <Ext href={w.url}>{w.name}</Ext> : w.name}{sub && <span className="pv-mute">, {sub}</span>}</span>; })}</span> : null;
   const roleValue = <>{p.role}<span className="pv-mute">, {p.org}</span></>;
-  const signalValue = <>{p.tag && <span className="pv-tag">{p.tag}</span>}{p.status}{p.verified && <> <VerifiedBadge how={p.verifiedHow} /></>}</>;
+  const signalValue = p.tag || p.status ? <>{p.tag && <span className="pv-tag">{p.tag}</span>}{p.status}</> : null;
   const vis = publicVisibility(pslug(p.name));
   const sourcesValue = (
     <ol className="pv-links" key="s">
@@ -90,7 +90,8 @@ export default function PersonView({ v, c, p, appeared = [] }: { v: Vertical; c:
   const frozenRows: [string, React.ReactNode][] = [["Known for", p.short]];
   if (whyValue) frozenRows.push(["Why chosen", whyValue]);
   if (workedWith) frozenRows.push(["Worked with", workedWith]);
-  frozenRows.push(["Role", roleValue], ["Signal", signalValue]);
+  frozenRows.push(["Role", roleValue]);
+  if (signalValue) frozenRows.push(["Signal", signalValue]);
   if (vis) frozenRows.push(["Visibility", <VisibilityMeter vis={vis} key="vis" />]);
   if (p.location) frozenRows.push(["Current location", p.location]);
   if (p.url) frozenRows.push(["Personal site", <Ext href={p.url} key="u">{host(p.url)}</Ext>]);
@@ -103,7 +104,8 @@ export default function PersonView({ v, c, p, appeared = [] }: { v: Vertical; c:
   const rows: Row[] = [{ label: "Known for", value: p.short }];
   if (whyValue) rows.push({ label: "Why chosen", value: whyValue, heading: true });
   if (workedWith) rows.push({ label: "Worked with", value: workedWith });
-  rows.push({ label: "Role", value: roleValue, heading: true }, { label: "Signal", value: signalValue });
+  rows.push({ label: "Role", value: roleValue, heading: true });
+  if (signalValue) rows.push({ label: "Signal", value: signalValue });
   if (vis) rows.push({ label: "Visibility", value: <VisibilityMeter vis={vis} key="vis" /> });
   if (p.location) rows.push({ label: "Current location", value: p.location });
   if (p.url) rows.push({ label: "Personal site", value: <Ext href={p.url} key="u">{host(p.url)}</Ext> });
@@ -163,6 +165,7 @@ export default function PersonView({ v, c, p, appeared = [] }: { v: Vertical; c:
       <div className="pv-main">
         <p className="pv-kick"><Link href={vpath(v, c.slug)} className="pv-cat"><CatIcon slug={c.slug} />{c.name}</Link><span className="pv-mute pv-no">No. {String(rank).padStart(2, "0")} of {String(c.people.length).padStart(2, "0")}</span>{c.people.length > 1 && <PersonNav prev={nb(-1)} next={nb(1)} />}</p>
         <h1 className="pv-name">{p.name}</h1>
+        {p.verified && <p className="pv-verified"><VerifiedBadge how={p.verifiedHow} /></p>}
         {(media || badge) && <div className="pv-mslot pv-desk">{media}{badge}</div>}
       </div>
       <div className="pv-side">

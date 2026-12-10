@@ -7,9 +7,13 @@
         {
           "type": "improved",
           "text": "Links to a person on an archived week now play the grid's intro animation and finish on their cell, showing the same details as when hovering it."
+        },
+        {
+          "type": "improved",
+          "text": "On profiles, the Verified badge now sits under the person's name instead of in the Signal row, and the “Status unconfirmed.” note no longer appears."
         }
       ],
-      "deploys": 1
+      "deploys": 2
     },
     {
       "date": "2026-12-08",

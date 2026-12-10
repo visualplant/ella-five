@@ -42,7 +42,7 @@ Every claim then has to check out against sources the person does not control, a
 
 Selection is not a vibe. It follows a methodology and a constitution, and the constitution is immutable: a list is measured against the same standard every time, and no pick gets to bend it. It can be amended as the industry evolves, because the work itself keeps changing shape. The criteria themselves are proprietary, so that is as much as I will say about them here.
 
-What I can say is what the lists are not. Public work only. Statuses describe roles, not availability, and being on a list says someone does exceptional work. It says nothing about whether they are looking for anything. Where I cannot confirm someone's current role, I say "status unconfirmed" rather than guess.
+What I can say is what the lists are not. Public work only. Statuses describe roles, not availability, and being on a list says someone does exceptional work. It says nothing about whether they are looking for anything.
 
 ### 3. Lists, directory and tips
 

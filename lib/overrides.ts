@@ -6,6 +6,7 @@ import fs from "fs";
 import path from "path";
 import type { Person, Vertical } from "@/lib/verticals";
 import { normalizeVerticalSites } from "@/lib/personal-site";
+import { stripStatusUnconfirmed } from "@/lib/status-text";
 
 const DIR = path.join(process.cwd(), "content", "people");
 const WEEKLY_DIR = path.join(process.cwd(), "data", "weekly");
@@ -80,7 +81,7 @@ function existsInAnyWeek(key: string): boolean {
 }
 
 export function applyPeopleOverrides(v: Vertical, checkExists = true): Vertical {
-  if (!fs.existsSync(DIR)) return normalizeVerticalSites(v);
+  if (!fs.existsSync(DIR)) return normalizeVerticalSites(stripUnconfirmedNotes(v));
   for (const file of fs.readdirSync(DIR).filter((f) => f.endsWith(".md")).sort()) {
     const { key, o } = parse(file, fs.readFileSync(path.join(DIR, file), "utf8"));
     const hits = v.categories.flatMap((c) => c.people.filter((p) => slug(p.name) === key));
@@ -98,5 +99,17 @@ export function applyPeopleOverrides(v: Vertical, checkExists = true): Vertical 
       Object.assign(p, o, mergedSources ? { sources: mergedSources } : {});
     }
   }
-  return normalizeVerticalSites(v);
+  return normalizeVerticalSites(stripUnconfirmedNotes(v));
+}
+
+// Runs after the content/people overrides so an override can't bring the note back.
+function stripUnconfirmedNotes(v: Vertical): Vertical {
+  const cats = v.categories as unknown as { people?: Person[]; alternates?: Person[] }[];
+  for (const c of cats) for (const p of [...(c.people ?? []), ...(c.alternates ?? [])]) {
+    for (const k of ["status", "short", "signal", "note"] as const) {
+      const val = (p as unknown as Record<string, unknown>)[k];
+      if (typeof val === "string") (p as unknown as Record<string, unknown>)[k] = stripStatusUnconfirmed(val);
+    }
+  }
+  return v;
 }

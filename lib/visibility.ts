@@ -3,6 +3,7 @@
 // it is not rendered on site pages. Signal scores and follower counts stay off the API.
 import fs from "node:fs";
 import path from "node:path";
+import { stripStatusUnconfirmed } from "@/lib/status-text";
 
 export const VISIBILITY_METHOD = "v1" as const;
 export const SIGNAL_KEYS = ["role", "press", "stage", "following", "peers"] as const;
@@ -405,7 +406,7 @@ function publicHistoryItem(e: VisibilityEntry): PublicVisibilityHistory {
     label: visibilityLabel(e.level),
     provisional: e.provisional === true,
     retroactive: e.retroactive === true,
-    note: typeof e.note === "string" && e.note.trim() ? e.note.trim() : null,
+    note: typeof e.note === "string" && stripStatusUnconfirmed(e.note.trim()) ? stripStatusUnconfirmed(e.note.trim()) : null,
     sources: (e.sources ?? []).map(sourceUrl).filter(Boolean),
   };
 }

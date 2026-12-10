@@ -1279,3 +1279,8 @@ button.cl-cell[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px
   html:not([data-grid="solid"]) .cols[data-active] li[data-keep] { background-image: none; }
   html:not([data-grid="solid"]) .col li[data-keep]::after { opacity: 0; }
 }
+
+/* Verified badge under the person's name on profile pages (left column, above the media). */
+.pv-verified { margin: -8px 0 20px; }
+.pv-verified .vb { margin-left: 0; }
+@media (max-width: 700px) { .pv-verified { margin: -8px 0 4px; } }

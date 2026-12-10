@@ -17,7 +17,7 @@ export default function PersonList({ c, v, headingLevel = 3 }: { c: Category; v?
             <H className="p-name">{v ? <Link href={ppath(v, c.slug, p.name)}>{p.name}</Link> : p.url ? <a href={p.url}>{p.name}</a> : p.name}
               {p.url && <span className="p-site">{host(p.url)}</span>}</H>
             <p className="p-role">{p.role}, <span>{p.org}</span></p>
-            <p className="p-status">{p.status}</p>
+            {p.status && <p className="p-status">{p.status}</p>}
             <p className="p-source">
               {sources[0] && <a href={sources[0]} rel="noopener nofollow">Source: {host(sources[0])}</a>}
               {sources.length > 1 && (
