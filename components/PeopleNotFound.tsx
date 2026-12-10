@@ -10,18 +10,30 @@ type Cat = { slug: string; name: string };
 export default function PeopleNotFound({ query, categories, tipped }: { query: string; categories: Cat[]; tipped?: string }) {
   const sender = useTipSender();
   const [another, setAnother] = useState(false);
+  // Set by "Send another tip": hides the PEOPLE overline and the searched-name h1, and empties the form.
+  const [cleared, setCleared] = useState(false);
   const [email, setEmail] = useState("");
   const formKey = `${foldName(query)}::${tipped || ""}`;
   useEffect(() => {
     // A new search or a fresh confirm link should not inherit "Send another tip".
     setAnother(false);
+    setCleared(false);
   }, [formKey]);
   const confirmed = Boolean(tipped) && !another;
   const initialDone = confirmed
     ? `Email confirmed — thank you. Ella will look into ${tipped}.`
     : null;
+  const heading = query || tipped || "";
   return (
-    <div className={`dir-empty${confirmed ? " dir-empty-confirmed" : ""}`}>
+    <>
+      {/* After "Send another tip" the PEOPLE overline and searched-name h1 are not rendered, so no empty gap is left. */}
+      {!cleared && (
+        <div className="dir-nf-head">
+          <p className="eyebrow">People</p>
+          <h1>{heading || "Find someone"}</h1>
+        </div>
+      )}
+    <div className={`dir-empty${confirmed ? " dir-empty-confirmed" : ""}${cleared ? " dir-empty-cleared" : ""}`}>
       <div className="dir-opts">
         <section className="dir-opt" aria-labelledby={confirmed ? undefined : "opt-suggest"}>
           {!confirmed && (
@@ -35,6 +47,7 @@ export default function PeopleNotFound({ query, categories, tipped }: { query: s
             {...sender}
             categories={categories}
             initialName={query}
+            clearOnReset
             idPrefix="nf-tip"
             source="people"
             query={query}
@@ -43,6 +56,9 @@ export default function PeopleNotFound({ query, categories, tipped }: { query: s
             onEmailChange={setEmail}
             onResetDone={() => {
               setAnother(true);
+              setCleared(true);
+              // The header above the columns is gone, so bring the page back to the top.
+              if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
               // Drop ?tipped= so a refresh shows the normal not-found page, not the thank-you.
               if (typeof window !== "undefined") {
                 const u = new URL(window.location.href);
@@ -56,9 +72,9 @@ export default function PeopleNotFound({ query, categories, tipped }: { query: s
         </section>
         {!confirmed && (
           <section className="dir-opt" aria-labelledby="opt-self">
-            <p className="eyebrow">Add yourself</p>
-            <h2 id="opt-self" className="dir-opt-h">Add yourself to the Directory</h2>
-            <p className="dir-p">Sign in with GitHub or LinkedIn to show it&apos;s you, then describe your work in your own words. Ella reviews every submission. A spot in the directory is not a place on the 5x5.</p>
+            <p className="eyebrow">Activate yourself</p>
+            <h2 id="opt-self" className="dir-opt-h">Activate yourself in the Directory</h2>
+            <p className="dir-p">Sign in with GitHub or LinkedIn to show it&apos;s you, then describe your work in your own words. Ella reviews every submission. A directory activation is not a place on the 5x5.</p>
             <p className="eyebrow dir-signin-label">Sign in with</p>
             <div className="dir-signin dir-signin-compact">
               <a className="dir-btn" href="/api/directory/claim/start?provider=github">GitHub</a>
@@ -69,5 +85,6 @@ export default function PeopleNotFound({ query, categories, tipped }: { query: s
         )}
       </div>
     </div>
+    </>
   );
 }

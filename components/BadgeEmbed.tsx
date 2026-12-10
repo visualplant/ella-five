@@ -6,7 +6,7 @@ import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from "@ui-sdk/react/segmented-control";
 // The whole Ella 5x5 badge UI in one file: the badge on a profile, its label, and the embed dialog.
 // All wording, formats, sizes and snippets come from lib/badge.ts (the one config file).
-import { BADGE_HEIGHT, BADGE_LABEL, BADGE_TEXT as T, BADGE_WIDTHS, badgeHtml, badgeLink, badgeMarkdown, badgePath, badgePngName, badgeSubtitle, badgeTitle, type BadgeAppearance, type BadgeTheme } from "@/lib/badge";
+import { BADGE_HEIGHT, BADGE_TEXT as T, BADGE_WIDTHS, badgeHtml, badgeLink, badgeMarkdown, badgePath, badgeLabel, badgePngName, badgeSubtitle, badgeTitle, type BadgeAppearance, type BadgeTheme } from "@/lib/badge";
 
 type Mode = "auto" | BadgeTheme;
 type Tab = "html" | "md" | "link";
@@ -42,11 +42,12 @@ function Code({ id, value, label }: { id: string; value: string; label: string }
 }
 
 /** Pass a person's appearances (any order); renders nothing when there are none. Newest is the default; 2+ shows a picker. */
-export default function BadgeEmbed({ appearances }: { appearances: BadgeAppearance[] }) {
-  return appearances.length ? <Badge input={appearances} /> : null;
+export default function BadgeEmbed({ appearances, personName }: { appearances: BadgeAppearance[]; personName?: string }) {
+  return appearances.length ? <Badge input={appearances} personName={personName} /> : null;
 }
 
-function Badge({ input }: { input: BadgeAppearance[] }) {
+function Badge({ input, personName }: { input: BadgeAppearance[]; personName?: string }) {
+  const label = badgeLabel(personName);
   const appearances = useMemo(() => [...input].sort((x, y) => y.week.localeCompare(x.week)), [input]);
   const [idx, setIdx] = useState(0);
   const [mode, setMode] = useState<Mode>("auto");
@@ -105,15 +106,15 @@ function Badge({ input }: { input: BadgeAppearance[] }) {
 
   return (
     <div className="bdg">
-      <p className="bdg-label" aria-hidden="true">{BADGE_LABEL}</p>
+      <p className="bdg-label" aria-hidden="true">{label}</p>
       <Dialog>
-        <DialogTrigger className="bdg-open" aria-label={`${badgeTitle(a)}. ${BADGE_LABEL}`}>
+        <DialogTrigger className="bdg-open" aria-label={`${badgeTitle(a)}. ${label}`}>
           {/* The site is light-only, so the badge on the page itself is always the light artwork. */}
           <BadgePicture a={a} mode="light" />
         </DialogTrigger>
         <DialogBackdrop className="bdg-back" />
         <DialogContent className="bdg-dlg" initialFocus={coarse ? "content" : () => document.getElementById(`${uid}-code-${tab}`)}>
-          <DialogTitle>{BADGE_LABEL}</DialogTitle>
+          <DialogTitle>{label}</DialogTitle>
           <DialogDescription className="bdg-desc">{desc}</DialogDescription>
           {appearances.length > 1 && (
             <p className="bdg-pick">

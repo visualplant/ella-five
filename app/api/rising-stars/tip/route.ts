@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { categories } from "@/lib/data";
 import { sendPeopleTipVerify, sendRisingVerify } from "@/lib/resend";
 import { recordTip } from "@/lib/dir/tips";
-import { isPlausibleName } from "@/lib/dir/text";
+import { cleanText, isPlausibleName, normalizeUrl } from "@/lib/dir/text";
 import { publicOrigin } from "@/lib/dir/oauth";
 import {
   buildSubscriberSession,
@@ -82,9 +82,20 @@ export async function POST(req: Request) {
     );
   }
 
+  // Same link rules as recordTip (cleanText + normalizeUrl), applied before any verify email goes out,
+  // so a link that the confirm step would reject is caught here. Bare domains like "jsn.io" are accepted.
+  const rawUrl = cleanText(b?.url, 300);
   let url: string | null = typeof b?.url === "string" && b.url.trim() ? b.url.trim() : null;
   if (url && !/^https?:\/\//i.test(url)) {
     url = `https://${url}`;
+  }
+  // People tips: store the link exactly as recordTip will normalize it at confirm time.
+  if (source === "people") url = rawUrl ? normalizeUrl(rawUrl) : null;
+  if (source === "people" && rawUrl && !url) {
+    return NextResponse.json(
+      { code: "INVALID_LINK", field: "url", message: "That link doesn't look right. Try a full link or a domain, like jsn.io." },
+      { status: 400 },
+    );
   }
 
   const category = typeof b?.category === "string" && validCats.has(b.category) ? b.category : null;

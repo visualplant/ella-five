@@ -93,7 +93,7 @@ function Main({ r, tipped }: { r: DirectoryLookup; tipped: string }) {
           <ul className="dir-links">{c.links.map((l) => <li key={l.url}><a href={l.url} rel="nofollow noopener" target="_blank">{l.label}</a></li>)}</ul>
         )}
         <p className="dir-fine"><Link href={suggestLink}>Suggest this person to Ella</Link></p>
-        <p className="dir-fine"><Link href={claimLink}>Is this you? Add yourself to the Directory.</Link></p>
+        <p className="dir-fine"><Link href={claimLink}>Is this you? Activate yourself in the Directory.</Link></p>
       </article>
     );
   }
@@ -123,8 +123,13 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
     : q.length >= 3 ? await directoryLookup(q, { suggest: sp.suggest === "1" }) : null;
   return (
     <section className="hero wrap compact dir">
-      <p className="eyebrow">People</p>
-      <h1>{r ? (r.main.kind === "structured" ? r.main.card.name : r.query) : "Find someone"}</h1>
+      {/* The not-found view renders its own PEOPLE overline and h1, so "Send another tip" can hide them. */}
+      {r?.main.kind !== "none" && (
+        <>
+          <p className="eyebrow">People</p>
+          <h1>{r ? (r.main.kind === "structured" ? r.main.card.name : r.query) : "Find someone"}</h1>
+        </>
+      )}
       {r?.main.kind !== "none" && r?.main.kind !== "structured" && (
         <form action="/people" className="sub-row dir-search" role="search">
           <input type="search" name="q" defaultValue={q} placeholder="Search people…" aria-label="Search people" minLength={3} maxLength={100} />

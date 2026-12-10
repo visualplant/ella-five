@@ -178,7 +178,11 @@ export async function sendPeopleTipVerify(opts: {
     },
     2,
   );
-  const confirm = `${base}/api/confirm?token=${token}`;
+  // tip=1 (and the name hint n) let /api/confirm show the tip-specific states, even when the token is invalid.
+  const hint = new URLSearchParams({ tip: "1" });
+  const tipName = (opts.tip.query || opts.tip.name || "").trim().slice(0, 80);
+  if (tipName) hint.set("n", tipName);
+  const confirm = `${base}/api/confirm?token=${token}&${hint.toString()}`;
   const subject = `Confirm your tip for Ella (${opts.tip.name})`;
   const actionLine = `confirm your tip (${opts.tip.name}) for Ella`;
   const ctaLabel = `Confirm tip for ${opts.tip.name}`;

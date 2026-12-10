@@ -81,6 +81,7 @@ export default function TipForm({
   onResetDone,
   preservedEmail,
   onEmailChange,
+  clearOnReset = false,
 }: {
   categories: Cat[];
   subscriber: SubscriberSession | null;
@@ -98,6 +99,8 @@ export default function TipForm({
   /** Optional email to restore across remounts (People not-found). Rising Stars omits this. */
   preservedEmail?: string;
   onEmailChange?: (email: string) => void;
+  /** "Send another tip" also empties name, link, discipline and why (People not-found). */
+  clearOnReset?: boolean;
 }) {
   const [tipName, setTipName] = useState(initialName);
   const [tipUrl, setTipUrl] = useState("");
@@ -184,6 +187,12 @@ export default function TipForm({
             onClick={() => {
               setState("idle");
               setMsg("");
+              if (clearOnReset) {
+                setTipName("");
+                setTipUrl("");
+                setTipCat("");
+                setTipNote("");
+              }
               onResetDone?.();
             }}
           >

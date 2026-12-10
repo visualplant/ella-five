@@ -13,6 +13,16 @@ const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://ellafive.com").replac
 /** Profile label above the badge. One constant so the wording can change in one place. */
 export const BADGE_LABEL = "Add this badge to your site";
 
+/** First name for the profile badge heading: the first whitespace-separated token of the display name, trimmed. */
+export function badgeFirstName(name?: string | null): string {
+  return (name ?? "").trim().split(/\s+/)[0] ?? "";
+}
+/** Profile badge heading: "Igor, add this badge to your site"; the original wording when there is no first name. */
+export function badgeLabel(name?: string | null): string {
+  const first = badgeFirstName(name);
+  return first ? `${first}, add this badge to your site` : BADGE_LABEL;
+}
+
 /** Every other piece of visible wording in the badge UI. */
 export const BADGE_TEXT = {
   themeGroup: "Badge theme",

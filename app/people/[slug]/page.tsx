@@ -110,7 +110,7 @@ export default async function Page({ params }: P) {
           {ctas ? (
             <div className="pv-dir-cta">
               <p><Link href={ctas.suggestHref}>Suggest this person to Ella</Link></p>
-              <p><Link href={ctas.claimHref}>Is this you? Add yourself to the Directory.</Link></p>
+              <p><Link href={ctas.claimHref}>Is this you? Activate yourself in the Directory.</Link></p>
             </div>
           ) : null}
           <ProfileSubscribe />

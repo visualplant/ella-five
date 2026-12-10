@@ -7,9 +7,21 @@
         {
           "type": "improved",
           "text": "On internal pages, the upper-left Ella 5x5 logo now has a quiet back arrow to its left that takes you home, and the “What’s this?” hover stays on the homepage only."
+        },
+        {
+          "type": "improved",
+          "text": "Profile badges now greet each person by first name: “Igor, add this badge to your site.”"
+        },
+        {
+          "type": "improved",
+          "text": "In people search, “Send another tip” now starts a clean form, and the Directory sign-up now reads “Activate yourself in the Directory.”"
+        },
+        {
+          "type": "fixed",
+          "text": "Tip confirmation links now show a clear tip-specific message if something goes wrong, and an unusable link is caught before the confirmation email goes out."
         }
       ],
-      "deploys": 1
+      "deploys": 2
     },
     {
       "date": "2026-12-09",

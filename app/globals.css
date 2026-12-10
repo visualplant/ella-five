@@ -1316,3 +1316,6 @@ button.cl-cell[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px
 .site-header .lb-arrow { --lb-up: -2.8px; }
 .lb-board .lb-arrow { --lb-up: -2.9px; }
 @media (max-width: 700px) { .lb-board .lb-arrow { --lb-up: -11.5px; } }
+/* People not-found after "Send another tip": the hero's own top padding sets the spacing under the site header, as on other pages. */
+.dir-empty-cleared>.dir-opts{margin-top:0}
+@media (max-width:900px){.dir-empty-cleared .dir-opt:first-child{margin-top:0}}

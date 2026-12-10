@@ -59,7 +59,7 @@ export default function PersonView({ v, c, p, appeared = [] }: { v: Vertical; c:
   const media = p.media ? <Media m={p.media} name={p.name} /> : null;
   // Ella 5x5 badge: automatic on every profile with at least one published list appearance (none otherwise).
   const badges = appearancesFor(pslug(p.name));
-  const badge = badges.length ? <BadgeEmbed appearances={badges} /> : null;
+  const badge = badges.length ? <BadgeEmbed appearances={badges} personName={p.name} /> : null;
   const whyValue = p.why ? <>{p.why.split(/(\*\*[^*]+\*\*)/g).map((t, i) => /^\*\*[^*]+\*\*$/.test(t) ? <strong key={i}>{t.slice(2, -2)}</strong> : t)}</> : PREVIEW ? <span className="pv-phw" key="w">Ella’s blurb goes here (preview placeholder).</span> : null;
   const workedWith = p.workedWith?.length ? <span className="pv-ww" key="ww">{p.workedWith.map((w) => { const sub = [w.role, w.org].filter(Boolean).join(", "); return <span key={w.name}>{w.url ? <Ext href={w.url}>{w.name}</Ext> : w.name}{sub && <span className="pv-mute">, {sub}</span>}</span>; })}</span> : null;
   const roleValue = <>{p.role}<span className="pv-mute">, {p.org}</span></>;
