@@ -106,7 +106,7 @@ function contact() {
   const socials = socialLinks().filter((l) => l.key !== "email").sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key));
   const label: Record<string, string> = { x: "@ellatracker", bluesky: "ellatracker.bsky.social", threads: "@ella5tracker", linkedin: "Ella Tracker" };
   return ok([`# Contact`, "", `For corrections, tips and press, write to Ella.`, "", `## Email`, "", `[${SOCIALS.email}](mailto:${SOCIALS.email})`, "",
-    `## Tips`, "", `To suggest someone, look them up in the people search (${abs("/people")}). A tip form appears if Ella does not have them yet, or through the Suggest this person to Ella link if they have a directory page.`, "",
+    `## Tips`, "", `To suggest a missing person, [look them up](${abs("/people")}) and send a tip.`, "",
     `## Elsewhere`, "", ...socials.map((l) => `- ${l.key === "linkedin" ? "LinkedIn" : l.key[0].toUpperCase() + l.key.slice(1)}: [${label[l.key] ?? l.label}](${l.href})`), ...footer()].join("\n"), abs("/contact"));
 }
 

@@ -17,7 +17,7 @@
           "text": "Lists and profiles now carry a plain sentence that AI assistants can quote, such as “Ella named Karl Koch no. 2 on its AI Design list on December 6, 2026,” and llms.txt, llms-full.txt and lists.json now give each person's Ella link and a suggested way to cite Ella. A new Contact page, ellafive.com/contact, lists Ella's email and socials, and is linked from the footer."
         }
       ],
-      "deploys": 3
+      "deploys": 4
     },
     {
       "date": "2026-12-08",

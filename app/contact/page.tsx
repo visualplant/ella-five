@@ -55,7 +55,7 @@ export default function Page() {
         <h2>Email</h2>
         <p><a href={`mailto:${SOCIALS.email}`}>{SOCIALS.email}</a></p>
         <h2>Tips</h2>
-        <p>To suggest someone, <Link href="/people">look them up</Link> in the people search. A tip form appears if Ella does not have them yet, or through the Suggest this person to Ella link if they have a directory page.</p>
+        <p>To suggest a missing person, <Link href="/people">look them up</Link> and send a tip.</p>
         <h2>Elsewhere</h2>
         <ul className="contact-socials">
           {socials.map((l) => <li key={l.key}><a href={l.href} rel="noopener me" target="_blank">{SOCIAL_TEXT[l.key] ?? l.label}</a></li>)}
