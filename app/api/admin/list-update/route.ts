@@ -12,6 +12,7 @@ import {
   type ListCategoryContent,
 } from "@/lib/list-update-email";
 import { resendFetch, sendListUpdateEmail, TOPICS } from "@/lib/resend";
+import { listUpdateUrls, pingIndexNow } from "@/lib/indexnow";
 
 // Admin-only: emails a list update, one email per subscriber, covering every
 // changed category they subscribe to. Guarded by LIST_UPDATE_ADMIN_TOKEN
@@ -410,7 +411,9 @@ export async function POST(req: Request) {
       }
       await sleep(SEND_GAP_MS);
     }
-    return json({ ...base, sent, failed: failures.length, failures }, failures.length && !sent ? 502 : 200);
+    // The real send is the "lists changed" moment: tell IndexNow. pingIndexNow is a no-op outside production.
+    const indexNow = await pingIndexNow(listUpdateUrls(changed, week || undefined));
+    return json({ ...base, sent, failed: failures.length, failures, indexNow }, failures.length && !sent ? 502 : 200);
   } catch (e) {
     return json({ error: e instanceof Error ? e.message : "Resend error" }, 502);
   }

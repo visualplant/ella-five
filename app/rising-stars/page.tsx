@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { abs, categories, formatUpdated } from "@/lib/data";
+import { abs, categories, formatUpdated, ELLA_ID, ellaLd } from "@/lib/data";
 import { getMergedVotes, loadRising } from "@/lib/rising";
 import CatIcon from "@/components/CatIcon";
 import RisingStarsView from "@/components/RisingStarsView";
@@ -29,6 +29,7 @@ export default function RisingStarsPage() {
     description: r.blurb,
     dateModified: r.updated,
     url: abs("/rising-stars"),
+    publisher: { "@id": ELLA_ID },
     numberOfItems: r.people.length,
     itemListElement: r.people.map((p, i) => ({
       "@type": "ListItem",
@@ -48,7 +49,7 @@ export default function RisingStarsPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([ld, ellaLd()]) }}
       />
       <section className="hero wrap compact cat-hero">
         <div className="cat-kick">

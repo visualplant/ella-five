@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { formatUpdated, itemListLd, SITE_URL, type Category } from "@/lib/data";
+import { formatUpdated, itemListLd, ellaLd, SITE_URL, type Category } from "@/lib/data";
 import { vpath, type Vertical } from "@/lib/verticals";
 import PersonList from "@/components/PersonList";
 import SubscribeForm from "@/components/SubscribeForm";
 import CatIcon from "@/components/CatIcon";
 import PersonNav from "@/components/PersonNav";
+import { listSentence } from "@/lib/attribution";
 import { alumniInCategory, breadcrumbLd, categoryH1, categoryIntro } from "@/lib/seo";
 
 export default function CategoryView({ v, c }: { v: Vertical; c: Category }) {
@@ -15,7 +16,7 @@ export default function CategoryView({ v, c }: { v: Vertical; c: Category }) {
   const alumni = alumniInCategory(c.slug);
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([itemListLd(c, v), crumbs]) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([itemListLd(c, v), crumbs, ellaLd()]) }} />
       <section className="hero wrap compact cat-hero">
         <div className="cat-kick">
           <p className="cat-title"><CatIcon slug={c.slug} />{c.name}</p>
@@ -25,7 +26,7 @@ export default function CategoryView({ v, c }: { v: Vertical; c: Category }) {
         <p className="lede">{intro || c.blurb}</p>
         <p className="updated">Last updated <time dateTime={data.updated}>{formatUpdated(v.updated)}</time></p>
       </section>
-      <section className="cat wrap solo"><PersonList c={c} v={v} headingLevel={2} /></section>
+      <section className="cat wrap solo"><PersonList c={c} v={v} headingLevel={2} /><p className="cite-line">{listSentence(v, c)}</p></section>
       {alumni.length > 0 && (
         <section className="cat-alumni wrap" aria-labelledby="cat-alumni-h">
           <h2 id="cat-alumni-h">{`Everyone Ella has featured in ${c.name}`}</h2>

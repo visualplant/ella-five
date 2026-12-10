@@ -1,6 +1,6 @@
 import Link from "next/link";
 import VerifiedBadge from "@/components/VerifiedBadge";
-import { abs, host, formatUpdated, SITE_URL, type Category, type Person } from "@/lib/data";
+import { abs, host, formatUpdated, SITE_URL, ELLA_ID, ellaLd, type Category, type Person } from "@/lib/data";
 import { groupSources } from "@/lib/sources";
 import { vpath, ppath, type Vertical } from "@/lib/verticals";
 import CatIcon from "@/components/CatIcon";
@@ -13,6 +13,7 @@ import { appearancesFor } from "@/lib/badge-data";
 import { profilePath } from "@/lib/people";
 import { listAppearancesFor } from "@/lib/appearances";
 import { pslug } from "@/lib/verticals";
+import { awardsFor, longDate, personSentence, placementsFor } from "@/lib/attribution";
 import { publicVisibility } from "@/lib/visibility";
 import "@/lib/public";
 import VisibilityMeter from "@/components/VisibilityMeter";
@@ -84,7 +85,11 @@ export default function PersonView({ v, c, p, appeared = [] }: { v: Vertical; c:
     </ol>
   );
   const listAppearances = listAppearancesFor(pslug(p.name));
-  const appearedValue = listAppearances.length ? <span className="pv-list" key="ap">{listAppearances.map((a) => <Link key={`${a.listSlug}-${a.date}`} href={a.href}><time dateTime={a.date}>{a.label}</time></Link>)}</span> : null;
+  const placements = frozen ? [] : placementsFor(pslug(p.name));
+  const citeLine = personSentence(p.name, placements);
+  const appearedLinks = listAppearances.length ? <span className="pv-list" key="ap">{listAppearances.map((a) => <Link key={`${a.listSlug}-${a.date}`} href={a.href}><time dateTime={a.date}>{a.label}</time></Link>)}</span> : null;
+  // Frozen rows keep the original links only; everyone else gets the attribution sentence above them.
+  const appearedValue = !frozen && citeLine ? <>{<p className="pv-cite" key="cite">{citeLine}</p>}{appearedLinks}</> : appearedLinks;
   const checked = p.updated || v.updated;
 
   const frozenRows: [string, React.ReactNode][] = [["Known for", p.short]];
@@ -128,11 +133,16 @@ export default function PersonView({ v, c, p, appeared = [] }: { v: Vertical; c:
   const pageUrl = abs(path);
   const id = personId(path);
   const sameAs = personSameAs(p);
-  const subjectOf = personSubjectOf(p);
+  // Ella's own list editions first, then the cited sources, so agents see where the placement came from.
+  const listWorks = [...new Map(placements.slice().reverse().map((pl) => [pl.url, { "@type": "CreativeWork" as const, name: `Ella's ${pl.list}, ${pl.current ? "updated" : "as published"} ${longDate(pl.date)}`, url: pl.url, datePublished: pl.date, publisher: { "@id": ELLA_ID } }])).values()];
+  const subjectOf = [...listWorks, ...personSubjectOf(p)];
+  const awards = awardsFor(placements.slice().reverse());
   const ld = frozen ? frozenLd : {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     url: pageUrl,
+    ...(citeLine ? { description: citeLine } : {}),
+    publisher: { "@id": ELLA_ID },
     ...(created ? { dateCreated: created } : {}),
     dateModified: p.updated || v.updated,
     mainEntity: {
@@ -146,6 +156,7 @@ export default function PersonView({ v, c, p, appeared = [] }: { v: Vertical; c:
       ...(p.workedWith?.length ? { colleague: p.workedWith.map((w) => ({ "@type": "Person", name: w.name, ...(w.url ? { url: w.url } : {}) })) } : {}),
       ...(p.location ? { homeLocation: { "@type": "Place", name: p.location } } : {}),
       ...(sameAs.length ? { sameAs } : {}),
+      ...(awards.length ? { award: awards } : {}),
       ...(subjectOf.length ? { subjectOf } : {}),
     },
   };
@@ -159,7 +170,7 @@ export default function PersonView({ v, c, p, appeared = [] }: { v: Vertical; c:
   const shareTitle = frozen ? `${p.name} – Ella` : personTitle(p);
 
   return <div className="pv-wrap wrap">
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs ? [ld, crumbs] : ld) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs ? [ld, crumbs, ellaLd()] : ld) }} />
     <article className="pv">
       <div className="pv-share-top"><ShareButton url={abs(path)} title={shareTitle} /></div>
       <div className="pv-main">

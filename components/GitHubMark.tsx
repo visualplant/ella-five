@@ -19,6 +19,7 @@ export default function GitHubMark({ archive = false }: { archive?: boolean }) {
         <a href="/rising-stars" className="f-arch">Rising stars</a>
         {archive && <a href="/archive" className="f-arch">Archive</a>}
         <a href="/release-notes" className="f-arch">Release notes</a>
+        <a href="/contact" className="f-arch">Contact</a>
         <a href="/privacy" className="f-arch">Privacy</a>
       </span>
       <span className="f-socials">

@@ -131,7 +131,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
           <button type="submit">Search</button>
         </form>
       )}
-      {!r && <p className="lede small">Everyone Ella has put on a list, this week or before, and her Rising Stars.</p>}
+      {!r && <p className="lede small">Everyone Ella has put on a list, her Rising Stars and the most prominent people in AI.</p>}
       {r && <Main r={r} tipped={tipped} />}
       {r && r.related.length > 0 && (
         <>

@@ -11,6 +11,7 @@ import { weeks, weekLabel, archiveNeighbors } from "@/lib/weekly";
 import { profilePath } from "@/lib/people";
 import { breadcrumbLd } from "@/lib/seo";
 import PersonNav from "@/components/PersonNav";
+import { archiveSentence } from "@/lib/attribution";
 
 export default function Board({ v, week }: { v: Vertical; week?: string }) {
   const hasArchive = weeks().length > 0;
@@ -21,7 +22,8 @@ export default function Board({ v, week }: { v: Vertical; week?: string }) {
       <script dangerouslySetInnerHTML={{ __html: `if(new URLSearchParams(location.search).get("grid")==="solid")document.documentElement.setAttribute("data-grid","solid")` }} />
       {week ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([
         breadcrumbLd([{ name: "Home", url: SITE_URL }, { name: "Archive", url: abs("/archive") }, { name: weekLabel(week) }]),
-        ...categories.map((c) => itemListLd(c, v, { listUrl: abs(`/archive/${week}`), listId: abs(`/archive/${week}`) + "#" + c.slug + "-list" })),
+        ellaLd(),
+        ...categories.map((c) => itemListLd(c, v, { listUrl: abs(`/archive/${week}`), listId: abs(`/archive/${week}`) + "#" + c.slug + "-list", date: week, archived: true })),
       ]) }} /> : <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />}
       <header className="b-head">
         <Link href="/about" className="b-id" aria-label="Ella 5x5 – AI Talent Tracker. What about me? About Ella">
@@ -73,7 +75,7 @@ export default function Board({ v, week }: { v: Vertical; week?: string }) {
       </div>
       <GridHover introOnly={!!week} />
       <footer className="b-foot">
-        <p className="f-note">Statuses come from public sources and describe roles, not availability.</p>
+        <p className="f-note">{week && <span className="f-cite">{archiveSentence(v, week)} </span>}Statuses come from public sources and describe roles, not availability.</p>
         <GitHubMark archive={hasArchive} />
       </footer>
     </div>

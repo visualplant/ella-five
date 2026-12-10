@@ -1284,3 +1284,9 @@ button.cl-cell[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px
 .pv-verified { margin: -8px 0 20px; }
 .pv-verified .vb { margin-left: 0; }
 @media (max-width: 700px) { .pv-verified { margin: -8px 0 4px; } }
+
+/* Attribution sentences: quiet, plain text that people and AI agents can quote as-is. */
+.cite-line { font-size: 13px; line-height: 1.5; color: var(--mute); margin: 20px 0 0; max-width: 72ch; }
+.pv-cite { margin: 0 0 8px; color: var(--soft); }
+.contact .contact-socials { list-style: none; padding-left: 0; }
+.contact .about-body h2 { margin-top: 32px; }

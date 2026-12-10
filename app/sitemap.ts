@@ -18,6 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ;
   out.push({ url: abs("/subscribe"), lastModified: new Date(verticals[0].updated), changeFrequency: "monthly", priority: 0.3 });
   out.push({ url: abs("/about"), lastModified: new Date(verticals[0].updated), changeFrequency: "monthly", priority: 0.4 });
+  out.push({ url: abs("/contact"), lastModified: new Date(verticals[0].updated), changeFrequency: "yearly", priority: 0.3 });
   out.push({ url: abs("/privacy"), lastModified: new Date(verticals[0].updated), changeFrequency: "yearly", priority: 0.3 });
   out.push({ url: abs("/rising-stars"), lastModified: new Date(verticals[0].updated), changeFrequency: "weekly", priority: 0.5 });
   out.push({ url: abs("/developers"), lastModified: new Date(verticals[0].updated), changeFrequency: "monthly", priority: 0.3 });

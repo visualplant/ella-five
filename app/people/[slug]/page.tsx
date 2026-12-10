@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import ShareButton from "@/components/ShareButton";
-import { abs } from "@/lib/data";
+import { abs, ellaLd, ELLA_ID } from "@/lib/data";
 import { people } from "@/lib/people";
 import { loadRising } from "@/lib/rising";
 import { publishedDirectoryPerson } from "@/lib/dir/people-db";
@@ -58,8 +58,29 @@ export default async function Page({ params }: P) {
   // These two links are only for people who have never been on a list or Rising Stars.
   const showCtas = !isListedOrRising(person.slug, person.name, people(), loadRising().people);
   const ctas = showCtas ? directoryPersonCtas(person.name) : null;
+  // Structured data only reaches this point for published (indexable) records; everything else 404s above.
+  // Only public fields: name, role, org, overview and the public links shown on the page.
+  const pageUrl = abs(`/people/${person.slug}`);
+  const links = [...new Set(person.sections.flatMap((s) => s.links.map((l) => l.url)).filter((u) => /^https?:\/\//.test(u)))];
+  const ld = [{
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: pageUrl,
+    publisher: { "@id": ELLA_ID },
+    isPartOf: { "@type": "CollectionPage", name: "Ella Directory", url: abs("/people") },
+    mainEntity: {
+      "@type": "Person",
+      "@id": pageUrl + "#person",
+      name: person.name,
+      ...(person.roleLine ? { jobTitle: person.roleLine } : {}),
+      ...(person.org ? { worksFor: { "@type": "Organization", name: person.org } } : {}),
+      ...(person.overview ? { description: person.overview } : {}),
+      ...(links.length ? { subjectOf: links.map((url) => ({ "@type": "CreativeWork", url })) } : {}),
+    },
+  }, ellaLd()];
   return (
     <div className="pv-wrap wrap">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <article className="pv pv-dir pv-dir-lite">
         <div className="pv-share-top">
           <ShareButton url={abs(`/people/${person.slug}`)} title={`${person.name} – Ella`} />

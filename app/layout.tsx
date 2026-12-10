@@ -32,6 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
           <link rel="alternate" type="application/rss+xml" title="Ella – archived lists" href="/feed.xml" />
           <link rel="alternate" type="application/rss+xml" title="Ella – blog" href="/blog/feed.xml" />
+          <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
         </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>

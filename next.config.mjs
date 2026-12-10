@@ -10,6 +10,21 @@ export default {
   // Share images (opengraph-image routes) are for social cards, not search results. noindex keeps them
   // out of Search Console's "Crawled - currently not indexed" report; social scrapers ignore it.
   async headers() { return [{ source: "/opengraph-image", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }, { source: "/:path*/opengraph-image", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }, { source: "/api/v1/:path*", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }, { key: "Access-Control-Allow-Methods", value: "GET, HEAD, OPTIONS" }, { key: "Access-Control-Allow-Headers", value: "Authorization, Content-Type" }] }]; },
+  // Markdown for AI agents (app/md): only when the request asks for text/markdown, or for a ".md" URL.
+  // Browsers never send that Accept value, so HTML pages and their caching are unchanged. Pages without a
+  // markdown version (directory, forms, API, files) are excluded and keep serving their normal response.
+  async rewrites() {
+    const md = [{ type: "header", key: "accept", value: "(.*)text/markdown(.*)" }];
+    const skip = "(?!api/|_next/|md(?:/|$)|people(?:/|$)|claim|confirm|unsubscribe|subscribe|developers|privacy|release-notes|badge|b(?:/|$)|search)(?!.*opengraph-image)(?!.*\\.[A-Za-z0-9]+$)";
+    return {
+      beforeFiles: [
+        { source: "/", has: md, destination: "/md" },
+        { source: `/:path(${skip}.+)`, has: md, destination: "/md/:path" },
+        { source: "/index.md", destination: "/md" },
+        { source: "/:path((?!api/|_next/|md/).+)\\.md", destination: "/md/:path" },
+      ],
+    };
+  },
   async redirects() {
     return [
       { source: "/ai", destination: "/", permanent: true },
