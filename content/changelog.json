@@ -11,9 +11,13 @@
         {
           "type": "improved",
           "text": "A security audit revealed opportunities for improvements to Ella's database operations. 5 security updates were implemented. No prior compromises were detected."
+        },
+        {
+          "type": "improved",
+          "text": "In release notes, the By day view now shows every change for the selected day, and you can page back and forward through the calendar and weekly chart."
         }
       ],
-      "deploys": 1
+      "deploys": 2
     },
     {
       "date": "2026-12-10",

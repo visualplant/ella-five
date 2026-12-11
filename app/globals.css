@@ -1219,18 +1219,27 @@ h1.ar-week { margin: 0 0 14px; }
 .cl-map .cl-scroll { margin-bottom: 0; overflow-x: auto; }
 .cl-scroll { overflow-x: auto; padding-bottom: 6px; margin-bottom: 24px; }
 .cl-scroll svg { display: block; }
-.cl-grid { display: grid; grid-template-columns: 32px repeat(var(--weeks), 20px); grid-auto-rows: 20px; gap: 5px; width: max-content; padding: 4px 22px 8px 4px; }
+.changelog { --cl-cell: 20px; --cl-gap: 5px; }
+.cl-grid { display: grid; grid-template-columns: 32px repeat(var(--weeks), var(--cl-cell)); grid-auto-rows: var(--cl-cell); gap: var(--cl-gap); width: max-content; padding: 4px 22px 8px 4px; }
 .cl-row { display: contents; }
 .cl-month { white-space: nowrap; align-self: end; overflow: visible; }
 .cl-dow { align-self: center; }
-.cl-cell { display: block; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 4px; box-sizing: border-box; }
+.cl-cell { display: block; width: var(--cl-cell); height: var(--cl-cell); padding: 0; border: 0; border-radius: 4px; box-sizing: border-box; }
 button.cl-cell { cursor: pointer; transition: box-shadow .15s ease; }
 button.cl-cell:hover, button.cl-cell:focus-visible { opacity: 1; outline: none; box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--ink); }
 button.cl-cell[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--ink); }
 .cl-none { background: none; }
 .cl-day { margin: 0; padding: 18px 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; min-height: 120px; min-width: 0; }
 .cl-day h3 { margin: 0 0 14px; }
-.cl-more { margin: 2px 0 0; padding-left: calc(var(--cl-lab) + var(--cl-gutter)); font-size: 14px; color: var(--soft); }
+.cl-day .cl-body { gap: 18px; }
+/* Quarter pager: quiet chevrons around a range label, above the calendar and the weekly bars. */
+.cl-nav { display: flex; align-items: center; gap: 4px; margin: 0 0 6px -6px; }
+.cl-range { font: 500 12px/1.3 var(--sans-f); letter-spacing: .08em; text-transform: uppercase; color: var(--soft); min-width: 9.5em; text-align: center; font-variant-numeric: tabular-nums; }
+.cl-nav-btn { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--soft); cursor: pointer; }
+.cl-nav-btn:hover:not(:disabled), .cl-nav-btn:focus-visible { color: var(--ink); opacity: 1; }
+.cl-nav-btn:focus-visible { outline: 1px solid var(--ink); outline-offset: 1px; }
+.cl-nav-btn:disabled { opacity: .3; cursor: default; }
+@media (min-width: 701px) { .cl-map { min-width: calc(58px + var(--cl-maxw, 1) * (var(--cl-cell) + var(--cl-gap))); } }
 .cl-ax { font: 400 11px var(--sans-f); fill: var(--mute); color: var(--mute); }
 .cl-num { font: 500 11px var(--sans-f); fill: var(--soft); }
 .cl-l0 { fill: var(--paper); stroke: var(--line); background: var(--paper); border: 1px solid var(--line); }
@@ -1255,7 +1264,11 @@ button.cl-cell[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px
 @media (max-width: 700px) {
   .cl-rel { grid-template-columns: 1fr; gap: 10px; padding: 22px 0; }
   .cl-cal { grid-template-columns: 1fr; gap: 16px; }
-  .cl-hl p, .cl-more { font-size: 16px; }
+  .cl-hl p { font-size: 16px; }
+}
+@media (max-width: 480px) {
+  .changelog { --cl-cell: 16px; --cl-gap: 4px; }
+  .cl-range { min-width: 8.5em; }
 }
 
 /* Phones: with "5x5" after Ella, the homepage title would ellipsize "– AI Talent Tracker" on narrow screens.

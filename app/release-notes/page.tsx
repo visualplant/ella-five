@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { SITE, ellaLd, ELLA_ID, abs } from "@/lib/data";
 import { ROOT_OG_IMAGE, breadcrumbLd } from "@/lib/seo";
-import { loadChangelog, sortedChanges, calendar, stats, formatDay, TYPE_LABEL, CHANGE_TYPES, type WeekCol } from "@/lib/changelog";
+import { loadChangelog, sortedChanges, calendar, stats, TYPE_LABEL } from "@/lib/changelog";
 import { formatShort } from "@/lib/changelog-format";
 import ChangelogView from "@/components/ChangelogView";
 import ChangelogHeatmap from "@/components/ChangelogHeatmap";
+import ChangelogWeeks from "@/components/ChangelogWeeks";
 
 export const dynamic = "force-static";
 
@@ -26,43 +27,6 @@ function todayPT() {
 }
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-
-function WeekBars({ weeks }: { weeks: WeekCol[] }) {
-  const max = Math.max(1, ...weeks.map((w) => w.total));
-  const n = Math.max(weeks.length, 1);
-  const H = 160, B = 28, Tp = 22, PAD = 36, SLOT = 100, BAR = 58;
-  const width = PAD * 2 + n * SLOT;
-  const height = H + B + Tp;
-  return (
-    <div className="cl-week">
-      <svg className="cl-bars" viewBox={`0 0 ${width} ${height}`} style={{ aspectRatio: `${width} / ${height}` }} preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-        {weeks.map((wk, i) => {
-          const x = PAD + i * SLOT + (SLOT - BAR) / 2;
-          let y = Tp + H;
-          return (
-            <g key={wk.start}>
-              {CHANGE_TYPES.map((t) => {
-                const hh = (wk.byType[t] / max) * H;
-                y -= hh;
-                return hh > 0 && <rect key={t} x={x} y={y} width={BAR} height={hh} className={`cl-t-${t}`} />;
-              })}
-              <text x={x + BAR / 2} y={Tp + H - (wk.total / max) * H - 6} textAnchor="middle" className="cl-num">{wk.total || ""}</text>
-              <text x={x + BAR / 2} y={Tp + H + 18} textAnchor="middle" className="cl-ax">{formatDay(wk.start, { month: "short", day: "numeric" })}</text>
-            </g>
-          );
-        })}
-      </svg>
-      <ul className="cl-legend" aria-hidden="true">
-        {CHANGE_TYPES.map((t) => <li key={t}><span className={`cl-sw cl-t-${t}`} />{TYPE_LABEL[t]}</li>)}
-      </ul>
-      <table className="sr-only">
-        <caption>Changes per week</caption>
-        <thead><tr><th scope="col">Week of</th><th scope="col">Total</th>{CHANGE_TYPES.map((t) => <th key={t} scope="col">{TYPE_LABEL[t]}</th>)}</tr></thead>
-        <tbody>{weeks.map((wk) => <tr key={wk.start}><th scope="row">{formatDay(wk.start)}</th><td>{wk.total}</td>{CHANGE_TYPES.map((t) => <td key={t}>{wk.byType[t]}</td>)}</tr>)}</tbody>
-      </table>
-    </div>
-  );
-}
 
 export default function Page() {
   const c = loadChangelog();
@@ -104,7 +68,7 @@ export default function Page() {
   );
   const byWeek = (
     <div className="cl-visual">
-      <WeekBars weeks={weeks} />
+      <ChangelogWeeks weeks={weeks} />
     </div>
   );
   return (

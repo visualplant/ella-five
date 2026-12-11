@@ -87,7 +87,7 @@ const ms = (d: string) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(
 const iso = (t: number) => new Date(t).toISOString().slice(0, 10);
 const DAY = 86400000;
 
-export type DayCell = { date: string; count: number; byType: Record<ChangeType, number>; highlights: Highlight[]; minor: number };
+export type DayCell = { date: string; count: number; byType: Record<ChangeType, number>; highlights: Highlight[]; minor: number; changes: ChangeEntry[] };
 export type WeekCol = { start: string; days: (DayCell | null)[]; total: number; byType: Record<ChangeType, number> };
 
 function zero(): Record<ChangeType, number> { return { new: 0, improved: 0, fixed: 0 }; }
@@ -105,7 +105,7 @@ export function calendar(c: Changelog, today: string): WeekCol[] {
       if (t < start || t > end) { col.days.push(null); continue; }
       const r = by.get(iso(t));
       const items = r ? releaseItems(r) : [];
-      const cell: DayCell = { date: iso(t), count: items.length, byType: zero(), highlights: r?.highlights ?? [], minor: r?.changes?.length ?? 0 };
+      const cell: DayCell = { date: iso(t), count: items.length, byType: zero(), highlights: r?.highlights ?? [], minor: r?.changes?.length ?? 0, changes: r ? sortedChanges(r) : [] };
       for (const e of items) { cell.byType[e.type]++; col.byType[e.type]++; }
       col.total += cell.count;
       col.days.push(cell);
