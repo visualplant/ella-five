@@ -7,6 +7,10 @@
         {
           "type": "improved",
           "text": "Search was improved to incorporate the SMART stop-word list, with an Ella-specific list of extra words to ignore or add, such as “led” and “lead”, and exceptions to keep, such as “per” for Perplexity."
+        },
+        {
+          "type": "improved",
+          "text": "A security audit revealed opportunities for improvements to Ella's database operations. 5 security updates were implemented. No prior compromises were detected."
         }
       ],
       "deploys": 1
