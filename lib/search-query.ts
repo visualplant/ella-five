@@ -1,3 +1,5 @@
+import { isStopword } from "@/lib/search/stopwords";
+
 export const MIN_QUERY = 3;
 
 export function isSearchReady(value: string, min = MIN_QUERY): boolean {
@@ -40,15 +42,12 @@ export function wordsOf(s: string): string[] {
   return f ? f.split(" ") : [];
 }
 
-// Function words that never count as a match in description text.
-const STOPWORDS = new Set((
-  "a about after all also an and any are as at be because been but by can could did do does for from had has have he her his how i if in into is it its just like may more most my no not of on one or our out over she so some such than that the their them then there these they this to up us was we were what when which who why will with would you your"
-).split(" "));
+// Function words that never count as a match. The one list lives in lib/search/stopwords.ts.
 const MIN_PROSE_TOKEN = 3;
 
 /** A query token that can count as a whole-word match inside description text. */
 export function isOperativeToken(t: string): boolean {
-  return t.length >= MIN_PROSE_TOKEN && !STOPWORDS.has(t);
+  return t.length >= MIN_PROSE_TOKEN && !isStopword(t);
 }
 
 const startsWord = (words: string[], tok: string) => words.some((w) => w.startsWith(tok));
@@ -70,12 +69,29 @@ export type RankFields = { name: string; org?: string | null; role?: string | nu
 export function rankMatch(item: RankFields, query: string, opts: { categories?: boolean } = {}): number | null {
   if (!isSearchReady(query)) return null;
   const q = foldText(query);
-  const qt = q ? q.split(" ") : [];
-  if (!qt.length) return null;
+  const all = q ? q.split(" ") : [];
+  if (!all.length) return null;
   const name = foldText(item.name);
-  if (name === q) return 0;
   const nameWords = name ? name.split(" ") : [];
+  // A stopword ("and", "the", ...) only counts when it starts a longer word of the person's NAME,
+  // so "and" finds Andrew but never "Co-founder and CEO" or a name word that is exactly "and".
+  const stopInName = (t: string) => nameWords.some((w) => w.length > t.length && w.startsWith(t));
+  // A one-character token ("x", "e") gets the same treatment: it only counts as the start of a longer
+  // name word, never against organisation, role or category text, so "de x" no longer finds a role
+  // that says "X". Two-character tokens such as "ai" and "ml" are untouched.
+  const lowMeaning = (t: string) => isStopword(t) || t.length === 1;
+  // Query made only of stopwords: just those name-prefix matches, with normal prefix scoring.
+  if (all.every(lowMeaning)) {
+    if (!all.every(stopInName)) return null;
+    return name.startsWith(all.join(" ")) ? 1 : 2;
+  }
+  // In a longer query, stopwords are ignored unless they prefix a longer name word; either way they
+  // never match organisation, role or category text. So "Igor and" still matches on "Igor".
+  const qt = all.filter((t) => !lowMeaning(t) || stopInName(t));
+  if (name === q) return 0;
   if (name.startsWith(q)) return 1;
+  // Leading-prefix match on the meaningful words, so "Igor and" still finds Igor while typing.
+  if (qt.length < all.length && name.startsWith(qt.join(" "))) return 1;
   if (prefixMatches(nameWords, qt)) return 2;
   const org = foldText(item.org ?? "");
   const orgWords = org ? org.split(" ") : [];
