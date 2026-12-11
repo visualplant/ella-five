@@ -5,8 +5,8 @@
       "date": "2026-12-11",
       "changes": [
         {
-          "type": "fixed",
-          "text": "Search no longer returns results for common filler words like “and”, “the” or “plus”, while names that start with them, like Andrew, still show up."
+          "type": "improved",
+          "text": "Search was improved to incorporate the SMART stop-word list, with an Ella-specific list of extra words to ignore or add, such as “led” and “lead”, and exceptions to keep, such as “per” for Perplexity."
         }
       ],
       "deploys": 1
