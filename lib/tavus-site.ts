@@ -21,7 +21,7 @@ export function loadEllaCatalog(): EllaCatalog {
     .filter((p) => !seen.has(p.slug))
     .map((p) => ({
       slug: p.slug,
-      href: `/rising-stars#${p.slug}`,
+      href: `/people/${p.slug}`,
       category: "rising-stars",
       categoryName: categoryName(p.category) || "Rising Stars",
       name: p.name,

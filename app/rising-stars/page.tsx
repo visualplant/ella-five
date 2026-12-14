@@ -4,6 +4,7 @@ import { abs, categories, formatUpdated, ELLA_ID, ellaLd } from "@/lib/data";
 import { getMergedVotes, loadRising } from "@/lib/rising";
 import CatIcon from "@/components/CatIcon";
 import RisingStarsView from "@/components/RisingStarsView";
+import { risingProfileHref } from "@/lib/rising-profile";
 import SubscribeForm from "@/components/SubscribeForm";
 
 export function generateMetadata(): Metadata {
@@ -68,6 +69,7 @@ export default function RisingStarsPage() {
         people={r.people}
         categories={categories.map(({ slug, name }) => ({ slug, name }))}
         initialVotes={initialVotes}
+        profileHrefs={Object.fromEntries(r.people.map((p) => [p.slug, risingProfileHref(p.slug)]))}
       />
 
       <nav className="pv-back cat-next wrap" aria-label="Back to grid">

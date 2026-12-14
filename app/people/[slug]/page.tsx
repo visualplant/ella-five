@@ -5,6 +5,8 @@ import ShareButton from "@/components/ShareButton";
 import { abs, ellaLd, ELLA_ID } from "@/lib/data";
 import { people } from "@/lib/people";
 import { loadRising } from "@/lib/rising";
+import { risingOnlyPerson } from "@/lib/rising-profile";
+import RisingProfileView from "@/components/RisingProfileView";
 import { publishedDirectoryPerson } from "@/lib/dir/people-db";
 import { directoryPersonCtas, isListedOrRising } from "@/lib/search-query";
 import { directorySnippet } from "@/lib/snippets";
@@ -22,6 +24,22 @@ const NOINDEX = { index: false, follow: false } as const;
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { slug } = await params;
+  // Rising Stars only (no top-five profile): plain, factual metadata, indexable like other person pages.
+  const rising = risingOnlyPerson(slug);
+  if (rising) {
+    const t = `${rising.name} – Ella`;
+    const description = `${rising.role}, ${rising.org}. ${rising.short}`;
+    return {
+      title: { absolute: t },
+      description,
+      alternates: { canonical: `/people/${rising.slug}` },
+      openGraph: {
+        type: "profile", url: abs(`/people/${rising.slug}`), siteName: "Ella", title: t, description: rising.short,
+        images: [{ url: `/people/${rising.slug}/opengraph-image`, ...ogSize, type: "image/png", alt: `${rising.name}, Rising Stars` }],
+      },
+      twitter: { card: "summary_large_image", title: t, description: rising.short },
+    };
+  }
   const person = await publishedDirectoryPerson(slug);
   if (!person) return { title: { absolute: "Ella" }, robots: NOINDEX };
   // A published directory person is indexable (no robots meta, so the default index, follow applies).
@@ -52,6 +70,9 @@ export default async function Page({ params }: P) {
   // Someone on Ella's lists has their list profile, not this template.
   const listed = people().get(slug);
   if (listed) permanentRedirect(`/${listed.home}/${listed.slug}`);
+  // On Rising Stars but not on a top-five list: the Rising Stars profile.
+  const rising = risingOnlyPerson(slug);
+  if (rising) return <RisingProfileView p={rising} />;
   const person = await publishedDirectoryPerson(slug);
   if (!person) notFound();
   const role = [person.roleLine, person.org].filter(Boolean).join(" · ");

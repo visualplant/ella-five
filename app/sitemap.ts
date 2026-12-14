@@ -7,6 +7,8 @@ import { loadPosts } from "@/lib/blog";
 import { personLastModified } from "@/lib/seo";
 import { loadChangelog } from "@/lib/changelog";
 import { publishedDirectorySitemapRows } from "@/lib/dir/people-db";
+import { risingOnlySlugs } from "@/lib/rising-profile";
+import { loadRising } from "@/lib/rising";
 import { directorySitemapEntries } from "@/lib/dir/sitemap";
 
 // Directory people come from the database, so refresh the sitemap every ten minutes instead of only at build.
@@ -26,7 +28,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (cl) out.push({ url: abs("/release-notes"), lastModified: new Date(cl.date + "T12:00:00-08:00"), changeFrequency: "daily", priority: 0.4 });
   const w = weeks(); if (w.length) { out.push({ url: abs("/archive"), lastModified: new Date(w[0] + "T12:00:00Z"), changeFrequency: "weekly", priority: 0.3 }); for (const d of w) out.push({ url: abs(`/archive/${d}`), lastModified: new Date(d + "T12:00:00Z"), changeFrequency: "yearly", priority: 0.2 }); }
   for (const e of people().values()) out.push({ url: abs(`/${e.home}/${e.slug}`), lastModified: personLastModified(e), changeFrequency: "monthly", priority: e.current ? 0.6 : 0.3 });
-  const listed = new Set(people().keys());
+  // Rising Stars people without a top-five profile have their own page; a directory row for the same slug is not listed twice.
+  const risingOnly = risingOnlySlugs();
+  const risingAdded = new Map(loadRising().people.map((p) => [p.slug, p.added]));
+  for (const slug of risingOnly) { const d = risingAdded.get(slug); out.push({ url: abs(`/people/${slug}`), lastModified: d ? new Date(d + "T12:00:00Z") : new Date(verticals[0].updated), changeFrequency: "monthly", priority: 0.3 }); }
+  const listed = new Set([...people().keys(), ...risingOnly]);
   out.push(...directorySitemapEntries(await publishedDirectorySitemapRows(), listed, new Date(verticals[0].updated), abs));
   const posts = loadPosts();
   if (posts.length) {

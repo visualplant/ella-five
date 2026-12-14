@@ -2,6 +2,16 @@
   "since": "2026-10-20",
   "releases": [
     {
+      "date": "2026-12-14",
+      "changes": [
+        {
+          "type": "improved",
+          "text": "People on Rising Stars now have their own profile pages, and the Rising Stars list links to them."
+        }
+      ],
+      "deploys": 1
+    },
+    {
       "date": "2026-12-11",
       "changes": [
         {

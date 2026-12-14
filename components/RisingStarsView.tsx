@@ -21,7 +21,9 @@ export default function RisingStarsView({
   people,
   categories,
   initialVotes,
+  profileHrefs = {},
 }: {
+  profileHrefs?: Record<string, string>;
   people: RisingPerson[];
   categories: CategoryMeta[];
   initialVotes: Record<string, VoteRecord>;
@@ -339,7 +341,9 @@ export default function RisingStarsView({
                     <div className="rs-note-row">
                       <div className="rs-note-text">
                         <span className="rs-name">
-                          {p.url ? (
+                          {profileHrefs[p.slug] ? (
+                            <Link href={profileHrefs[p.slug]}>{p.name}</Link>
+                          ) : p.url ? (
                             <a href={p.url} target="_blank" rel="noopener nofollow">
                               {p.name}
                             </a>

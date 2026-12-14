@@ -507,6 +507,9 @@ svg.arr, svg.arr path { stroke-width: 1px; vector-effect: non-scaling-stroke; }
 .pv-kick { display: flex; gap: 14px; align-items: center; font: 400 15px/1.6 var(--sans-f); letter-spacing: 0; margin: 0 0 20px; }
 .pv-cat { display: inline-flex; align-items: center; gap: .35em; color: var(--ink); }
 .pv-cat .cat-ico { --ico: 1em; color: currentColor; }
+.pv-rs-label { letter-spacing: .08em; font-size: 13px; }
+.pv-rs-label:hover { color: var(--accent); }
+.pv-rs-cat { color: var(--mute); }
 .pv-name { font: 300 clamp(40px, 4.4vw, 58px)/1.04 var(--serif-f); letter-spacing: -.022em; margin: 0 0 20px; max-width: 14ch; }
 .pv-side { padding-top: 42px; }
 .pv-arr { width: .62em; height: .62em; margin-left: .3em; color: var(--mute); vertical-align: .05em; }

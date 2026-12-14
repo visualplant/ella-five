@@ -82,7 +82,7 @@ export function searchPeople(): SearchHit[] {
     hits.push({
       id: `rising:${p.slug}`,
       name: p.name,
-      href: `/rising-stars#${p.slug}`,
+      href: `/people/${p.slug}`,
       secondary: line(p.role, p.org, "Rising Stars"),
       keywords: [p.role, p.org, cat, "Rising Stars"].filter(Boolean),
       cat: "rising",
