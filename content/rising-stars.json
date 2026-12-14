@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T21:30:00-08:00",
+  "updated": "2026-12-14T09:18:15-08:00",
   "blurb": "Working notes on builders under consideration—not on the 5×5 yet. Anyone who has made Ella’s list can upvote a name or send a tip.",
   "people": [
     {
@@ -753,6 +753,90 @@
         "https://x.com/terencepli"
       ],
       "added": "2026-12-06",
+      "upvotes": 0,
+      "upvoters": []
+    },
+    {
+      "slug": "neil-deshmukh",
+      "name": "Neil Deshmukh",
+      "category": "technical",
+      "url": "https://www.sola.ai/research",
+      "role": "Co-founder and CTO",
+      "org": "Sola",
+      "status": "Co-founder and CTO of Sola (YC S23); Sola published its World Model Generator for enterprise computer use on December 10, 2026.",
+      "short": "Builds simulators of enterprise software so computer-use agents can practice safely.",
+      "signal": "MIT → Sola co-founder and CTO (2023) → World Model Generator (2026)",
+      "tag": "Builder",
+      "sources": [
+        "https://www.sola.ai/articles/world-model-generator",
+        "https://www.sola.ai/research",
+        "https://x.com/NeilDeshmukh",
+        "https://www.linkedin.com/in/neildeshmukh"
+      ],
+      "added": "2026-12-14",
+      "upvotes": 0,
+      "upvoters": []
+    },
+    {
+      "slug": "alex-lee",
+      "name": "Alex Lee",
+      "category": "design",
+      "url": "https://www.ycombinator.com/blog/how-alex-lee-became-the-first-engineer-at-magic-patterns/",
+      "role": "Founding Engineer",
+      "org": "Magic Patterns",
+      "status": "Founding engineer at Magic Patterns since February 2026.",
+      "short": "First engineer at Magic Patterns, the AI prototyping tool for product teams.",
+      "signal": "Robinhood → Iago founder → Magic Patterns founding engineer (2026)",
+      "tag": "Builder",
+      "sources": [
+        "https://www.ycombinator.com/blog/how-alex-lee-became-the-first-engineer-at-magic-patterns/",
+        "https://www.linkedin.com/posts/alexanderdanilowicz_welcome-alexander-lee-to-magic-patterns-activity-7436802490005753856-HwiZ",
+        "https://x.com/alexlee_",
+        "https://x.com/alexlee_/status/2130321512901349625"
+      ],
+      "added": "2026-12-14",
+      "upvotes": 0,
+      "upvoters": []
+    },
+    {
+      "slug": "dongwon-kim",
+      "name": "Dongwon Kim",
+      "category": "research",
+      "url": "https://kdwonn.github.io/",
+      "role": "Postdoctoral Researcher",
+      "org": "KAIST",
+      "status": "Postdoctoral researcher at KAIST; lead author of Denoising Predictive Coding, posted to arXiv on December 4, 2026.",
+      "short": "Turns video generators into world models that predict in their own representation space.",
+      "signal": "POSTECH BS and PhD → KAIST postdoc → DPC (2026)",
+      "tag": "Builder",
+      "sources": [
+        "https://kdwonn.github.io/",
+        "https://arxiv.org/html/2612.07941",
+        "https://github.com/kdwonn/DPC",
+        "https://x.com/dongwonn_kim"
+      ],
+      "added": "2026-12-14",
+      "upvotes": 0,
+      "upvoters": []
+    },
+    {
+      "slug": "chetan-kulhari",
+      "name": "Chetan Kulhari",
+      "category": "product",
+      "url": "https://www.linkedin.com/in/chetankulhari",
+      "role": "Co-founder and CEO",
+      "org": "Midcentury",
+      "status": "Co-founder and CEO of Midcentury, which came out of stealth with a $15 million seed round for physical-AI data and simulation in September 2026.",
+      "short": "Building the data and simulation layer robots need to learn from.",
+      "signal": "Stanford AI Lab → Magic (YC S22) co-founder → Midcentury co-founder and CEO (2026)",
+      "tag": "Leads product",
+      "sources": [
+        "https://www.tao.media/midcentury-raises-15m-seed-to-build-physical-ai-data-and-simulation-infrastructure/",
+        "https://dealroom.co/news/156725-midcentury-raises-15m-seed-for-physical-ai-training-data/",
+        "https://www.crunchbase.com/organization/midcentury",
+        "https://x.com/ckxyz_"
+      ],
+      "added": "2026-12-14",
       "upvotes": 0,
       "upvoters": []
     }

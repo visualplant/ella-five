@@ -9516,6 +9516,1273 @@
           "following": "No X account confirmed as theirs on 2026-12-05; candidate handles had tiny counts and could not be tied to the person, so following is left unknown rather than misattributed."
         }
       }
+    ],
+    "andrej-karpathy": [
+      {
+        "date": "2026-12-14",
+        "signals": {
+          "role": 3,
+          "press": 4,
+          "stage": 4,
+          "following": 4,
+          "peers": 4
+        },
+        "followingCounts": {
+          "x": 4527596,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-14"
+        },
+        "total": 19,
+        "level": 5,
+        "note": "Member of Anthropic's pre-training team since May 2026, where he is starting a team that uses Claude to accelerate pre-training research.",
+        "sources": [
+          {
+            "url": "https://karpathy.ai/",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/karpathy",
+            "signal": "following"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=96jN2OCOfLs",
+            "signal": "stage"
+          },
+          {
+            "url": "https://techcrunch.com/2026/05/19/openai-co-founder-andrej-karpathy-joins-anthropics-pre-training-team/",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.cnbc.com/2026/05/19/anthropic-hires-openai-cofounder-andrej-karpathy-former-tesla-ai-lead.html",
+            "signal": "press"
+          },
+          {
+            "url": "https://thenewstack.io/andrej-karpathy-anthropic-pretraining/",
+            "signal": "press"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "david-heinemeier-hansson": [
+      {
+        "date": "2026-12-14",
+        "signals": {
+          "role": 3,
+          "press": 4,
+          "stage": 4,
+          "following": 4,
+          "peers": 4
+        },
+        "followingCounts": {
+          "x": 985562,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-14"
+        },
+        "total": 19,
+        "level": 5,
+        "note": "Co-owner and CTO of 37signals; released Omarchy 4.6, which added local models to its agents panel, on December 5, 2026.",
+        "sources": [
+          {
+            "url": "https://dhh.dk/",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/dhh",
+            "signal": "following"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=erRVsllMnxY",
+            "signal": "stage"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/David_Heinemeier_Hansson",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.shopify.com/news/david-heinemeier-hansson-board",
+            "signal": "press"
+          },
+          {
+            "url": "https://world.hey.com/dhh/omarchy-is-out-4666dd31/",
+            "signal": "press"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "zhijian-liu": [
+      {
+        "date": "2026-12-14",
+        "signals": {
+          "role": 2,
+          "press": 2,
+          "stage": 2,
+          "following": 2,
+          "peers": 2
+        },
+        "followingCounts": {
+          "x": 10399,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-14"
+        },
+        "total": 10,
+        "level": 3,
+        "note": "Co-founder and chief scientist of Inco AI, which emerged from stealth with a $45 million seed round on December 8, 2026; assistant professor at UC San Diego.",
+        "sources": [
+          {
+            "url": "https://zhijianliu.com/",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/zhijianliu",
+            "signal": "following"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=ZbU0tuEqS-0",
+            "signal": "stage"
+          },
+          {
+            "url": "https://inco.ai/blog/introducing-inco-ai/",
+            "signal": "press"
+          },
+          {
+            "url": "https://inco.ai/about/",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.businesswire.com/news/home/20261208039220/en/Inco-AI-Emerges-From-Stealth-With-%2445-Million-Seed-Round-to-Help-Solve-the-Agentic-AI-Inference-Bottleneck",
+            "signal": "press"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "sean-porter": [
+      {
+        "date": "2026-12-14",
+        "signals": {
+          "role": 2,
+          "press": 2,
+          "stage": 0,
+          "following": null,
+          "peers": 2
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-14"
+        },
+        "total": 8,
+        "level": 2,
+        "note": "Distinguished engineer at Grafana Labs; Grafana released O11y-1 Flash, an open-weight observability model he introduced, on December 10, 2026.",
+        "sources": [
+          {
+            "url": "https://grafana.com/blog/introducing-grafana-o11y-1-flash/",
+            "signal": "role"
+          },
+          {
+            "url": "https://grafana.com/blog/introducing-grafana-o11y-1-flash/",
+            "signal": "stage"
+          },
+          {
+            "url": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/",
+            "signal": "press"
+          },
+          {
+            "url": "https://thenewstack.io/grafana-observability-ai-models/",
+            "signal": "press"
+          },
+          {
+            "url": "https://huggingface.co/grafanalabs/o11y-1-flash",
+            "signal": "press"
+          },
+          {
+            "url": "https://github.com/portertech",
+            "signal": "peers"
+          }
+        ],
+        "spotted": true,
+        "provisional": true,
+        "nullReasons": {
+          "following": "The X handle portertech belongs to someone else; no X, Substack or GitHub-follower count tied to him was confirmed on 2026-12-14, so following is left unknown."
+        }
+      }
+    ],
+    "alex-reneau": [
+      {
+        "date": "2026-12-14",
+        "signals": {
+          "role": 2,
+          "press": 1,
+          "stage": 0,
+          "following": null,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-14"
+        },
+        "total": 5,
+        "level": 2,
+        "note": "Principal machine learning engineer at Cloudflare since the Ensemble AI team joined in 2026; co-author of Cloudflare's Clef decision models, whose Clef 2 shipped on December 11, 2026.",
+        "sources": [
+          {
+            "url": "https://blog.cloudflare.com/author/alex-reneau/",
+            "signal": "role"
+          },
+          {
+            "url": "https://blog.cloudflare.com/clef-decision-models/",
+            "signal": "stage"
+          },
+          {
+            "url": "https://blog.cloudflare.com/ensemble-ai-talent-joins-cloudflare/",
+            "signal": "press"
+          },
+          {
+            "url": "https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/",
+            "signal": "press"
+          },
+          {
+            "url": "https://github.com/ensemble-core/NdLinear",
+            "signal": "peers"
+          },
+          {
+            "url": "https://www.linkedin.com/in/alex-reneau-4b3086160",
+            "signal": "peers"
+          }
+        ],
+        "spotted": true,
+        "provisional": true,
+        "nullReasons": {
+          "following": "No X account could be confirmed as theirs on 2026-12-14; following left unknown rather than misattributed."
+        }
+      }
+    ],
+    "john-bai": [
+      {
+        "date": "2026-12-14",
+        "signals": {
+          "role": 2,
+          "press": 2,
+          "stage": 3,
+          "following": 2,
+          "peers": 2
+        },
+        "followingCounts": {
+          "x": 22198,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-14"
+        },
+        "total": 11,
+        "level": 3,
+        "note": "Product designer at SpaceXAI in New York, designing Grok Bot; he wrote Grok Bot's voice guide on November 30, 2026 and shipped its widgets on December 2.",
+        "sources": [
+          {
+            "url": "https://bai.framer.website/",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/johnbai",
+            "signal": "following"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=zJEHbvT5_Yg",
+            "signal": "stage"
+          },
+          {
+            "url": "https://grok.com/guides/bot/designing-grok-bot-with-grok-bot",
+            "signal": "press"
+          },
+          {
+            "url": "https://grok.com/guides/bot/giving-grok-bot-a-voice",
+            "signal": "press"
+          },
+          {
+            "url": "https://grok.com/news/designing-grok-bot",
+            "signal": "press"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "pietro-schirano": [
+      {
+        "date": "2026-12-14",
+        "signals": {
+          "role": 2,
+          "press": 2,
+          "stage": 2,
+          "following": 3,
+          "peers": 3
+        },
+        "followingCounts": {
+          "x": 151390,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-14"
+        },
+        "total": 12,
+        "level": 4,
+        "note": "Founder and CEO of MagicPath, which released Juice-1, a design taste model, on December 4, 2026.",
+        "sources": [
+          {
+            "url": "https://tryjuice.ai/manifesto",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/skirano",
+            "signal": "following"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=SPC_yCe1cUw",
+            "signal": "stage"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/pietroschirano_today-were-introducing-juice-1-the-first-activity-7534679089861906432-KZea",
+            "signal": "peers"
+          },
+          {
+            "url": "https://theindependentai.com/news/2026-12-05/juice-1-design-taste-model",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.aakashg.com/how-magicpath-added-500k-arr-in-one-week-with-a-chatgpt-plugin-with-founder-pietro-schirano/",
+            "signal": "press"
+          }
+        ],
+        "spotted": true,
+        "nudge": 1,
+        "nudgeReason": "151k X followers, an OpenAI-hosted interview series episode and wide coverage of Juice-1; the role signal (startup CEO) understates how widely known he is in AI design."
+      }
+    ],
+    "maxim-leyzerovich": [
+      {
+        "date": "2026-12-14",
+        "signals": {
+          "role": 1,
+          "press": 1,
+          "stage": 2,
+          "following": 2,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": 33020,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-14"
+        },
+        "total": 7,
+        "level": 2,
+        "note": "Designer at FLORA since June 2025 and faculty at the School of Visual Arts; FLORA launched its Ivy creative assistant on December 10, 2026.",
+        "sources": [
+          {
+            "url": "https://round.is/",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/round",
+            "signal": "following"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=3abo2Xw5mJM",
+            "signal": "stage"
+          },
+          {
+            "url": "https://sva.edu/faculty/maxim-leyzerovich",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/round_how-were-approaching-design-at-flora-activity-7424493543391490048-T0Cr",
+            "signal": "peers"
+          },
+          {
+            "url": "https://flora.ai/blog/introducing-ivy",
+            "signal": "press"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "alex-gilev": [
+      {
+        "date": "2026-12-14",
+        "signals": {
+          "role": 1,
+          "press": 0,
+          "stage": 0,
+          "following": 2,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": 15735,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-14"
+        },
+        "total": 4,
+        "level": 1,
+        "note": "Founder of Agentic UI, whose 2.0 release shipped a design system for agents with an MCP server and a Claude plugin in November 2026.",
+        "sources": [
+          {
+            "url": "https://alexgilev.design/",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/alexgilev",
+            "signal": "following"
+          },
+          {
+            "url": "https://agenticui.dev/",
+            "signal": "stage"
+          },
+          {
+            "url": "https://github.com/alexgilev/agentic-ui",
+            "signal": "peers"
+          },
+          {
+            "url": "https://whatships.com/videos/agentic-ui-2-aqua/",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/alexandergilev_agentic-design-system-v13-is-available-today-activity-7503152316267556864-beJp",
+            "signal": "peers"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "serafim-korablev": [
+      {
+        "date": "2026-12-14",
+        "signals": {
+          "role": 1,
+          "press": 1,
+          "stage": 0,
+          "following": 2,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": 11687,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-14"
+        },
+        "total": 5,
+        "level": 2,
+        "note": "Co-founder and CEO of 21st (YC W26), which launched Sites, copyable sections of 400+ rebuilt websites for AI agents, on December 11, 2026.",
+        "sources": [
+          {
+            "url": "https://serafim.cloud/",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/korablev",
+            "signal": "following"
+          },
+          {
+            "url": "https://21st.dev/",
+            "signal": "stage"
+          },
+          {
+            "url": "https://www.ycombinator.com/founders/serafim-korablev",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.ycombinator.com/companies/21st",
+            "signal": "press"
+          },
+          {
+            "url": "https://21st.dev/changelog",
+            "signal": "press"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "xiang-deng": [
+      {
+        "date": "2026-12-14",
+        "signals": {
+          "role": 2,
+          "press": 1,
+          "stage": 1,
+          "following": 0,
+          "peers": 2
+        },
+        "followingCounts": {
+          "x": 158,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-14"
+        },
+        "total": 6,
+        "level": 2,
+        "note": "Co-founder and CTO of NeoCognition since August 2025; presented ApprenticeBench in a LMSYS talk published December 9, 2026.",
+        "sources": [
+          {
+            "url": "https://xiang-deng.github.io/",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/XiangDeng1",
+            "signal": "following"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=Z-cmq_mOCkw",
+            "signal": "stage"
+          },
+          {
+            "url": "https://xiang-deng.github.io/experience.html",
+            "signal": "peers"
+          },
+          {
+            "url": "https://neocognition.io/",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.prnewswire.com/news-releases/neocognition-emerges-from-stealth-with-40-million-seed-round-to-advance-specialized-intelligence-and-expert-agents-302749108.html",
+            "signal": "press"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "seth-lazar": [
+      {
+        "date": "2026-12-14",
+        "signals": {
+          "role": 2,
+          "press": 2,
+          "stage": 2,
+          "following": 2,
+          "peers": 3
+        },
+        "followingCounts": {
+          "x": 10089,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-14"
+        },
+        "total": 11,
+        "level": 3,
+        "note": "Professor at the Johns Hopkins School of Government and Policy and research scientist at Resolution since 2026; posted Moved by Reasons, a method for measuring LLM normative competence, on December 5, 2026.",
+        "sources": [
+          {
+            "url": "https://sgp.jhu.edu/people/seth-lazar/",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/sethlazar",
+            "signal": "following"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=R2j4yIpqZGw",
+            "signal": "stage"
+          },
+          {
+            "url": "https://mintresearch.org/",
+            "signal": "press"
+          },
+          {
+            "url": "https://mintresearch.org/cv/",
+            "signal": "press"
+          },
+          {
+            "url": "https://philosophy.cass.anu.edu.au/people/professor-seth-lazar",
+            "signal": "press"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "justin-kay": [
+      {
+        "date": "2026-12-14",
+        "signals": {
+          "role": 0,
+          "press": 1,
+          "stage": 1,
+          "following": null,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-14"
+        },
+        "total": 4,
+        "level": 1,
+        "note": "PhD student at MIT advised by Sara Beery; lead author of MoveBench, which won the NeurIPS 2026 Evaluations and Datasets Best Paper award on December 8, 2026.",
+        "sources": [
+          {
+            "url": "https://justinkay.github.io/",
+            "signal": "role"
+          },
+          {
+            "url": "https://data.csail.mit.edu/movebench/",
+            "signal": "stage"
+          },
+          {
+            "url": "https://www.csail.mit.edu/person/justin-kay",
+            "signal": "press"
+          },
+          {
+            "url": "https://neurips.cc/virtual/2026/awards_detail",
+            "signal": "press"
+          },
+          {
+            "url": "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/",
+            "signal": "press"
+          },
+          {
+            "url": "https://arxiv.org/html/2609.15780v1",
+            "signal": "press"
+          }
+        ],
+        "spotted": true,
+        "provisional": true,
+        "nullReasons": {
+          "following": "No X account could be confirmed as theirs on 2026-12-14; following left unknown rather than misattributed."
+        }
+      }
+    ],
+    "boxin-wang": [
+      {
+        "date": "2026-12-14",
+        "signals": {
+          "role": 2,
+          "press": 2,
+          "stage": 2,
+          "following": null,
+          "peers": 2
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-14"
+        },
+        "total": 10,
+        "level": 3,
+        "note": "Senior research scientist at NVIDIA working on LLM post-training; first-listed author of Nemotron-Cascade, which won a NeurIPS 2026 Best Paper award on December 8, 2026.",
+        "sources": [
+          {
+            "url": "https://boxin.wang/",
+            "signal": "role"
+          },
+          {
+            "url": "https://boxin.wang/",
+            "signal": "stage"
+          },
+          {
+            "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade/",
+            "signal": "press"
+          },
+          {
+            "url": "https://neurips.cc/virtual/2026/awards_detail",
+            "signal": "press"
+          },
+          {
+            "url": "https://neurips.cc/virtual/2026/loc/sydney/oral/155023",
+            "signal": "press"
+          },
+          {
+            "url": "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/",
+            "signal": "press"
+          }
+        ],
+        "spotted": true,
+        "provisional": true,
+        "nullReasons": {
+          "following": "The X handle BoxinWang (3 followers) could not be tied to him; following left unknown."
+        }
+      }
+    ],
+    "jiatao-gu": [
+      {
+        "date": "2026-12-14",
+        "signals": {
+          "role": 2,
+          "press": 2,
+          "stage": 2,
+          "following": 1,
+          "peers": 2
+        },
+        "followingCounts": {
+          "x": 8656,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-14"
+        },
+        "total": 9,
+        "level": 3,
+        "note": "Assistant professor at the University of Pennsylvania and member of technical staff at AMI Labs; his paper Normalizing Trajectory Models was a NeurIPS 2026 poster on December 12.",
+        "sources": [
+          {
+            "url": "https://jiataogu.me/",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/thoma_gu",
+            "signal": "following"
+          },
+          {
+            "url": "https://nfwm-project.github.io/",
+            "signal": "stage"
+          },
+          {
+            "url": "https://www.cis.upenn.edu/jiatao-gu/",
+            "signal": "press"
+          },
+          {
+            "url": "https://jiataogu.me/publications/",
+            "signal": "press"
+          },
+          {
+            "url": "https://arxiv.org/abs/2611.33872",
+            "signal": "press"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "tk-kong": [
+      {
+        "date": "2026-12-14",
+        "signals": {
+          "role": 1,
+          "press": 3,
+          "stage": 0,
+          "following": 2,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": 14403,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-14"
+        },
+        "total": 7,
+        "level": 2,
+        "note": "Co-founder and CEO of Concept, which launched Operator with an $18 million seed round led by Andreessen Horowitz on December 8, 2026.",
+        "sources": [
+          {
+            "url": "https://tkkong.com/",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/tkkong",
+            "signal": "following"
+          },
+          {
+            "url": "https://concept.dev/blog/introducing-operator",
+            "signal": "stage"
+          },
+          {
+            "url": "https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers/",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.businesswire.com/news/home/20261208948158/en/Concept-Raises-%2418-Million-Led-by-Andreessen-Horowitz-to-Build-Company-Aligned-AI-Agents",
+            "signal": "press"
+          },
+          {
+            "url": "https://fortune.com/2024/01/30/young-entrepreneur-sequoia-thrive-capital-ramp-sale/",
+            "signal": "press"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "danny-wu": [
+      {
+        "date": "2026-12-14",
+        "signals": {
+          "role": 3,
+          "press": 3,
+          "stage": 1,
+          "following": null,
+          "peers": 2
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-14"
+        },
+        "total": 11,
+        "level": 3,
+        "note": "Head of AI Products at Canva, which launched Cora, its AI creative partner, on December 8, 2026.",
+        "sources": [
+          {
+            "url": "https://www.canva.com/newsroom/news/author/danny-wu/",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=1AbtNiHeAFg",
+            "signal": "stage"
+          },
+          {
+            "url": "https://www.canva.com/newsroom/news/cora-ai-creative-partner/",
+            "signal": "press"
+          },
+          {
+            "url": "https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.opensourceceo.com/p/danny-wu-interview",
+            "signal": "press"
+          },
+          {
+            "url": "https://thestartupproject.io/episodes/ep126-danny-wu-head-of-ai-at-canva-on-building-ai-into-design",
+            "signal": "press"
+          }
+        ],
+        "spotted": true,
+        "provisional": true,
+        "nullReasons": {
+          "following": "No X account could be confirmed as theirs on 2026-12-14; following left unknown rather than misattributed."
+        }
+      }
+    ],
+    "weber-wong": [
+      {
+        "date": "2026-12-14",
+        "signals": {
+          "role": 1,
+          "press": 3,
+          "stage": 2,
+          "following": null,
+          "peers": 2
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-14"
+        },
+        "total": 10,
+        "level": 3,
+        "note": "Co-founder and CEO of FLORA, which launched Ivy, a creative assistant that operates Figma, Photoshop and Blender from its canvas, on December 10, 2026.",
+        "sources": [
+          {
+            "url": "https://weberwong.cargo.site/about",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=cgXnypIwsPs",
+            "signal": "stage"
+          },
+          {
+            "url": "https://speedrun.a16z.com/companies/flora/weber-wong",
+            "signal": "press"
+          },
+          {
+            "url": "https://flora.ai/blog/introducing-ivy",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.wired.com/story/flora-ai-ivy-agent/",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/weberwong_introducing-ivy-your-creative-assistant-activity-7536853613378240512-fpvh",
+            "signal": "peers"
+          }
+        ],
+        "spotted": true,
+        "provisional": true,
+        "nullReasons": {
+          "following": "The X handle weberwong (5 followers) could not be tied to him; following left unknown."
+        }
+      }
+    ],
+    "michelle-chen": [
+      {
+        "date": "2026-12-14",
+        "signals": {
+          "role": 2,
+          "press": 1,
+          "stage": 2,
+          "following": null,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-14"
+        },
+        "total": 8,
+        "level": 2,
+        "note": "Group product manager for Cloudflare's AI Platform; shipped Clef 2, Cloudflare's most accurate decision model, to Workers AI on December 11, 2026.",
+        "sources": [
+          {
+            "url": "https://ai.engineer/speakers/michelle-chen",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=cYcYfM9Mvwo",
+            "signal": "stage"
+          },
+          {
+            "url": "https://blog.cloudflare.com/author/michelle/",
+            "signal": "press"
+          },
+          {
+            "url": "https://blog.cloudflare.com/clef-decision-models/",
+            "signal": "press"
+          },
+          {
+            "url": "https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/",
+            "signal": "press"
+          },
+          {
+            "url": "https://github.com/cloudflare/cloudflare-docs/pull/36331",
+            "signal": "peers"
+          }
+        ],
+        "spotted": true,
+        "provisional": true,
+        "nullReasons": {
+          "following": "No X account could be confirmed as theirs on 2026-12-14; following left unknown rather than misattributed."
+        }
+      }
+    ],
+    "amy-zhou": [
+      {
+        "date": "2026-12-14",
+        "signals": {
+          "role": 1,
+          "press": 0,
+          "stage": 0,
+          "following": 0,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": 508,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-14"
+        },
+        "total": 2,
+        "level": 1,
+        "note": "Senior product manager at Datadog leading its MCP Server and agent experiences; shipped the Datadog app in the ChatGPT marketplace, listed in Datadog's December 11, 2026 release notes.",
+        "sources": [
+          {
+            "url": "https://www.amymzhou.com/",
+            "signal": "role"
+          },
+          {
+            "url": "https://x.com/amymzhou",
+            "signal": "following"
+          },
+          {
+            "url": "https://github.com/DataDog/shipped/discussions/11",
+            "signal": "stage"
+          },
+          {
+            "url": "https://www.datadoghq.com/blog/datadog-mcp-apps/",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.datadoghq.com/blog/chatgpt-datadog-experiments/",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.linkedin.com/in/amymzhou",
+            "signal": "peers"
+          }
+        ],
+        "spotted": true
+      }
+    ],
+    "victor-guo": [
+      {
+        "date": "2026-12-14",
+        "signals": {
+          "role": 1,
+          "press": 2,
+          "stage": 1,
+          "following": null,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-14"
+        },
+        "total": 6,
+        "level": 2,
+        "note": "Leads growth at Composio since May 2026; explained the creator program behind 350 million organic views on The Startup Ideas Podcast on December 7, 2026.",
+        "sources": [
+          {
+            "url": "https://victorguo.com/",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=_EoL9DN3Bx8",
+            "signal": "stage"
+          },
+          {
+            "url": "https://greg-isenberg.com/ai-viral-content-outlier-finder",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.ai.joaoqueiros.com/blog/composio-victor-guo-creator-growth-playbook",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.linkedin.com/in/victorg8182",
+            "signal": "peers"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/victorg8182_over-the-last-4-months-i-built-lindys-ugc-activity-7450307087055777793-D9dq",
+            "signal": "peers"
+          }
+        ],
+        "spotted": true,
+        "provisional": true,
+        "nullReasons": {
+          "following": "No X account could be confirmed as theirs on 2026-12-14; following left unknown rather than misattributed."
+        }
+      }
+    ],
+    "david-quan": [
+      {
+        "date": "2026-12-14",
+        "signals": {
+          "role": 1,
+          "press": 1,
+          "stage": 1,
+          "following": null,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-14"
+        },
+        "total": 5,
+        "level": 2,
+        "note": "Leads growth at Superpower; on December 9, 2026 described the AI marketing system that cut shipping 250 ads a week from four days to about ten minutes.",
+        "sources": [
+          {
+            "url": "https://www.tryprofound.com/podcasts/the-ai-system-that-ships-hundreds-of-ads-in-minutes",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=pza-p6gwOt4",
+            "signal": "stage"
+          },
+          {
+            "url": "https://www.linkedin.com/in/davidquan",
+            "signal": "peers"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/jamescadwallader_great-hearing-how-david-quan-head-of-growth-activity-7536912688585641984-tn1-",
+            "signal": "peers"
+          },
+          {
+            "url": "https://open.spotify.com/episode/4B2mDTBTwiX5bj3eEe8ogM",
+            "signal": "press"
+          }
+        ],
+        "spotted": true,
+        "provisional": true,
+        "nullReasons": {
+          "following": "No X account could be confirmed as theirs on 2026-12-14; following left unknown rather than misattributed."
+        }
+      }
+    ],
+    "juan-pellerano-rendon": [
+      {
+        "date": "2026-12-14",
+        "signals": {
+          "role": 2,
+          "press": 2,
+          "stage": 1,
+          "following": null,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-14"
+        },
+        "total": 8,
+        "level": 2,
+        "note": "Chief marketing officer of Swap since July 2023; Swap launched Wolf & Badger's agentic storefront, wolfandbadger.ai, on December 10, 2026.",
+        "sources": [
+          {
+            "url": "https://www.businesswire.com/news/home/20261210029470/en/Wolf-Badger-Partners-with-Swap-Commerce-to-Launch-the-First-Agentic-Marketplace-Storefront",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=2nJuJezYAx8",
+            "signal": "stage"
+          },
+          {
+            "url": "https://wwd.com/sourcing-journal/industry-news/wolf-badger-launches-ai-powered-storefront-with-swap-1239490319/",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.vogue.com/article/the-scoop-with-swaps-juan-pellerano-what-is-an-agentic-storefront",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.superme.ai/jpellerano",
+            "signal": "press"
+          },
+          {
+            "url": "https://yespress.io/juan-pellerano-rendon",
+            "signal": "press"
+          }
+        ],
+        "spotted": true,
+        "provisional": true,
+        "nullReasons": {
+          "following": "No X account could be confirmed as theirs on 2026-12-14; following left unknown rather than misattributed."
+        }
+      }
+    ],
+    "dan-miller-smith": [
+      {
+        "date": "2026-12-14",
+        "signals": {
+          "role": 3,
+          "press": 2,
+          "stage": 1,
+          "following": null,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-14"
+        },
+        "total": 9,
+        "level": 3,
+        "note": "Chief revenue officer of Wispr Flow since July 2026; on December 9, 2026 described taking the voice-dictation app into 270 of the Fortune 500.",
+        "sources": [
+          {
+            "url": "https://gtmnow.com/how-wispr-flow-went-from-viral-app-dan-miller-smith/",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=K8MXBLBHxM8",
+            "signal": "stage"
+          },
+          {
+            "url": "https://www.linkedin.com/posts/dmillersmith_ive-joined-wispr-flow-as-cro-for-most-people-activity-7480677360074129409-raoq",
+            "signal": "peers"
+          },
+          {
+            "url": "https://www.linkedin.com/in/dmillersmith",
+            "signal": "peers"
+          },
+          {
+            "url": "https://www.operatorssaid.com/episodes/524-how-wispr-flow-went-from-viral-app-to-270-of-the-fortune-500-dan-mille",
+            "signal": "press"
+          }
+        ],
+        "spotted": true,
+        "provisional": true,
+        "nullReasons": {
+          "following": "The X handle DMillerSmith has 0 followers and could not be tied to him; following left unknown."
+        }
+      }
+    ],
+    "lynn-girotto": [
+      {
+        "date": "2026-12-14",
+        "signals": {
+          "role": 3,
+          "press": 2,
+          "stage": 1,
+          "following": null,
+          "peers": 1
+        },
+        "followingCounts": {
+          "x": null,
+          "linkedin": null,
+          "github": null,
+          "substack": null,
+          "observedAt": "2026-12-14"
+        },
+        "total": 9,
+        "level": 3,
+        "note": "Chief marketing officer of Gradial, an agentic marketing platform, since September 2026; previously CMO of Qualtrics.",
+        "sources": [
+          {
+            "url": "https://www.gradial.com/blog/lynn-girotto-joins-gradial-chief-marketing-officer",
+            "signal": "role"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=Ql1BuXUuSiE",
+            "signal": "stage"
+          },
+          {
+            "url": "https://www.gradial.com/blog/ai-is-going-to-fix-our-marketing-problems-right",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.geekwire.com/2024/tech-moves-seattle-marketing-vet-lynn-girotto-joins-qualtrics-as-chief-marketing-officer/",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.qualtrics.com/news/qualtrics-appoints-lynn-girotto-as-chief-marketing-officer/",
+            "signal": "press"
+          },
+          {
+            "url": "https://www.clarity.global/podcast/moving-from-segmentation-to-personalisation-with-lynn-girotto-cmo-at-gradial",
+            "signal": "press"
+          }
+        ],
+        "spotted": true,
+        "provisional": true,
+        "nullReasons": {
+          "following": "No X account could be confirmed as theirs on 2026-12-14; following left unknown rather than misattributed."
+        }
+      }
     ]
   }
 }
