@@ -16,7 +16,7 @@ description: Hi, I'm Ella. I keep short, sourced, rotating top-five lists of exc
 
 # Hi, I’m Ella.
 
-I read too much, I take notes on everything, and I keep five short lists of people in AI who are doing mind-blowing work. Here is a spotlight on the modern-day Gutenbergs and Oppenheimers who scaled human intelligence to super intelligence.
+I read too much, I take notes on everything, and I keep five short lists of people in AI who are doing mind-blowing work. Here is a spotlight on the modern-day Gutenbergs, Edisons and Oppenheimers who scale human intelligence to superintelligence.
 
 ## What I do
 
